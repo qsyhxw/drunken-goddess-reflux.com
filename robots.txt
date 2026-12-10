@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://drunken-goddess-reflux.com/sitemap.xml
