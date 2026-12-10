@@ -44,6 +44,10 @@ RETELL = [
 ]
 BANNED_H2 = re.compile(r"^((external\s+)?sources?(\s*(&|and)\s*(verification|checks|limits|version|evidence limits|edition limits))?|references|检查依据)$", re.I)
 
+# Official store / promo / generic background images do not count as task screenshots on inner pages (08).
+PROMO_IMG = re.compile(r"(?i)(?:/steam/|capsule|key[-_]?art|press[-_]?kit|bar[-_]?bg|hero[-_]?bg)")
+ROUTE_URL = re.compile(r"(?i)(?:how-to-|ending|location|puzzle|quest|route)")
+
 # format -> (max external links, min images, first-screen check)
 FORMATS = {
     "codes": (2, 1, "table"), "build": (2, 8, "loadout"), "tier": (2, 10, "tier-grid"),
@@ -115,10 +119,28 @@ def check(path, root, domain, allow):
         findings.append(("BLOCK", f"external links {len(ext)} > {max_ext} ({len(set(urlparse(e).netloc for e in ext))} domains)"))
 
     # Video thumbnails are the creator's artwork, not page media (08 video rules, v3.21).
-    imgs = len(re.findall(r"(?i)<img\b", re.sub(r'(?is)<button[^>]*class="yt-facade".*?</button>', "", main)))
+    # Official promo / store / background art does not count as task screenshots on inner pages (08, v3.36).
+    no_yt_img = re.sub(r'(?is)<button[^>]*class="yt-facade".*?</button>', "", main)
+    img_tags = re.findall(r"(?i)<img\b[^>]*>", no_yt_img)
+    promo_imgs = 0
+    if fmt != "hub":
+        real_tags = []
+        for tag in img_tags:
+            src_m = re.search(r'\bsrc="([^"]+)"', tag)
+            src = src_m.group(1) if src_m else ""
+            if PROMO_IMG.search(src):
+                promo_imgs += 1
+            else:
+                real_tags.append(tag)
+        imgs = len(real_tags)
+    else:
+        imgs = len(img_tags)
     min_img = allow.get(url, {}).get("min_images", limits[1])
     if imgs < min_img:
-        findings.append(("BLOCK" if fmt else "WARN", f"images {imgs} < {min_img} for format {fmt or 'other'}"))
+        extra = f" ({promo_imgs} promo/store img excluded; use gameplay frames)" if promo_imgs else ""
+        findings.append(("BLOCK" if fmt else "WARN", f"images {imgs} < {min_img} for format {fmt or 'other'}{extra}"))
+    if fmt == "other" and ROUTE_URL.search(url) and imgs < 2:
+        findings.append(("WARN", "route/ending page uses format 'other' with <2 gameplay images (consider F5 location + gameplay frames)"))
 
     # v3.24 alt rules (08): content images need a descriptive, unique alt; filenames are not alt text.
     alts = []
@@ -139,6 +161,36 @@ def check(path, root, domain, allow):
     h1 = re.search(r"(?is)<h1[^>]*>(.*?)</h1>", body)
     if not h1:
         findings.append(("BLOCK", "missing H1"))
+    else:
+        h1_txt = text_of(h1.group(1))
+        # Database numeric promise check (v3.36): "All 35" in H1 should not be collapsed into 14 summary rows.
+        if fmt == "database":
+            num_m = re.search(r"\b(?:all|every)\s+(\d{2,3})\b", h1_txt, re.I)
+            if num_m:
+                want_n = int(num_m.group(1))
+                tb = re.search(r"(?is)<tbody[^>]*>(.*?)</tbody>", main)
+                row_n = len(re.findall(r"(?i)<tr\b", tb.group(1))) if tb else 0
+                if row_n < want_n:
+                    findings.append(("BLOCK", f"database H1 promises {want_n} items but table has {row_n} rows"))
+
+    # Title & meta description length check (03 §4, Advisory WARN so existing TDK protection is respected).
+    t_m = re.search(r"(?is)<title[^>]*>(.*?)</title>", html)
+    d_m = re.search(r'(?i)<meta[^>]+name="description"[^>]+content="([^"]*)"', html)
+    if t_m:
+        t_txt = text_of(t_m.group(1))
+        is_cjk = bool(re.search(r"[\u4e00-\u9fff\u3040-\u30ff]", t_txt))
+        t_lim = 30 if is_cjk else 60
+        if len(t_txt) > t_lim:
+            findings.append(("WARN", f"title length {len(t_txt)} > {t_lim} chars"))
+    if d_m:
+        d_txt = text_of(d_m.group(1))
+        is_cjk = bool(re.search(r"[\u4e00-\u9fff\u3040-\u30ff]", d_txt))
+        if is_cjk:
+            if len(d_txt) > 80:
+                findings.append(("WARN", f"meta description length {len(d_txt)} > 80 chars"))
+        else:
+            if len(d_txt) < 100 or len(d_txt) > 160:
+                findings.append(("WARN", f"meta description length {len(d_txt)} outside 100-160 chars"))
 
     first = re.split(r"(?i)<h2\b", main, maxsplit=1)[0]
     need = limits[2]

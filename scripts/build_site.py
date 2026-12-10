@@ -371,7 +371,7 @@ def build_cards_page() -> str:
 <thead><tr><th>Card</th><th>Effect</th><th>How to get</th><th>Level 1 / 2 / 3 / Max</th></tr></thead>
 <tbody>{tr_html}</tbody>
 </table></div>
-{fig_html("/assets/steam/trailer-1.jpg", 600, 338, "Showdown table with five red-and-black deception cards held in front of Femme Soule", "Cards played during a showdown modify shot proofs, hand draws, or intoxication totals.")}
+{fig_html("/assets/frames/ending-self-pollution.webp", 959, 540, "In-game showdown screen showing Femme Soule across the bar mat with the FAM vs YOU scoreboard and View Status panel", "Cards played during a showdown modify shot proofs, hand draws, or intoxication totals.")}
 <h2>Cards that unlock endings</h2>
 <ul>
 <li><strong>Pukey Kiss (Asmoretto):</strong> Winning a showdown after using Pukey Kiss unlocks the Goddess Fragment needed for <a href="/goddess-fragment-true-ending/">Goddess Regained</a>.</li>
@@ -382,7 +382,7 @@ def build_cards_page() -> str:
 </article>"""
     return page_shell(
         title="Cards in Drunken Goddess Reflux: Effects and Levels",
-        desc="All cards in Drunken Goddess Reflux with effects, unlock conditions and level thresholds.",
+        desc="All 12 showdown cards in Drunken Goddess Reflux with exact effects, Sin Soul drink unlocks, and Level 1 to Max scaling thresholds.",
         rel_url="/cards/",
         body_cls="dgr-theme dgr-guide",
         data_format="database",
@@ -502,7 +502,7 @@ def build_characters_hub() -> str:
 <tr><td><strong>Other patrons</strong></td><td>Unnamed background guests</td><td>Appear inside Pandemonium bar scenes.</td></tr>
 </tbody>
 </table></div>
-{fig_html("/assets/steam/capsule-616x353.jpg", 616, 353, "Official key art of Femme Soule holding a pink bottle and shot glass inside Pandemonium", "Femme Soule hosts every showdown at the Pandemonium bar counter.")}
+{fig_html("/assets/frames/intro-femme.webp", 959, 540, "In-game opening scene of Femme Soule behind the Pandemonium bar counter", "Femme Soule hosts every showdown at the Pandemonium bar counter.")}
 <h2>Key character guides</h2>
 <ul>
 <li><a href="/characters/femme-soule/">Femme Soule</a> — bar stool prompts, Pukey Kiss interaction, and Lussuria.</li>
@@ -570,7 +570,7 @@ def build_sin_souls_page() -> str:
 <tr><td><strong>Gluttonous Soul I</strong></td><td>Gluttony</td><td>Beelzebourbon (5 ABV)</td><td><a href="/cards/">Doping</a></td></tr>
 </tbody>
 </table></div>
-{fig_html("/assets/steam/bar-bg.jpg", 1438, 810, "Backlit purple bottle shelves inside Pandemonium bar where Sin Soul drinks are stored", "Unlocking Sin Souls expands the bar's specialty drinks and showdown card pool.")}
+{fig_html("/assets/frames/showdown-bottles.webp", 959, 540, "In-game Level 1 Round 1 showdown showing liquor bottles with ABV labels and the House Special bonus counter", "Unlocking Sin Souls expands the bar's specialty drinks and showdown card pool.")}
 <h2>Unlock prerequisites &amp; priority</h2>
 <ul>
 <li><strong>Lustful Soul I (50 coins):</strong> Appears after you visit Femme's room via a Level 3+ Overkill win (One-Night event). Buy it first to unlock <strong>Asmoretto</strong> and <strong>Pukey Kiss</strong> for the <a href="/goddess-fragment-true-ending/">Goddess Fragment route</a>.</li>
@@ -610,7 +610,7 @@ def build_cursed_souls_page() -> str:
 </article>"""
     return page_shell(
         title="Cursed Souls in Drunken Goddess Reflux",
-        desc="The three Cursed Souls of Drunken Goddess Reflux: where to find them and which endings they affect.",
+        desc="Where to find all three Cursed Souls at the restroom mirror in Drunken Goddess Reflux and how they split Cocytus vs Riveder le Stelle.",
         rel_url="/characters/cursed-souls/",
         body_cls="dgr-theme dgr-guide",
         data_format="other",
@@ -654,7 +654,7 @@ def build_ending_pages() -> None:
                 'The game labels this "True End?", but <a href="/endings/goddess-regained/">Goddess Regained</a> is the full Level 4 true ending.',
                 'Opening the same door while holding all three <a href="/characters/cursed-souls/">Cursed Souls</a> triggers <a href="/endings/cocytus/">Cocytus</a> instead.',
             ],
-            "img": ("/assets/steam/trailer-3.jpg", 600, 338, "Femme Soule across the counter with mystery glasses before the bar stool door prompt"),
+            "img": ("/assets/frames/final-choice-hell.webp", 959, 540, "In-game bar counter showing the floating golden key beside Femme Soule before opening the door"),
         },
         {
             "slug": "paradise-lost",
@@ -692,7 +692,7 @@ def build_ending_pages() -> None:
         {
             "slug": "perdition",
             "title": "Perdition Ending in Drunken Goddess Reflux",
-            "desc": "How to get the Perdition ending in Drunken Goddess Reflux: Bad end unlock condition and steps.",
+            "desc": "How to unlock the Perdition bad ending in Drunken Goddess Reflux by losing a showdown with zero candles left, plus reset notes.",
             "h1": "Perdition",
             "badge": ("Bad End", "b-bad"),
             "unlock": "Lose a showdown with 0 candles remaining.",
@@ -708,7 +708,7 @@ def build_ending_pages() -> None:
         {
             "slug": "lussuria",
             "title": "Lussuria Ending in Drunken Goddess Reflux",
-            "desc": "How to get the Lussuria ending in Drunken Goddess Reflux: Bad end unlock condition and steps.",
+            "desc": "How to unlock the Lussuria bad ending in Drunken Goddess Reflux via Level 3+ Overkill wins and visiting Femme Soule's room three times.",
             "h1": "Lussuria",
             "badge": ("Bad End", "b-bad"),
             "unlock": "Visit Femme's room a third time.",
@@ -724,7 +724,7 @@ def build_ending_pages() -> None:
         {
             "slug": "cocytus",
             "title": "Cocytus Ending in Drunken Goddess Reflux",
-            "desc": "How to get the Cocytus ending in Drunken Goddess Reflux: Bad end unlock condition and steps.",
+            "desc": "How to unlock the Cocytus bad ending in Drunken Goddess Reflux by holding all three Cursed Souls and both keys when opening the door.",
             "h1": "Cocytus",
             "badge": ("Bad End", "b-bad"),
             "unlock": "Open the door while holding all three Cursed Souls and both keys.",
@@ -741,7 +741,7 @@ def build_ending_pages() -> None:
         {
             "slug": "darling-died",
             "title": "Darling Died Ending in Drunken Goddess Reflux",
-            "desc": "How to get the Darling Died ending in Drunken Goddess Reflux: Bad end unlock condition and steps.",
+            "desc": "How to unlock the Darling Died bad ending in Drunken Goddess Reflux by suffering an Overkill loss (10+ over max) then taking the restroom stairs.",
             "h1": "Darling Died",
             "badge": ("Bad End", "b-bad"),
             "unlock": "Suffer an Overkill loss, then go down the restroom stairs.",
@@ -1016,7 +1016,7 @@ def build_drinks_page() -> str:
 </ul>
 </article>"""
     return page_shell(
-        title="All 12 Drinks in Drunken Goddess Reflux: ABV, Effects & Unlocks",
+        title="All 12 Drinks in Drunken Goddess Reflux: ABV & Unlocks",
         desc="Complete list of all 12 drinks in Drunken Goddess Reflux with exact ABV values, Sin Soul unlock prerequisites, and linked cards.",
         rel_url="/drinks/",
         body_cls="dgr-theme dgr-guide",
