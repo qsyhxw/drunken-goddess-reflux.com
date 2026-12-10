@@ -24,7 +24,7 @@
     "name": "Drunken Goddess Reflux Guide",
     "tagline": "Keys, cards, drinks, achievements and all 11 endings for Drunken Goddess Reflux.",
     "disclaimer": "Unofficial fan handbook. Not affiliated with WHO YOU or Alliance Arts.",
-    "version": "Checked 2026-12-10 · Steam PC launch build",
+    "version": "Checked 2026-12-10 · Ver. 1.0.0 (Steam PC)",
     "columns": [
       {
         "label": "Endings & key routes",
@@ -42,7 +42,7 @@
     "official": [
       {
         "label": "Drunken Goddess Reflux on Steam",
-        "href": "https://store.steampowered.com/search/?term=Drunken+Goddess+Reflux"
+        "href": "https://store.steampowered.com/app/4150720/Drunken_Goddess_Reflux/"
       }
     ],
     "info": [
@@ -69,9 +69,9 @@
     {
       "label": "All 11 endings",
       "href": "/endings/",
-      "img": "/assets/steam/trailer-5.jpg",
-      "alt": "Femme Soule leaning across the bar mat during a high-stakes showdown",
-      "blurb": "Filterable table of 2 True, 2 Happy and 7 Bad endings with routes."
+      "img": "/assets/frames/final-choice-hell.webp",
+      "alt": "Final bar decision showing Close Hell and Keep Toasting glasses with Femme Soule",
+      "blurb": "Filterable table: 1 True, 1 Door True?, 2 Happy and 7 Bad endings."
     },
     {
       "label": "All 12 cards & levels",
@@ -83,30 +83,30 @@
     {
       "label": "All 12 drinks & ABV",
       "href": "/drinks/",
-      "img": "/assets/steam/bar-bg.jpg",
-      "alt": "Purple neon-lit bottle shelves inside Pandemonium bar",
+      "img": "/assets/frames/showdown-bottles.webp",
+      "alt": "Three liquor bottles labeled 5, 1, and 1 ABV above the Challenge Bonus panel",
       "blurb": "Base drinks, 7 House Specials, Water, Hellspirytus and Astaquila."
     },
     {
       "label": "Beginner guide & rules",
       "href": "/beginner-guide/",
-      "img": "/assets/steam/capsule-616x353.jpg",
-      "alt": "Key art of Femme Soule holding a glowing pink bottle and shot glass",
+      "img": "/assets/frames/overkill-bonus.webp",
+      "alt": "Overkill Bonus banner with Femme at 121/78 intoxication and red candles on the counter",
       "blurb": "First 30 minutes, candles at Lv 3/6/10, Overkill and saving."
     },
     {
       "label": "All 35 achievements",
       "href": "/achievements/",
-      "img": "/assets/steam/trailer-1.jpg",
-      "alt": "Red-and-black cards laid out on the Pandemonium bar mat for high-ABV combos",
-      "blurb": "99 ABV double-stack setup, Black Bunny secret and hidden milestones."
+      "img": "/assets/frames/ending-self-pollution.webp",
+      "alt": "Bar showdown screen with Femme reacting and View Status button on the right",
+      "blurb": "Complete 35-item tracker, 99 ABV double-stack and Black Bunny."
     },
     {
       "label": "Platforms, Deck & Demo",
       "href": "/platforms/",
-      "img": "/assets/steam/trailer-3.jpg",
-      "alt": "Pandemonium bar showdown view on PC with shot glasses and scoreboard",
-      "blurb": "Steam PC price, Steam Deck, Mac, Mobile, PS5/Switch and Demo status."
+      "img": "/assets/frames/title-menu-v100.webp",
+      "alt": "Drunken Goddess Reflux Ver. 1.0.0 PC title screen showing New Game and 99 Showdowns",
+      "blurb": "Steam PC ($4.99), Steam Deck Proton, Mac/Console and Demo status."
     }
   ],
   "updates": [
@@ -180,7 +180,7 @@
     },
     {
       "q": "How many endings does Drunken Goddess Reflux have?",
-      "a": "There are 11 endings in total: 2 True endings (Goddess Regained and Riveder le Stelle), 2 Happy endings (Paradise Lost and A Toast to Hell), and 7 Bad endings.",
+      "a": "There are 11 endings in total: 1 real True ending (Goddess Regained), 1 door ending labeled \"True End?\" (Riveder le Stelle), 2 Happy endings (Paradise Lost and A Toast to Hell), and 7 Bad endings.",
       "href": "/endings/"
     },
     {
@@ -205,7 +205,7 @@
     },
     {
       "q": "Is Drunken Goddess Reflux on Mac, Mobile, PS5, Switch, or Steam Deck?",
-      "a": "Drunken Goddess Reflux launched on Steam (Windows PC) for $4.99 on December 8, 2026. There are no official native Mac, iOS/Android mobile, PS5, or Nintendo Switch versions, and the public Steam demo was canceled in October 2026.",
+      "a": "It launched on Steam (Windows PC, Ver. 1.0.0) for $4.99 on December 8, 2026. On Steam Deck, the Windows Steam build runs via Proton (check your Steam Library for the current compatibility badge). There are no official native Mac, mobile, PS5, or Switch ports, and the public Steam demo was canceled in October 2026.",
       "href": "/platforms/"
     },
     {

@@ -4,8 +4,8 @@
 /* ---- Hero Banner (compact on 390px mobile so H2 + cards show above the fold) ---- */
 .dgr-hero {
   position: relative;
-  margin: 16px 0 0;
-  padding: 32px 28px 28px;
+  margin: 12px 0 0;
+  padding: 22px 24px 20px;
   border-radius: 14px;
   border: 1px solid var(--line-bright);
   background: #160a18 url("/assets/steam/bar-bg.jpg") center 40% / cover no-repeat;
@@ -35,22 +35,22 @@
   text-transform: uppercase;
 }
 .dgr-hero h1 {
-  margin: 0 0 10px;
-  font-size: clamp(1.75rem, 4.4vw, 2.85rem);
+  margin: 0 0 6px;
+  font-size: clamp(1.65rem, 3.8vw, 2.45rem);
   line-height: 1.1;
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.7);
 }
 .dgr-deck {
-  max-width: 54ch;
-  margin: 0 0 14px;
-  font-size: 1.04rem;
+  max-width: 58ch;
+  margin: 0 0 10px;
+  font-size: 0.98rem;
   color: #f3e4f1;
 }
 .dgr-status {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 18px;
+  gap: 7px;
+  margin: 0 0 12px;
   padding: 0;
   list-style: none;
 }
@@ -68,8 +68,8 @@
 
 /* ---- Section Headings ---- */
 .dgr-sec {
-  margin: 34px 0 14px;
-  padding-bottom: 8px;
+  margin: 22px 0 12px;
+  padding-bottom: 6px;
   border-bottom: 1px solid var(--line);
   display: flex;
   align-items: center;
@@ -131,7 +131,24 @@
   line-height: 1.28;
   color: var(--pink-hi);
 }
-.dgr-card-text { font-size: 0.89rem; line-height: 1.48; color: var(--muted); }
+.dgr-card-text { font-size: 0.86rem; line-height: 1.44; color: var(--muted); }
+
+/* ---- Above-the-fold Compact Data Preview Strip ---- */
+.dgr-fold-preview {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 16px;
+  align-items: center;
+  margin-top: 12px;
+  padding: 11px 16px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, rgba(52, 232, 138, 0.1), rgba(255, 76, 161, 0.09));
+  border: 1px solid var(--line-bright);
+  font-size: 0.9rem;
+}
+.dgr-fold-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.dgr-fold-route { color: var(--ink); line-height: 1.45; }
+.dgr-fold-route strong { color: var(--green); margin-right: 6px; text-transform: uppercase; font-size: 0.76rem; letter-spacing: 0.06em; }
 
 /* ---- Data Preview: Scoreboard Endings at a Glance ---- */
 .dgr-route-strip {
@@ -276,7 +293,8 @@
   .dgr-sec { margin: 22px 0 12px; font-size: 1.2rem; }
   .dgr-cards { gap: 10px; }
   .dgr-card-body { padding: 9px 10px 11px; gap: 3px; }
-  .dgr-card strong { font-size: 0.88rem; }
-  .dgr-card-text { font-size: 0.78rem; line-height: 1.38; }
+  .dgr-card strong { font-size: 0.9rem; }
+  .dgr-card-text { font-size: 0.84rem; line-height: 1.4; }
+  .dgr-fold-preview { grid-template-columns: 1fr; padding: 10px 12px; font-size: 0.85rem; }
   .dgr-updates li { grid-template-columns: 1fr; padding: 10px 14px; }
 }

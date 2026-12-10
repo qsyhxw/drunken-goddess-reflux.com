@@ -212,11 +212,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   display: block;
   width: 100%;
   height: auto;
-  max-height: min(62vh, 460px);
-  object-fit: cover;
+  max-height: min(62vh, 480px);
+  object-fit: contain;
   border-radius: 10px;
   border: 1px solid var(--line-bright);
-  background: var(--panel);
+  background: #0b050d;
 }
 .guide-fig figcaption { font-size: 0.86rem; color: var(--muted); margin-top: 6px; }
 
@@ -402,7 +402,7 @@ ol li, ul li { margin: 0.42em 0; }
   padding-top: 12px;
   padding-bottom: 12px;
 }
-.footer-info a { color: var(--muted); text-decoration: none; padding: 6px 0; min-height: 36px; display: inline-flex; align-items: center; }
+.footer-info a { color: var(--muted); text-decoration: none; padding: 8px 4px; min-height: 44px; display: inline-flex; align-items: center; }
 .footer-info a:hover { color: var(--pink-hi); }
 
 /* ---- Breakpoints (Mobile-first 390px) ---- */
