@@ -1,0 +1,282 @@
+/* Drunken Goddess Reflux — Homepage Hub Layout (only loaded on /, SOP 02 §2.1 & 08 F9) */
+.dgr-hub main { padding-bottom: 24px; }
+
+/* ---- Hero Banner (compact on 390px mobile so H2 + cards show above the fold) ---- */
+.dgr-hero {
+  position: relative;
+  margin: 16px 0 0;
+  padding: 32px 28px 28px;
+  border-radius: 14px;
+  border: 1px solid var(--line-bright);
+  background: #160a18 url("/assets/steam/bar-bg.jpg") center 40% / cover no-repeat;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+.dgr-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(95deg, rgba(16, 8, 18, 0.95) 0%, rgba(20, 10, 24, 0.84) 55%, rgba(20, 10, 24, 0.45) 100%),
+    linear-gradient(0deg, rgba(16, 8, 18, 0.82) 0%, transparent 45%);
+}
+.dgr-hero > * { position: relative; z-index: 1; }
+.dgr-kicker {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(217, 43, 90, 0.25);
+  border: 1px solid rgba(255, 76, 161, 0.55);
+  color: #ffc2e1;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.dgr-hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(1.75rem, 4.4vw, 2.85rem);
+  line-height: 1.1;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.7);
+}
+.dgr-deck {
+  max-width: 54ch;
+  margin: 0 0 14px;
+  font-size: 1.04rem;
+  color: #f3e4f1;
+}
+.dgr-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+.dgr-status li {
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: rgba(16, 8, 18, 0.82);
+  border: 1px solid var(--line-bright);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.dgr-status li.live { border-color: rgba(52, 232, 138, 0.5); color: var(--green); }
+.dgr-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ---- Section Headings ---- */
+.dgr-sec {
+  margin: 34px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dgr-sec::before {
+  content: "";
+  width: 5px;
+  height: 1.05em;
+  border-radius: 3px;
+  background: var(--pink);
+  flex-shrink: 0;
+}
+
+/* ---- Task Cards Grid (3 cols desktop, 2 cols mobile) ---- */
+.dgr-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.dgr-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.16s, transform 0.16s, background 0.16s;
+}
+.dgr-card:hover {
+  border-color: var(--pink);
+  background: var(--panel2);
+  transform: translateY(-2px);
+}
+.dgr-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-bottom: 1px solid var(--line);
+}
+.dgr-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 13px 14px 15px;
+  flex: 1;
+}
+.dgr-card strong {
+  font-family: var(--display);
+  font-size: 1.02rem;
+  line-height: 1.28;
+  color: var(--pink-hi);
+}
+.dgr-card-text { font-size: 0.89rem; line-height: 1.48; color: var(--muted); }
+
+/* ---- Data Preview: Scoreboard Endings at a Glance ---- */
+.dgr-route-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, rgba(52, 232, 138, 0.08), rgba(255, 76, 161, 0.08));
+  border: 1px solid var(--line-bright);
+  font-size: 0.92rem;
+}
+.dgr-route-strip strong { color: var(--green); text-transform: uppercase; font-size: 0.78rem; letter-spacing: 0.08em; }
+
+.dgr-glance {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.dgr-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 16px 14px;
+}
+.dgr-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.dgr-panel-head h3 { margin: 0; font-size: 1.05rem; }
+.dgr-panel ul { margin: 0; padding-left: 1.15em; }
+.dgr-panel li { margin: 0.36em 0; font-size: 0.93rem; }
+.dgr-panel li a { text-decoration: none; }
+.dgr-panel li a:hover { text-decoration: underline; }
+
+/* ---- Updates Band ---- */
+.dgr-updates {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.dgr-updates li {
+  display: grid;
+  grid-template-columns: 7.2rem minmax(0, 1fr);
+  gap: 4px 16px;
+  align-items: baseline;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.94rem;
+}
+.dgr-updates li:last-child { border-bottom: 0; }
+.dgr-updates time { font-size: 0.82rem; font-weight: 700; color: var(--green); letter-spacing: 0.04em; }
+
+/* ---- All Guides by Task ---- */
+.dgr-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.dgr-group {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+}
+.dgr-group h3 { margin: 0 0 4px; color: var(--pink-hi); }
+.dgr-group > p { margin: 0 0 10px; font-size: 0.88rem; color: var(--muted); }
+.dgr-group ul { list-style: none; margin: 0; padding: 0; }
+.dgr-group li a {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.93rem;
+  color: var(--ink);
+}
+.dgr-group li a:hover { color: var(--pink-hi); }
+.dgr-group li a span { font-weight: 400; font-size: 0.82rem; color: var(--muted); }
+
+/* ---- Short Game Summary & FAQ ---- */
+.dgr-summary {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  font-size: 0.95rem;
+}
+.dgr-summary p:last-child { margin-bottom: 0; }
+
+.dgr-faq { display: grid; gap: 10px; }
+.dgr-faq details {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.dgr-faq summary {
+  cursor: pointer;
+  list-style: none;
+  position: relative;
+  min-height: 48px;
+  padding: 13px 44px 13px 16px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: #fff3fc;
+}
+.dgr-faq summary::-webkit-details-marker { display: none; }
+.dgr-faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 16px;
+  top: 10px;
+  font: 700 20px/1.3 var(--body);
+  color: var(--pink-hi);
+}
+.dgr-faq details[open] summary { border-bottom: 1px solid var(--line); background: var(--panel2); }
+.dgr-faq details[open] summary::after { content: "–"; color: var(--green); }
+.dgr-faq p { margin: 0; padding: 12px 16px 4px; font-size: 0.94rem; }
+.dgr-faq-more { display: inline-block; padding: 6px 16px 14px; font-size: 0.88rem; font-weight: 700; }
+
+/* ---- Responsive Breakpoints ---- */
+@media (max-width: 900px) {
+  .dgr-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dgr-glance, .dgr-groups { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .dgr-hero { margin-top: 10px; padding: 18px 16px 16px; border-radius: 10px; }
+  .dgr-kicker { font-size: 0.68rem; margin-bottom: 6px; padding: 2px 8px; }
+  .dgr-hero h1 { font-size: 1.52rem; margin-bottom: 6px; }
+  .dgr-deck { font-size: 0.93rem; line-height: 1.48; margin-bottom: 10px; }
+  .dgr-status { gap: 5px; margin-bottom: 12px; }
+  .dgr-status li { font-size: 0.74rem; padding: 2px 8px; }
+  .dgr-actions { gap: 8px; }
+  .dgr-actions .btn { flex: 1 1 auto; padding: 9px 12px; font-size: 0.88rem; }
+  .dgr-sec { margin: 22px 0 12px; font-size: 1.2rem; }
+  .dgr-cards { gap: 10px; }
+  .dgr-card-body { padding: 9px 10px 11px; gap: 3px; }
+  .dgr-card strong { font-size: 0.88rem; }
+  .dgr-card-text { font-size: 0.78rem; line-height: 1.38; }
+  .dgr-updates li { grid-template-columns: 1fr; padding: 10px 14px; }
+}

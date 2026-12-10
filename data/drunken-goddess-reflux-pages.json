@@ -1,0 +1,207 @@
+{
+  "game": "drunken-goddess-reflux",
+  "name": "Drunken Goddess Reflux",
+  "base": "/",
+  "site": "https://drunken-goddess-reflux.com",
+  "sections": [
+    { "id": "endings", "label": "Endings" },
+    { "id": "keys", "label": "Keys" },
+    { "id": "true-ending", "label": "True Ending" },
+    { "id": "cards", "label": "Cards" },
+    { "id": "characters", "label": "Characters" }
+  ],
+  "nav": [
+    "endings",
+    "how-to-use-keys",
+    "goddess-fragment-true-ending",
+    "cards",
+    "characters"
+  ],
+  "footer": {
+    "name": "Drunken Goddess Reflux Guide",
+    "tagline": "Keys, cards, souls and all 11 endings for Drunken Goddess Reflux.",
+    "disclaimer": "Unofficial fan handbook. Not affiliated with WHO YOU or Alliance Arts.",
+    "version": "Checked 2026-12-10 · Steam PC launch build",
+    "columns": [
+      {
+        "label": "Endings & key routes",
+        "sections": ["endings", "keys", "true-ending"]
+      },
+      {
+        "label": "Cards & Pandemonium cast",
+        "sections": ["cards", "characters"]
+      }
+    ],
+    "official": [
+      {
+        "label": "Drunken Goddess Reflux on Steam",
+        "href": "https://store.steampowered.com/search/?term=Drunken+Goddess+Reflux"
+      }
+    ],
+    "info": [
+      { "label": "About", "href": "/about/" },
+      { "label": "Contact", "href": "/contact/" },
+      { "label": "Privacy", "href": "/privacy/" }
+    ]
+  },
+  "cards": [
+    {
+      "label": "How to use the keys",
+      "href": "/how-to-use-keys/",
+      "img": "/assets/steam/trailer-3.jpg",
+      "alt": "Femme Soule behind the Pandemonium counter with mystery shot glasses",
+      "blurb": "Spend the Silver and Golden keys through dialogue at Femme's stool."
+    },
+    {
+      "label": "Goddess Fragment & true ending",
+      "href": "/goddess-fragment-true-ending/",
+      "img": "/assets/steam/trailer-2.jpg",
+      "alt": "Femme Soule pouring pink liquor with the intoxication counter visible",
+      "blurb": "Trigger Pukey Kiss with Asmoretto and pick Close Hell in Level 4."
+    },
+    {
+      "label": "All 11 endings",
+      "href": "/endings/",
+      "img": "/assets/steam/trailer-5.jpg",
+      "alt": "Femme Soule leaning across the bar mat during a high-stakes showdown",
+      "blurb": "Filterable table of 2 True, 2 Happy and 7 Bad endings with routes."
+    },
+    {
+      "label": "All 12 cards & levels",
+      "href": "/cards/",
+      "img": "/assets/steam/trailer-1.jpg",
+      "alt": "Showdown hand of deception cards on the table opposite Femme Soule",
+      "blurb": "Searchable effects, unlock drinks and Level 1 to Max scaling."
+    },
+    {
+      "label": "Femme Soule",
+      "href": "/characters/femme-soule/",
+      "img": "/assets/steam/capsule-616x353.jpg",
+      "alt": "Key art of Femme Soule holding a glowing pink bottle and shot glass",
+      "blurb": "The demon bartender, her stool prompts, room visits and Lussuria."
+    },
+    {
+      "label": "Sin Souls & drinks",
+      "href": "/characters/sin-souls/",
+      "img": "/assets/steam/bar-bg.jpg",
+      "alt": "Purple neon-lit bottle shelves inside Pandemonium bar",
+      "blurb": "Every Sin Soul paired with the drink and showdown card it unlocks."
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-12-10",
+      "text": "Added searchable filters for all 12 showdown cards and all 11 endings.",
+      "label": "Browse cards",
+      "href": "/cards/"
+    },
+    {
+      "date": "2026-12-10",
+      "text": "Published dedicated route pages for every True, Happy and Bad ending.",
+      "label": "All 11 endings",
+      "href": "/endings/"
+    },
+    {
+      "date": "2026-12-10",
+      "text": "Mapped all 7 Sin Souls to their drinks and documented the 3 Cursed Souls.",
+      "label": "Characters hub",
+      "href": "/characters/"
+    }
+  ],
+  "groups": [
+    {
+      "label": "Keys & True Ending Route",
+      "text": "Core progression steps from your first keys to closing Hell.",
+      "items": [
+        ["/how-to-use-keys/", "How to use the keys", "Silver & Golden keys at Femme's stool"],
+        ["/goddess-fragment-true-ending/", "Goddess Fragment & true ending", "Asmoretto, Pukey Kiss and Level 4"],
+        ["/endings/goddess-regained/", "Goddess Regained", "True ending via Close Hell"],
+        ["/endings/riveder-le-stelle/", "Riveder le Stelle", "True End? door route without 3 Cursed Souls"]
+      ]
+    },
+    {
+      "label": "Happy & Bad Endings",
+      "text": "Every alternate branch, trap condition and hidden trigger.",
+      "items": [
+        ["/endings/", "All 11 endings table", "Filter by True, Happy or Bad"],
+        ["/endings/paradise-lost/", "Paradise Lost", "Happy ending via Keep Toasting"],
+        ["/endings/a-toast-to-hell/", "A Toast to Hell", "Clear 99 Showdowns in Hell"],
+        ["/endings/perdition/", "Perdition", "Lose with zero candles left"],
+        ["/endings/lussuria/", "Lussuria", "Visit Femme's room a third time"],
+        ["/endings/cocytus/", "Cocytus", "Open the door holding all 3 Cursed Souls"],
+        ["/endings/darling-died/", "Darling Died", "Overkill loss then restroom stairs"],
+        ["/endings/self-pollution/", "Self-Pollution", "Cool Off down to 0 max intoxication"],
+        ["/endings/pandoras-box/", "Pandora's Box", "Examine the three paintings in order"],
+        ["/endings/behold-hell-is-within-you/", "Behold, Hell Is Within You", "Fail to close Hell or fear reality"]
+      ]
+    },
+    {
+      "label": "Cards, Drinks & Characters",
+      "text": "Showdown deck effects, drink unlocks and Pandemonium regulars.",
+      "items": [
+        ["/cards/", "All 12 cards database", "Effects, drinks and Level 1–Max values"],
+        ["/characters/", "Characters overview", "Femme, souls, Black bunny and patrons"],
+        ["/characters/femme-soule/", "Femme Soule", "Bartender mechanics and Lussuria"],
+        ["/characters/sin-souls/", "Sin Souls (7)", "Pride to Gluttony drink unlocks"],
+        ["/characters/cursed-souls/", "Cursed Souls (3)", "Restroom mirror drops and door split"]
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do you use the Silver and Golden keys in Drunken Goddess Reflux?",
+      "a": "You do not use keys from an inventory screen. After Femme returns both keys following your third win in Level 3, speak to her at the bar stool and pick the \"I want to open the door\" prompt.",
+      "href": "/how-to-use-keys/"
+    },
+    {
+      "q": "How many endings does Drunken Goddess Reflux have?",
+      "a": "There are 11 endings in total: 2 True endings (Goddess Regained and Riveder le Stelle), 2 Happy endings (Paradise Lost and A Toast to Hell), and 7 Bad endings.",
+      "href": "/endings/"
+    },
+    {
+      "q": "How do you get the Goddess Fragment for the true ending?",
+      "a": "Buy Lustful Soul I to unlock Asmoretto, drink Asmoretto to draw the Pukey Kiss card, and win a showdown after using Pukey Kiss. Then clear Level 4 and choose \"Close Hell\" for Goddess Regained.",
+      "href": "/goddess-fragment-true-ending/"
+    },
+    {
+      "q": "How do you unlock the Pukey Kiss card?",
+      "a": "Purchase Lustful Soul I during exploration (50 coins) to unlock the drink Asmoretto. Drinking Asmoretto adds Pukey Kiss, which redirects that turn's incoming intoxication onto Femme.",
+      "href": "/characters/sin-souls/"
+    },
+    {
+      "q": "Where do you find the three Cursed Souls?",
+      "a": "Check the restroom mirror after losing a showdown while you still have at least one candle left. Holding all three when opening the door triggers Cocytus instead of Riveder le Stelle.",
+      "href": "/characters/cursed-souls/"
+    },
+    {
+      "q": "What is the difference between Goddess Regained and Paradise Lost?",
+      "a": "Both follow the Level 4 showdown route, but at the final glass choosing \"Close Hell\" with the Goddess Fragment gives the true ending Goddess Regained, while choosing \"Keep Toasting\" gives the happy ending Paradise Lost.",
+      "href": "/endings/paradise-lost/"
+    }
+  ],
+  "pages": [
+    { "slug": "", "title": "Drunken Goddess Reflux Guide", "section": "", "updated": "2026-12-10" },
+    { "slug": "endings", "title": "All 11 endings", "section": "endings", "related": ["goddess-fragment-true-ending", "how-to-use-keys", "cards"], "updated": "2026-12-10", "footer": true },
+    { "slug": "how-to-use-keys", "title": "How to use the keys", "section": "keys", "related": ["goddess-fragment-true-ending", "endings", "characters/cursed-souls"], "updated": "2026-12-10", "footer": true },
+    { "slug": "goddess-fragment-true-ending", "title": "Goddess Fragment & true ending", "section": "true-ending", "related": ["how-to-use-keys", "endings/goddess-regained", "cards", "characters/sin-souls"], "updated": "2026-12-10", "footer": true },
+    { "slug": "cards", "title": "Cards & levels", "section": "cards", "related": ["characters/sin-souls", "goddess-fragment-true-ending", "endings"], "updated": "2026-12-10", "footer": true },
+    { "slug": "characters", "title": "Characters", "section": "characters", "related": ["characters/femme-soule", "characters/sin-souls", "characters/cursed-souls", "endings"], "updated": "2026-12-10", "footer": true },
+    { "slug": "characters/femme-soule", "title": "Femme Soule", "section": "characters", "related": ["how-to-use-keys", "endings/lussuria", "cards"], "updated": "2026-12-10", "footer": true },
+    { "slug": "characters/sin-souls", "title": "Sin Souls & drinks", "section": "characters", "related": ["cards", "goddess-fragment-true-ending", "characters"], "updated": "2026-12-10", "footer": true },
+    { "slug": "characters/cursed-souls", "title": "Cursed Souls", "section": "characters", "related": ["endings/cocytus", "endings/riveder-le-stelle", "how-to-use-keys"], "updated": "2026-12-10", "footer": true },
+    { "slug": "endings/goddess-regained", "title": "Goddess Regained", "section": "endings", "related": ["goddess-fragment-true-ending", "endings/paradise-lost", "endings"], "updated": "2026-12-10", "footer": true },
+    { "slug": "endings/riveder-le-stelle", "title": "Riveder le Stelle", "section": "endings", "related": ["how-to-use-keys", "characters/cursed-souls", "endings/cocytus"], "updated": "2026-12-10", "footer": true },
+    { "slug": "endings/paradise-lost", "title": "Paradise Lost", "section": "endings", "related": ["endings/goddess-regained", "goddess-fragment-true-ending", "endings"], "updated": "2026-12-10", "footer": true },
+    { "slug": "endings/a-toast-to-hell", "title": "A Toast to Hell", "section": "endings", "related": ["cards", "endings/paradise-lost", "endings"], "updated": "2026-12-10" },
+    { "slug": "endings/perdition", "title": "Perdition", "section": "endings", "related": ["endings/darling-died", "characters/cursed-souls", "endings"], "updated": "2026-12-10" },
+    { "slug": "endings/lussuria", "title": "Lussuria", "section": "endings", "related": ["characters/femme-soule", "endings/perdition", "endings"], "updated": "2026-12-10" },
+    { "slug": "endings/cocytus", "title": "Cocytus", "section": "endings", "related": ["characters/cursed-souls", "endings/riveder-le-stelle", "how-to-use-keys"], "updated": "2026-12-10" },
+    { "slug": "endings/darling-died", "title": "Darling Died", "section": "endings", "related": ["endings/perdition", "characters/cursed-souls", "endings"], "updated": "2026-12-10" },
+    { "slug": "endings/self-pollution", "title": "Self-Pollution", "section": "endings", "related": ["cards", "endings/perdition", "endings"], "updated": "2026-12-10" },
+    { "slug": "endings/pandoras-box", "title": "Pandora's Box", "section": "endings", "related": ["characters/femme-soule", "endings/lussuria", "endings"], "updated": "2026-12-10" },
+    { "slug": "endings/behold-hell-is-within-you", "title": "Behold, Hell Is Within You", "section": "endings", "related": ["goddess-fragment-true-ending", "endings/goddess-regained", "endings"], "updated": "2026-12-10" },
+    { "slug": "about", "title": "About", "plain": true, "updated": "2026-12-10" },
+    { "slug": "contact", "title": "Contact", "plain": true, "updated": "2026-12-10" },
+    { "slug": "privacy", "title": "Privacy Policy", "plain": true, "updated": "2026-12-10" }
+  ]
+}
