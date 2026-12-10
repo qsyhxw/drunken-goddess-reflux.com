@@ -33,3 +33,5 @@ table{border-collapse:collapse;width:100%;min-width:520px;font-size:.92rem}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:var(--panel2);color:var(--pink);font-weight:600;white-space:nowrap}
 tr:last-child td{border-bottom:none}
+.crumb{font-size:.9rem;margin:0 0 4px}
+.crumb a{color:var(--muted)}
