@@ -84,11 +84,11 @@
   flex-shrink: 0;
 }
 
-/* ---- Task Cards Grid (3 cols desktop, 2 cols mobile) ---- */
+/* ---- Task Cards Grid (4 cols desktop for 8 cards, 2 cols tablet/mobile) ---- */
 .dgr-cards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
   list-style: none;
   margin: 0;
   padding: 0;
