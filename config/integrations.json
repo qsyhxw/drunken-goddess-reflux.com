@@ -1,0 +1,14 @@
+{
+  "site": "drunken-goddess-reflux.com",
+  "updated": "2026-12-10",
+  "integrations": [
+    {
+      "id": "umami-analytics",
+      "type": "analytics",
+      "src": "https://stats.megabonk.org/script.js",
+      "website_id": "3aee5af9-550f-455b-a243-9a69765b480d",
+      "scope": "all_html",
+      "authorized_by": "user 2026-12-10"
+    }
+  ]
+}

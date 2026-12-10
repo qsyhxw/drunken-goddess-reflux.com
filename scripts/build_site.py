@@ -42,6 +42,7 @@ def head_html(title: str, desc: str, canonical: str, extra_css=(), extra_head=""
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 {css_block}
+<script defer src="https://stats.megabonk.org/script.js" data-website-id="3aee5af9-550f-455b-a243-9a69765b480d"></script>
 {extra_head}</head>"""
 
 
@@ -857,7 +858,7 @@ def build_trust_and_404() -> None:
 <h1>Privacy Policy</h1>
 <p class="meta-line"><span>Updated {UPDATED}</span></p>
 </header>
-<p>This site is a static HTML handbook hosted via Cloudflare Pages. Cloudflare may process standard server request logs and may inject Cloudflare Web Analytics (RUM) to measure page performance.</p>
+<p>This site is a static HTML handbook hosted via Cloudflare Pages. Cloudflare may process standard server request logs and may inject Cloudflare Web Analytics (RUM) to measure page performance. We also use self-hosted, privacy-friendly Umami analytics (<code>stats.megabonk.org</code>) without tracking cookies to understand aggregate page views.</p>
 <h2>Advertising and cookies</h2>
 <p>We do not run third-party advertising networks or account logins on this site at the moment. If an advertising partner is added in the future, this policy will be updated before deployment.</p>
 <h2>Email inquiries</h2>
