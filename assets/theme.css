@@ -1,0 +1,29 @@
+/* Drunken Goddess Reflux theme: from the Steam header art (dark bar, neon pink, lavender, gothic display type) */
+:root{--bg:#140a14;--panel:#21111f;--panel2:#2b1629;--ink:#f4e8f2;--muted:#b9a3b8;--pink:#ff4fa3;--lav:#9078a8;--line:#3d2440;--red:#c92a57}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;-webkit-text-size-adjust:100%}
+h1,h2,h3,.brand{font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;letter-spacing:.01em}
+h1{font-size:clamp(1.6rem,4vw,2.1rem);margin:.3em 0 .4em;line-height:1.2}
+h2{color:var(--pink);font-weight:600;font-size:1.3rem;margin:1.6em 0 .4em}
+a{color:var(--pink)}
+a:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.site-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;padding:12px 16px;background:var(--panel);border-bottom:2px solid var(--line)}
+.brand{color:var(--ink);text-decoration:none;font-size:1.15rem}
+.brand span{color:var(--pink)}
+.site-head nav a{color:var(--ink);text-decoration:none;margin-left:14px;padding:8px 0;display:inline-block;border-bottom:2px solid transparent;min-height:44px;line-height:28px}
+.site-head nav a:hover,.site-head nav a[aria-current="page"]{border-bottom-color:var(--pink)}
+.wrap{max-width:780px;margin:0 auto;padding:24px 16px 32px}
+.hero{padding:8px 0 4px}
+.tag{display:inline-block;background:var(--red);color:#fff;font-size:.75rem;padding:2px 10px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase}
+.lede{font-size:1.05rem;color:var(--ink)}
+.tasks{list-style:none;padding:0;margin:14px 0}
+.tasks a{display:block;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0;text-decoration:none;color:var(--ink)}
+.tasks a strong{color:var(--pink);font-family:"Palatino Linotype",Georgia,serif;font-size:1.05rem}
+.tasks a:hover{border-color:var(--pink)}
+.tasks small{display:block;color:var(--muted);margin-top:2px}
+.note{color:var(--muted);font-size:.92rem}
+.box{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--lav);border-radius:8px;padding:12px 14px;margin:16px 0}
+ol li,ul li{margin:.35em 0}
+.site-foot{border-top:1px solid var(--line);padding:18px 16px;color:var(--muted);text-align:center;font-size:.9rem}
+.site-foot a{color:var(--muted)}
+@media (max-width:600px){.site-head nav a{margin-left:12px}.wrap{padding:18px 14px 28px}}

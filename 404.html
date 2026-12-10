@@ -1,29 +1,30 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <!-- v3：这是没有共享模板时的兜底样式。有 site-kit 时改用站点外壳（页头、页脚、site.css），保留 noindex、不加广告；统计/必要运行脚本默认不加，本站有明确授权时按00 §2.1集成清单例外接入；资源用 /assets/... 根相对路径。 -->
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex,follow">
-  <title>Page not found | {{SITE_NAME}}</title>
-  <style>
-    :root { color-scheme: dark; }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: #0c1218; color: #f1f5f9; font: 1.125rem/1.65 system-ui, sans-serif; }
-    main { max-width: 42rem; margin: 12vh auto; padding: 1.5rem; }
-    .status { color: #c7ab76; font-weight: 700; letter-spacing: .08em; }
-    h1 { font-size: clamp(1.75rem, 6vw, 2.5rem); line-height: 1.2; }
-    p { color: #c5cfdb; }
-    a { color: #f3cf84; text-underline-offset: .2em; }
-    a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found | Drunken Goddess Reflux Guide</title>
+<meta name="description" content="This page does not exist.">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#140a14">
+<link rel="stylesheet" href="/assets/theme.css">
 </head>
 <body>
-  <main>
-    <p class="status">404</p>
-    <h1>That page could not be found</h1>
-    <p>The address may be incorrect, or the page may have moved.</p>
-    <p><a href="{{HOME_URL}}">Return to {{SITE_NAME}} home</a></p>
-  </main>
+<header class="site-head">
+<a class="brand" href="/">Drunken Goddess Reflux <span>Guide</span></a>
+<nav><a href="/how-to-use-keys/">Keys</a><a href="/goddess-fragment-true-ending/">True ending</a><a href="/about/">About</a></nav>
+</header>
+<main class="wrap">
+<h1>Page not found</h1>
+<p>This page does not exist or has moved. Try one of these:</p>
+<ul class="tasks">
+<li><a href="/how-to-use-keys/"><strong>How to use the keys</strong></a></li>
+<li><a href="/goddess-fragment-true-ending/"><strong>Goddess Fragment and the true ending</strong></a></li>
+</ul>
+</main>
+<footer class="site-foot">
+<p>Unofficial fan guide. Not affiliated with WHO YOU or Alliance Arts.</p>
+<p><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a></p>
+</footer>
 </body>
 </html>
