@@ -7,6 +7,7 @@ to sync navigation, breadcrumbs, related tasks, unified footer, and sitemap.
 """
 import html
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -18,6 +19,7 @@ CSS_VER = "20261210c"
 SITE = "https://drunken-goddess-reflux.com"
 STEAM_URL = "https://store.steampowered.com/app/4150720/Drunken_Goddess_Reflux/"
 UPDATED = "2026-12-10"
+PATCH_URL = "https://store.steampowered.com/news/app/4150720/view/699909759597281885"
 
 
 def analytics_tags() -> str:
@@ -75,6 +77,10 @@ def header_html() -> str:
 def page_shell(title: str, desc: str, rel_url: str, body_cls: str, data_format: str, main_html: str,
                extra_css=(), extra_head="", noindex=False, extra_script="") -> str:
     canonical = SITE + rel_url
+    preview = re.search(r'<img src="(/assets/frames/[^"]+)"', main_html)
+    if preview and not noindex:
+        extra_head += f'<meta property="og:image" content="{SITE}{e(preview.group(1))}">\n'
+
     fmt_attr = f' data-format="{data_format}"' if data_format else ""
     return (
         head_html(title, desc, canonical, extra_css=extra_css, extra_head=extra_head, noindex=noindex)
@@ -152,11 +158,11 @@ def build_homepage(m: dict) -> str:
 <h1>Drunken Goddess Reflux Guide</h1>
 <p class="dgr-deck">Stuck at Femme's stool with the keys, or chasing the Goddess Fragment true ending? Jump straight to the route, card table, or ending trigger you need.</p>
 <ul class="dgr-status" aria-label="Game status">
-<li>Steam PC · Ver. 1.0.0</li>
+<li>Steam PC · Ver. 1.0.1</li>
 <li>$4.99</li>
 <li>Released 2026-12-08</li>
 <li>11 Endings · 12 Cards</li>
-<li class="live">Updated {UPDATED}</li>
+<li class="live">Updated 2026-12-12</li>
 </ul>
 <div class="dgr-actions">
 <a class="btn" href="/how-to-use-keys/">Keys &amp; door guide</a>
@@ -237,7 +243,7 @@ def build_homepage(m: dict) -> str:
 
     return page_shell(
         title="Drunken Goddess Reflux Guide: Keys, Cards & All 11 Endings",
-        desc="Unofficial guide to Drunken Goddess Reflux (Ver. 1.0.0): keys, all 11 endings, 12 cards, 12 drinks, 35 achievements and the true ending route.",
+        desc="Unofficial guide to Drunken Goddess Reflux (Ver. 1.0.1): keys, all 11 endings, 12 cards, 12 drinks, 35 achievements and the true ending route.",
         rel_url="/",
         body_cls="dgr-theme dgr-hub",
         data_format="hub",
@@ -251,7 +257,7 @@ def build_keys_page() -> str:
     main = f"""<article class="prose">
 <header class="article-head">
 <h1>How to Use the Keys in Drunken Goddess Reflux</h1>
-<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated {UPDATED} · Steam PC</span><span class="badge b-green">Progression</span></p>
+<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-12 · Steam PC</span><span class="badge b-green">Progression</span></p>
 <div class="answer-box"><p><strong>Short answer:</strong> You do not click the keys in an inventory menu. Spend both keys through dialogue with Femme at her bar stool: once she returns them after Level 3, select <strong>"I want to open the door"</strong> to use the Silver and Golden keys.</p></div>
 </header>
 {fig_html("/assets/frames/final-choice-hell.webp", 959, 540, "In-game bar counter showing the floating golden key on the left and two shot glasses labeled Close Hell and Keep Toasting", "Late-game bar counter with the golden key beside Femme Soule.", eager=True)}
@@ -266,12 +272,12 @@ def build_keys_page() -> str:
 <ul>
 <li><strong>Open the door with &lt;3 Cursed Souls:</strong> Triggers <a href="/endings/riveder-le-stelle/">Riveder le Stelle</a> ("True End?").</li>
 <li><strong>Open the door with all 3 Cursed Souls:</strong> Triggers the bad ending <a href="/endings/cocytus/">Cocytus</a> (see <a href="/characters/cursed-souls/">Cursed Souls</a>).</li>
-<li><strong>Keep going for Level 4 (third key / Goddess Fragment):</strong> Do not stop at the door if you want the true ending. Unlock Asmoretto via <a href="/characters/sin-souls/">Lustful Soul I</a>, win a match after using <a href="/cards/">Pukey Kiss</a> to obtain the Goddess Fragment, and follow the <a href="/goddess-fragment-true-ending/">Goddess Fragment and true ending route</a> to unlock <a href="/endings/goddess-regained/">Goddess Regained</a>.</li>
+<li><strong>Keep going for Level 4 (third key / Goddess Fragment):</strong> Before choosing a route, check that you have the fragment. Unlock Asmoretto via <a href="/characters/sin-souls/">Lustful Soul I</a>, win a match after using <a href="/cards/">Pukey Kiss</a> to obtain the Goddess Fragment, then choose <strong>I want to close Hell</strong> and <strong>Swallow the pain of reality</strong> at the stool. See the <a href="/goddess-fragment-true-ending/">Level 4 route</a> for the final glass.</li>
 </ul>
 </article>"""
     return page_shell(
         title="How to Use the Keys in Drunken Goddess Reflux",
-        desc="How to use the Silver and Golden keys in Drunken Goddess Reflux, and how Femme takes and returns them.",
+        desc="Get both keys back after Level 3 in Drunken Goddess Reflux. Compare the door endings with the Goddess Fragment choice that opens Level 4.",
         rel_url="/how-to-use-keys/",
         body_cls="dgr-theme dgr-guide",
         data_format="other",
@@ -283,7 +289,7 @@ def build_true_ending_page() -> str:
     main = f"""<article class="prose">
 <header class="article-head">
 <h1>Goddess Fragment and the True Ending</h1>
-<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated {UPDATED} · Steam PC</span><span class="badge b-true">True End Route</span></p>
+<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-12 · Steam PC</span><span class="badge b-true">True End Route</span></p>
 <div class="answer-box"><p><strong>Short answer:</strong> Obtain the <strong>Goddess Fragment</strong> by winning a showdown after drinking <strong>Asmoretto</strong> and playing the <strong>Pukey Kiss</strong> card. Then win 3 rounds in Level 4 and choose <strong>"Close Hell"</strong> at the final glass to unlock <strong>Goddess Regained</strong>.</p></div>
 </header>
 {fig_html("/assets/frames/final-choice-hell.webp", 959, 540, "Level 4 final choice screen with Femme Soule and two shot glasses labeled Close Hell and Keep Toasting", "Choose Close Hell at the Level 4 final glass while holding the Goddess Fragment.", eager=True)}
@@ -295,21 +301,22 @@ def build_true_ending_page() -> str:
 </ol>
 {fig_html("/assets/frames/overkill-bonus.webp", 959, 540, "In-game Overkill Bonus banner with Femme at 121/78 intoxication and red candles burning on the right", "An Overkill win on Level 3+ opens Femme's room and unlocks Lustful Soul I in exploration.")}
 <h2>Step 2: Trigger the Goddess Fragment</h2>
-<p>Use <strong>Pukey Kiss</strong> at least once in a match where you drink Asmoretto and win that showdown. Aim for an Overkill victory at Story Level 3 or later if the fragment does not drop on an earlier standard win.</p>
+<p>Use <strong>Pukey Kiss</strong> at least once in a match where you drink Asmoretto and win that showdown. Check for the fragment before you choose a route at the stool.</p>
 <h2>Step 3: Reach Goddess Regained in Level 4</h2>
 <ol>
-<li>Carry the Goddess Fragment into Level 4 and win 3 rounds.</li>
+<li>After three Level 3 wins, Femme returns both keys. With the fragment, sit at her stool and choose <strong>I want to close Hell</strong>.</li>
+<li>Choose <strong>Swallow the pain of reality</strong> to start Level 4. This is the DELIRIUM achievement trigger. Win three more rounds to reach the two glasses.</li>
 <li>At the final glass, select <strong>"Close Hell"</strong> and confirm with <strong>"I'm sure"</strong> to unlock <a href="/endings/goddess-regained/">Goddess Regained</a>.</li>
 </ol>
 <h2>Alternate final choices</h2>
 <ul>
 <li>Picking <strong>"Keep Toasting"</strong> at the final glass unlocks the happy ending <a href="/endings/paradise-lost/">Paradise Lost</a>.</li>
-<li>Choosing <strong>"Fear the pain of reality"</strong> or failing to close Hell leads to <a href="/endings/behold-hell-is-within-you/">Behold, Hell Is Within You</a>.</li>
+<li>At the Level 3 stool, choosing <strong>"Fear the pain of reality"</strong> or trying to close Hell without the fragment leads to <a href="/endings/behold-hell-is-within-you/">Behold, Hell Is Within You</a>.</li>
 </ul>
 </article>"""
     return page_shell(
         title="Goddess Fragment and True Ending in Drunken Goddess Reflux",
-        desc="How to get the Goddess Fragment with Pukey Kiss and reach the true ending, Goddess Regained, in Drunken Goddess Reflux.",
+        desc="Get the Goddess Fragment with Pukey Kiss in Drunken Goddess Reflux, choose the Level 3 dialogue and pick the final glass for Goddess Regained.",
         rel_url="/goddess-fragment-true-ending/",
         body_cls="dgr-theme dgr-guide",
         data_format="other",
@@ -358,7 +365,7 @@ def build_cards_page() -> str:
     main = f"""<article class="prose wide">
 <header class="article-head">
 <h1>Cards in Drunken Goddess Reflux</h1>
-<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated {UPDATED} · Steam PC</span><span class="badge b-green">12 Cards</span></p>
+<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-12 · Steam PC</span><span class="badge b-green">12 Cards</span></p>
 <div class="answer-box"><p><strong>Database overview:</strong> All 10 drawable showdown cards plus 2 generated cards (Bad Buzz and Demon's Liver), with unlock drinks and Level 1 to Max scaling. Exact numbers follow the Steam launch build.</p></div>
 </header>
 <h2 style="margin-top:.3em">All 12 showdown cards</h2>
@@ -372,6 +379,11 @@ def build_cards_page() -> str:
 <tbody>{tr_html}</tbody>
 </table></div>
 {fig_html("/assets/frames/ending-self-pollution.webp", 959, 540, "In-game showdown screen showing Femme Soule across the bar mat with the FAM vs YOU scoreboard and View Status panel", "Cards played during a showdown modify shot proofs, hand draws, or intoxication totals.")}
+<h2 id="cool-off">Does Cool Off permanently lower your limit?</h2>
+<p>Plan around the lower cap for the rest of the run. <a href="https://gaming.stackexchange.com/questions/421940/does-cool-offs-reduced-max-intoxication-persist-after-the-round-ends">Players report</a> that it carries into the next round and resets on New Game. The exact reset point is disputed, so check the second number on your YOU meter before spending another card.</p>
+<p>At <strong>14/16</strong>, a Level 1 Cool Off takes you to <strong>6/13</strong>. That leaves 7 points of room instead of 2. You gained 5 points of breathing room because the card also took 3 off your limit. If you can already take the next shot safely, save the card.</p>
+<h2 id="view-hand">Check your cards before accepting Femme’s Deception</h2>
+<p>When Femme proposes a rule, select <strong>View Hand</strong> before you decide. Look for Check to inspect a glass or Breakthrough to skip your drink. Since <a href="{PATCH_URL}">version 1.0.1</a>, you can also pause while a Drunken Deception card is active.</p>
 <h2>Cards that unlock endings</h2>
 <ul>
 <li><strong>Pukey Kiss (Asmoretto):</strong> Winning a showdown after using Pukey Kiss unlocks the Goddess Fragment needed for <a href="/goddess-fragment-true-ending/">Goddess Regained</a>.</li>
@@ -623,17 +635,18 @@ def build_ending_pages() -> None:
         {
             "slug": "goddess-regained",
             "title": "Goddess Regained Ending in Drunken Goddess Reflux",
-            "desc": "How to get the Goddess Regained ending in Drunken Goddess Reflux: True end, unlock condition and steps.",
+            "desc": "Reach Goddess Regained in Drunken Goddess Reflux. Get the fragment, choose the Level 3 dialogue and confirm Close Hell at the final glass.",
             "h1": "Goddess Regained",
             "badge": ("True End", "b-true"),
             "unlock": 'Complete Level 4 and choose "Close Hell" while holding the Goddess Fragment.',
             "steps": [
                 "Unlock Asmoretto via Lustful Soul I, then win a showdown after drinking Asmoretto and using Pukey Kiss to obtain the Goddess Fragment.",
+                'After three Level 3 wins, sit at the stool with both keys and the fragment. Choose "I want to close Hell" and "Swallow the pain of reality".',
                 "Win 3 rounds in Level 4.",
                 'At the final glass, pick "Close Hell" and confirm with "I\'m sure".',
             ],
             "tips": [
-                "If the fragment does not drop on a standard win, secure an Overkill victory at Story Level 3 or later while using Pukey Kiss.",
+                "The first Close Hell choice opens the Level 3 dialogue. The second is a glass at the end of Level 4.",
                 'Sister ending: picking "Keep Toasting" on the exact same route unlocks <a href="/endings/paradise-lost/">Paradise Lost</a>.',
             ],
             "img": ("/assets/frames/final-choice-hell.webp", 959, 540, "In-game Level 4 decision showing Femme Soule behind the Close Hell and Keep Toasting shot glasses"),
@@ -659,14 +672,15 @@ def build_ending_pages() -> None:
         {
             "slug": "paradise-lost",
             "title": "Paradise Lost Ending in Drunken Goddess Reflux",
-            "desc": "How to get the Paradise Lost ending in Drunken Goddess Reflux: Happy end unlock condition and steps.",
+            "desc": "Unlock Paradise Lost in Drunken Goddess Reflux by taking the Goddess Fragment route and choosing Keep Toasting at the end of Level 4.",
             "h1": "Paradise Lost",
             "badge": ("Happy End", "b-happy"),
             "unlock": 'Complete Level 4 and choose "Keep Toasting" at the final glass.',
             "steps": [
                 "Follow the Goddess Fragment setup with Asmoretto and Pukey Kiss.",
+                'After three Level 3 wins, sit at the stool with both keys and the fragment. Choose "I want to close Hell" and "Swallow the pain of reality".',
                 "Win 3 rounds in Level 4.",
-                'At the final glass, choose "Keep Toasting" instead of "Close Hell".',
+                'At the final glass, choose "Keep Toasting" and confirm with "I’m sure" to unlock 99 Showdowns in Hell.',
             ],
             "tips": [
                 'Only the final choice separates this happy ending from <a href="/endings/goddess-regained/">Goddess Regained</a>.',
@@ -734,6 +748,7 @@ def build_ending_pages() -> None:
                 'Ask Femme at her bar stool to open the door.',
             ],
             "tips": [
+                "This ending awards the hidden achievement <strong>I'm In</strong> (#08). The separate COCYTUS achievement (#33) comes from waking in the restroom after a loss with a candle.",
                 'If you want <a href="/endings/riveder-le-stelle/">Riveder le Stelle</a> instead, open the door <em>before</em> picking up the third <a href="/characters/cursed-souls/">Cursed Soul</a>.',
             ],
             "img": ("/assets/frames/ending-cocytus.webp", 959, 540, "In-game Cocytus doorway cutscene with Femme Soule asking Are you really my Darling"),
@@ -795,22 +810,23 @@ def build_ending_pages() -> None:
         {
             "slug": "behold-hell-is-within-you",
             "title": "Behold, Hell Is Within You Ending in Drunken Goddess Reflux",
-            "desc": "How to get the Behold, Hell Is Within You ending in Drunken Goddess Reflux: Bad end unlock condition and steps.",
+            "desc": "Unlock Behold, Hell Is Within You in Drunken Goddess Reflux at the Level 3 stool, with or without the Goddess Fragment. See which choice ends the run.",
             "h1": "Behold, Hell Is Within You",
             "badge": ("Bad End", "b-bad"),
-            "unlock": 'Fail to close Hell in Level 4, or choose "Fear the pain of reality".',
+            "unlock": 'At the Level 3 stool, choose "I want to close Hell" without the Goddess Fragment, or take the Fear option with it.',
             "steps": [
-                "Reach the endgame with the Goddess Fragment so the final reality prompt appears.",
-                'Select "Fear the pain of reality" (or fail the attempt to close Hell).',
+                "Win three rounds in Level 3 and wait for Femme to return the Silver and Golden keys.",
+                'Sit at her stool and choose "I want to close Hell." Without the fragment, this ends the run. If you have it, pick "Fear the pain of reality" to get the same ending.',
             ],
             "tips": [
-                'To get the true ending instead, follow <a href="/goddess-fragment-true-ending/">Goddess Fragment &amp; true ending</a> and pick "Close Hell" + "I\'m sure".',
+                'Choosing "Swallow the pain of reality" starts Level 4. For the true ending, follow <a href="/goddess-fragment-true-ending/">Goddess Fragment &amp; true ending</a> and pick "Close Hell" + "I\'m sure".',
             ],
             "img": ("/assets/frames/ending-behold-hell.webp", 959, 540, "In-game Behold Hell Is Within You cutscene showing Femme Soule holding a blue flame with dialogue Living dying none of that matters"),
         },
     ]
 
     for s in specs:
+        stamp = "2026-12-12 · Steam PC" if s["slug"] in {"goddess-regained", "behold-hell-is-within-you", "paradise-lost", "cocytus"} else f"{UPDATED} · Ver. 1.0.0"
         steps_li = "".join(f"<li>{x}</li>" for x in s["steps"])
         tips_li = "".join(f"<li>{x}</li>" for x in s["tips"])
         src, w, h, alt = s["img"]
@@ -819,7 +835,7 @@ def build_ending_pages() -> None:
         main = f"""<article class="prose">
 <header class="article-head">
 <h1>{e(s["h1"])}</h1>
-<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated {UPDATED} · Ver. 1.0.0</span><span class="badge {badge_cls}">{e(badge_label)}</span></p>
+<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated {stamp}</span><span class="badge {badge_cls}">{e(badge_label)}</span></p>
 <div class="answer-box"><p><strong>How to unlock:</strong> {e(s["unlock"])}</p></div>
 </header>
 {fig_html(src, w, h, alt, eager=True)}
@@ -904,7 +920,8 @@ def build_trust_and_404() -> None:
 <h1>Page not found</h1>
 <p class="meta-line"><span>Error 404</span></p>
 </header>
-<p>That bar route does not exist or has moved. Start from one of the main guides below:</p>
+<p>That bar route does not exist or has moved.</p>
+<h2>Find a guide</h2>
 <div class="related-links">
 <a href="/">Guide home <span aria-hidden="true">→</span></a>
 <a href="/how-to-use-keys/">How to use the keys <span aria-hidden="true">→</span></a>
@@ -916,7 +933,7 @@ def build_trust_and_404() -> None:
 </article>"""
     write_page(
         "404.html",
-        page_shell("Page not found | Drunken Goddess Reflux Guide", "This page does not exist.", "/404.html", "dgr-theme dgr-guide", "", notfound_main, noindex=True),
+        page_shell("Page not found | Drunken Goddess Reflux Guide", "Find your way back to the Drunken Goddess Reflux guides for all 11 endings, keys, the Goddess Fragment, showdown cards and characters.", "/404.html", "dgr-theme dgr-guide", "", notfound_main, noindex=True),
     )
 
 
@@ -948,7 +965,7 @@ def build_drinks_page() -> str:
         ("Beelzebourbon", "special", "House Special", "5 ABV", "Buy Gluttonous Soul I (50 coins)", '<a href="/cards/">Doping</a>'),
         ("Water", "rule", "Special Rule", "−3 ABV", "Water Chaser, Armageddon, or Heaven or Hell card", "Lowers intoxication by 3"),
         ("Hellspirytus", "rule", "Special Rule", "9 ABV", "Hellspirytus, Armageddon, or Heaven or Hell card", "Heavy finisher / 99 ABV base"),
-        ("Astaquila", "rule", "Special Rule", "Half of Femme's intoxication", "Level 3+ when Femme triggers the Astaquila rule", "Safest early in a match"),
+        ("Astaquila", "rule", "Special Rule", "Half her meter at the trigger", "Level 3+ with the Goddess Fragment and Femme at 50% or more", "Check your remaining capacity first"),
     ]
     badge_cls = {"base": "b-green", "special": "b-happy", "rule": "b-bad"}
     tr_html = "".join(
@@ -988,7 +1005,7 @@ def build_drinks_page() -> str:
     main = f"""<article class="prose wide">
 <header class="article-head">
 <h1>All 12 Drinks in Drunken Goddess Reflux: ABV &amp; Unlocks</h1>
-<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated {UPDATED} · Steam PC</span><span class="badge b-green">12 Drinks</span></p>
+<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-12 · Steam PC</span><span class="badge b-green">12 Drinks</span></p>
 <div class="answer-box"><p><strong>Complete drink list:</strong> Every showdown draws from 2 base drinks (1 &amp; 5 ABV), 7 House Specials unlocked via <a href="/characters/sin-souls/">Sin Souls</a> (50 coins each), and 3 rule-based drinks (<strong>Water −3 ABV</strong>, <strong>Hellspirytus 9 ABV</strong>, and <strong>Astaquila</strong>).</p></div>
 </header>
 <h2 style="margin-top:.3em">Drinks &amp; ABV database</h2>
@@ -1012,7 +1029,7 @@ def build_drinks_page() -> str:
 <ul>
 <li><strong>Asmoretto (1 ABV):</strong> Unlocks <a href="/cards/">Pukey Kiss</a>, required for the <a href="/goddess-fragment-true-ending/">Goddess Fragment true ending</a>. Requires visiting Femme's room before Lustful Soul I appears.</li>
 <li><strong>Mammotreau (5 ABV) + Hellspirytus (9 ABV):</strong> Mammotreau grants <strong>Demon's Blessing</strong>; stacking two ×5 Demon's Blessing cards onto a high-ABV glass is the standard setup for the <a href="/achievements/">99 ABV achievement</a>.</li>
-<li><strong>Astaquila:</strong> Scales to half of Femme's current intoxication on Level 3+. Drink it early in a match when Femme's meter is low, or push it onto her late.</li>
+<li><strong>Astaquila:</strong> Get the <a href="/goddess-fragment-true-ending/">Goddess Fragment</a> first. From Level 3 onward, Femme can roll this rule once her meter is at least half full. If she has 40/78 when it triggers, her meter drops to 20 and the glass is worth 20 ABV. At 6/24 you have only 18 points left, so taking it would put you over. For the <a href="/achievements/">achievement</a>, you have to drink it yourself.</li>
 </ul>
 </article>"""
     return page_shell(
@@ -1030,7 +1047,7 @@ def build_beginner_guide_page() -> str:
     main = f"""<article class="prose">
 <header class="article-head">
 <h1>Drunken Goddess Reflux Beginner Guide: Rules, Candles, Overkill &amp; Saving</h1>
-<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated {UPDATED} · Steam PC</span><span class="badge b-green">Starter Handbook</span></p>
+<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-12 · Steam PC</span><span class="badge b-green">Starter Handbook</span></p>
 <div class="answer-box">
 <p><strong>First 30 minutes (5 steps):</strong></p>
 <ol style="margin:.25em 0 0;font-size:.93rem">
@@ -1045,6 +1062,19 @@ def build_beginner_guide_page() -> str:
 <h2>Core showdown rules</h2>
 <p>Each match pits you against <a href="/characters/femme-soule/">Femme Soule</a> in shot-glass roulette. Shot glasses look identical on the mat but carry different ABV values (from −3 Water to 9 Hellspirytus — see <a href="/drinks/">all 12 drinks</a>). Push Femme past her maximum intoxication before you exceed yours to win the round; winning 3 rounds clears a Story Level.</p>
 {fig_html("/assets/frames/showdown-bottles.webp", 959, 540, "In-game Level 1 Round 1 showdown showing three bottles labeled 5, 1, and 1 ABV with the FAM vs YOU scoreboard", "Read the FAM / YOU scoreboard on the right before committing a card or taking a shot.", eager=True)}
+<h2 id="rounds">How many rounds are in Level 3?</h2>
+<p>Win <strong>three rounds</strong> to get both keys back. A turn is one deal of glasses, so you can see Turn 4 while still in Round 1. The full story takes 12 wins across four levels if you take the Level 4 route.</p>
+<div class="scroll"><table>
+<caption>Femme’s maximum intoxication in rounds 1 / 2 / 3</caption>
+<thead><tr><th>Level</th><th>Straight</th><th>Strong</th></tr></thead>
+<tbody>
+<tr><th>1</th><td>6 / 12 / 18</td><td>9 / 18 / 27</td></tr>
+<tr><th>2</th><td>36 / 42 / 48</td><td>54 / 63 / 72</td></tr>
+<tr><th>3</th><td>66 / 72 / 78</td><td>99 / 108 / 117</td></tr>
+<tr><th>4</th><td>108 / 138 / 168</td><td>162 / 207 / 252</td></tr>
+</tbody></table></div>
+<p>For example, in Level 3, Round 3 on Straight, aim for <strong>88</strong> for Overkill (78 + 10). On Strong the same target is <strong>127</strong> (117 + 10). After the third win, <a href="/how-to-use-keys/">talk to Femme at the stool</a> to choose your route.</p>
+<p>Round limits checked December 12 against <a href="https://drunkengoddess.wikitactics.com/levels/">WikiTactics</a> and <a href="https://allthings.how/how-long-is-drunken-goddess-reflux/">All Things How</a>.</p>
 <h2>Player Level and Candles (lives)</h2>
 <ul>
 <li><strong>Permanent progression:</strong> Your Player Level bar fills from cumulative intoxication across every run and never resets, even on a Game Over or New Game. Leveling up raises max tolerance, hand size, and unlocks Candles.</li>
@@ -1060,7 +1090,7 @@ def build_beginner_guide_page() -> str:
 </ul>
 <h2>Story Levels, length &amp; how to save</h2>
 <ul>
-<li><strong>Story structure:</strong> Levels 1–3 cover the <a href="/how-to-use-keys/">Silver and Golden Keys</a>; Level 4 leads to <a href="/goddess-fragment-true-ending/">Goddess Regained</a> or <a href="/endings/paradise-lost/">Paradise Lost</a>; clearing Paradise Lost unlocks Level 5 (<em>99 Showdowns in Hell</em>).</li>
+<li><strong>Story structure:</strong> Levels 1–3 cover the <a href="/how-to-use-keys/">Silver and Golden Keys</a>; Level 4 leads to <a href="/goddess-fragment-true-ending/">Goddess Regained</a> or <a href="/endings/paradise-lost/">Paradise Lost</a>; clearing Paradise Lost unlocks <em>99 Showdowns in Hell</em> on the title screen.</li>
 <li><strong>Game length:</strong> A single story clear takes roughly 1–2 hours; completing all 11 endings, 35 achievements, and 99 Showdowns takes significantly longer.</li>
 <li><strong>How saving works:</strong> There is no manual save button. The game <strong>autosaves between duels</strong> during bar exploration (quitting mid-duel discards the active round). Player Level, coins, and achievements persist across New Game resets.</li>
 <li><strong>PC save file location:</strong> <code>%USERPROFILE%\\AppData\\LocalLow\\AllianceArts\\PUKEY_GODDESS_SHOT_TRICK</code> (useful if you want to back up before branching endings).</li>
@@ -1079,46 +1109,42 @@ def build_beginner_guide_page() -> str:
 
 def build_achievements_page() -> str:
     rows = [
-        # Story & Progression (3)
+        # Steam TROPHY_01 through TROPHY_35, in API order.
         ("First Toast", "story", "Story", "Start a new game and share your opening toast with Femme Soule."),
-        ("DELIRIUM", "story", "Story", 'Win 3 matches on Level 3, hold the Goddess Fragment, sit at the stool, select "I want to close Hell", and choose "Swallow the pain of reality".'),
-        ("Engagement Shot", "story", "Story", "Clear the Paradise Lost ending to unlock and launch Level 5 (99 Showdowns in Hell) from the title screen."),
-        # Duels & Cards (4)
         ("Pukey", "duels", "Duels", "Win a drinking showdown by pushing Femme Soule past her intoxication cap."),
         ("Drunken Deception", "duels", "Duels", "Play any Drunken Deception card during a showdown."),
-        ("Bad Buzz", "duels", "Duels", "Receive a Bad Buzz card into your hand under Femme's Hangover rule."),
-        ("Pukey Kiss", "duels", "Duels", 'Play the <a href="/cards/">Pukey Kiss</a> card (unlocked by drinking Asmoretto).'),
-        # Drinks (10)
         ("Water", "drinks", "Drinks", "Experience Femme applying the Water Chaser or Armageddon rule and drink Water (−3 ABV)."),
-        ("Hellspirytus", "drinks", "Drinks", "Experience the Hellspirytus or Armageddon rule and encounter Hellspirytus (9 ABV)."),
-        ("Astaquila", "drinks", "Drinks", "Experience Femme's Astaquila rule on Level 3+ (ABV equals half of Femme's current intoxication)."),
-        ("Lucifabsinthe", "drinks", "Drinks", 'Buy Prideful Soul I (50 coins) during bar exploration to unlock <a href="/drinks/">Lucifabsinthe</a>.'),
-        ("Belphemead", "drinks", "Drinks", 'Buy Slothful Soul I (50 coins) during bar exploration to unlock <a href="/drinks/">Belphemead</a>.'),
-        ("Asmoretto", "drinks", "Drinks", 'Visit Femme\'s room via Level 3+ Overkill, then buy Lustful Soul I (50 coins) to unlock <a href="/drinks/">Asmoretto</a>.'),
-        ("Satavodka", "drinks", "Drinks", 'Buy Wrathful Soul I (50 coins) during bar exploration to unlock <a href="/drinks/">Satavodka</a>.'),
-        ("Mammotreau", "drinks", "Drinks", 'Buy Greedy Soul I (50 coins) during bar exploration to unlock <a href="/drinks/">Mammotreau</a>.'),
-        ("Leviavit", "drinks", "Drinks", 'Unlock 4 other House Specials, then buy Envious Soul I (50 coins) to unlock <a href="/drinks/">Leviavit</a>.'),
-        ("Beelzebourbon", "drinks", "Drinks", 'Buy Gluttonous Soul I (50 coins) during bar exploration to unlock <a href="/drinks/">Beelzebourbon</a>.'),
-        # Keys, Secrets & Milestones (8)
-        ("Silver Key", "secrets", "Secrets", 'Win 3 matches on Level 1 and claim the Silver Key from the wall mirror (<a href="/how-to-use-keys/">Keys guide</a>).'),
-        ("Golden Key", "secrets", "Secrets", "Win 3 matches on Level 2 and claim the Golden Key from the wall mirror."),
-        ("Goddess Fragment", "secrets", "Secrets", 'Win a showdown after drinking Asmoretto and using Pukey Kiss (<a href="/goddess-fragment-true-ending/">Full route</a>).'),
-        ("99 (99 ABV)", "secrets", "Secrets", "Upgrade Demon's Blessing with Greedy Souls II–IV (×5) and stack two ×5 cards onto one glass (×25) to cap it at 99 ABV."),
-        ("The Bunny", "secrets", "Secrets", "Spot and interact with the randomly spawning Black Bunny in the bar or Femme's room (+50 coins + lore note)."),
-        ("One-Night Stand", "secrets", "Secrets", "Score an Overkill win (10+ over Femme's max intoxication) on Level 3+ to wake up in Femme's room."),
-        ("Overkill Loss", "secrets", "Secrets", "Lose a showdown by finishing 10+ points over your own maximum intoxication limit."),
-        ("Flat Broke", "secrets", "Secrets", "Spend down to 0 coins during a run."),
-        # Hidden Endings (10)
         ("PERDITION", "endings", "Endings", 'Lose a showdown with 0 candles left (<a href="/endings/perdition/">Route</a>).'),
         ("LUSSURIA", "endings", "Endings", 'Visit Femme\'s room a third time after Overkill wins (<a href="/endings/lussuria/">Route</a>).'),
-        ("COCYTUS", "endings", "Endings", 'Open the door with both keys while holding all 3 Cursed Souls (<a href="/endings/cocytus/">Route</a>).'),
+        ("RIVEDER LE STELLE", "endings", "Endings", 'Open the door with both keys before collecting all 3 Cursed Souls (<a href="/endings/riveder-le-stelle/">Route</a>).'),
+        ("I'm In", "endings", "Endings", 'Reach the COCYTUS ending: open the door with both keys while holding all 3 Cursed Souls (<a href="/endings/cocytus/">Route</a>).'),
         ("DARLING DIED", "endings", "Endings", 'Suffer an Overkill loss, then go down the restroom stairs (<a href="/endings/darling-died/">Route</a>).'),
         ("SELF-POLLUTION", "endings", "Endings", 'Use Cool Off repeatedly until max intoxication drops to 0 before glass selection (<a href="/endings/self-pollution/">Route</a>).'),
         ("PANDORA'S BOX", "endings", "Endings", 'Inspect all 3 paintings in order: Room → Restroom → Bar armor (<a href="/endings/pandoras-box/">Route</a>).'),
-        ("BEHOLD, HELL IS WITHIN YOU", "endings", "Endings", 'Fail to close Hell or choose "Fear the pain of reality" (<a href="/endings/behold-hell-is-within-you/">Route</a>).'),
-        ("RIVEDER LE STELLE (TRUE END?)", "endings", "Endings", 'Open the door with both keys before collecting all 3 Cursed Souls (<a href="/endings/riveder-le-stelle/">Route</a>).'),
+        ("BEHOLD, HELL IS WITHIN YOU", "endings", "Endings", 'At the Level 3 stool, try to close Hell without the fragment or choose "Fear the pain of reality" (<a href="/endings/behold-hell-is-within-you/">Route</a>).'),
         ("GODDESS REGAINED", "endings", "Endings", 'Complete Level 4 with the Goddess Fragment and pick "Close Hell" (<a href="/endings/goddess-regained/">Route</a>).'),
-        ("PARADISE LOST / A TOAST TO HELL", "endings", "Endings", 'Pick "Keep Toasting" in Level 4 (<a href="/endings/paradise-lost/">Paradise Lost</a>) or clear 99 Showdowns (<a href="/endings/a-toast-to-hell/">A Toast to Hell</a>).'),
+        ("PARADISE LOST", "endings", "Endings", 'Pick "Keep Toasting" at the final glass in Level 4 and confirm (<a href="/endings/paradise-lost/">Route</a>).'),
+        ("Lucifabsinthe", "drinks", "Drinks", 'Buy Prideful Soul I (50 coins) during bar exploration to unlock <a href="/drinks/">Lucifabsinthe</a>, then drink it in a showdown.'),
+        ("Mammotreau", "drinks", "Drinks", 'Buy Greedy Soul I (50 coins) during bar exploration to unlock <a href="/drinks/">Mammotreau</a>, then drink it in a showdown.'),
+        ("Asmoretto", "drinks", "Drinks", 'Visit Femme\'s room via Level 3+ Overkill, then buy Lustful Soul I (50 coins) to unlock <a href="/drinks/">Asmoretto</a>, then drink it in a showdown.'),
+        ("Leviavit", "drinks", "Drinks", 'Unlock 4 other House Specials, then buy Envious Soul I (50 coins) to unlock <a href="/drinks/">Leviavit</a>, then drink it in a showdown.'),
+        ("Beelzebourbon", "drinks", "Drinks", 'Buy Gluttonous Soul I (50 coins) during bar exploration to unlock <a href="/drinks/">Beelzebourbon</a>, then drink it in a showdown.'),
+        ("Satavodka", "drinks", "Drinks", 'Buy Wrathful Soul I (50 coins) during bar exploration to unlock <a href="/drinks/">Satavodka</a>, then drink it in a showdown.'),
+        ("Belphemead", "drinks", "Drinks", 'Buy Slothful Soul I (50 coins) during bar exploration to unlock <a href="/drinks/">Belphemead</a>, then drink it in a showdown.'),
+        ("Hellspirytus", "drinks", "Drinks", "Experience the Hellspirytus or Armageddon rule and drink Hellspirytus (9 ABV)."),
+        ("Astaquila", "drinks", "Drinks", 'Get the Goddess Fragment. From Level 3, wait for Femme to reach half her limit and roll the <a href="/drinks/">Astaquila rule</a>. Drink the glass yourself.'),
+        ("Engagement Shot", "story", "Story", "Clear the Paradise Lost ending to unlock and launch Level 5 (99 Showdowns in Hell) from the title screen."),
+        ("Bad Buzz", "duels", "Duels", "Receive a Bad Buzz card into your hand under Femme's Hangover rule."),
+        ("Pukey Kiss", "duels", "Duels", 'Play the <a href="/cards/">Pukey Kiss</a> card (unlocked by drinking Asmoretto).'),
+        ("One-Night Stand", "secrets", "Secrets", "Score an Overkill win (10+ over Femme's max intoxication) on Level 3+ to wake up in Femme's room."),
+        ("99", "secrets", "Secrets", "Upgrade Demon's Blessing with Greedy Souls II–IV (×5) and stack two ×5 cards onto one glass (×25) to cap it at 99 ABV."),
+        ("Silver Key", "secrets", "Secrets", 'Win 3 matches on Level 1 and claim the Silver Key from the wall mirror (<a href="/how-to-use-keys/">Keys guide</a>).'),
+        ("Golden Key", "secrets", "Secrets", "Win 3 matches on Level 2 and claim the Golden Key from the wall mirror."),
+        ("Goddess Fragment", "secrets", "Secrets", 'Win a showdown after drinking Asmoretto and using Pukey Kiss (<a href="/goddess-fragment-true-ending/">Full route</a>).'),
+        ("Bunny", "secrets", "Secrets", "Spot and interact with the randomly spawning Black Bunny in the bar or Femme's room (+50 coins + lore note)."),
+        ("COCYTUS", "duels", "Duels", "Lose a showdown with a candle left and wake up in the restroom. For the door ending, see #08."),
+        ("DELIRIUM", "story", "Story", 'Win 3 matches on Level 3, hold the Goddess Fragment, sit at the stool, select "I want to close Hell", and choose "Swallow the pain of reality".'),
+        ("Flat Broke", "secrets", "Secrets", "Spend down to 0 coins during a run."),
     ]
     badge_cls = {"story": "b-green", "duels": "b-green", "drinks": "b-happy", "secrets": "b-bad", "endings": "b-true"}
     tr_html = "".join(
@@ -1158,19 +1184,20 @@ def build_achievements_page() -> str:
     main = f"""<article class="prose wide">
 <header class="article-head">
 <h1>Drunken Goddess Reflux Achievements Guide (All 35)</h1>
-<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated {UPDATED} · Ver. 1.0.0</span><span class="badge b-true">35 Achievements</span></p>
-<div class="answer-box"><p><strong>Complete 35-achievement checklist:</strong> Every Steam achievement listed individually across 5 categories — 3 Story, 4 Duels &amp; Cards, 10 Drinks, 8 Keys/Secrets (including <strong>99 ABV</strong> and <strong>The Bunny</strong>), and 10 Hidden Endings.</p></div>
+<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-12 · Steam PC</span><span class="badge b-true">35 Achievements</span></p>
+<div class="answer-box"><p><strong>Complete 35-achievement checklist:</strong> Every Steam achievement listed individually across 5 categories — 3 Story, 5 Duels &amp; Cards, 10 Drinks, 7 Keys/Secrets (including <strong>99 ABV</strong> and <strong>Bunny</strong>), and 10 Hidden Endings.</p>
+<p><strong>Looking for I'm In?</strong> Open the door with both keys and all three Cursed Souls for #08. Waking up in the restroom gives #33, COCYTUS. You can have #33 and still be missing #08.</p></div>
 </header>
 <h2 style="margin-top:.3em">All 35 achievements table</h2>
 <div class="filter-bar" role="search">
 <label for="ach-search" class="note" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Search achievements</label>
-<input id="ach-search" class="filter-input" type="search" placeholder="Search by achievement name (e.g. 99 ABV, Bunny, Delirium)..." autocomplete="off">
+<input id="ach-search" class="filter-input" type="search" placeholder="Search by achievement name (e.g. I'm In, Bunny, Delirium)..." autocomplete="off">
 <div class="filter-pills" role="group" aria-label="Filter by achievement group">
 <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All (35)</button>
 <button type="button" class="filter-btn" data-filter="story" aria-pressed="false">Story (3)</button>
-<button type="button" class="filter-btn" data-filter="duels" aria-pressed="false">Duels (4)</button>
+<button type="button" class="filter-btn" data-filter="duels" aria-pressed="false">Duels (5)</button>
 <button type="button" class="filter-btn" data-filter="drinks" aria-pressed="false">Drinks (10)</button>
-<button type="button" class="filter-btn" data-filter="secrets" aria-pressed="false">Secrets (8)</button>
+<button type="button" class="filter-btn" data-filter="secrets" aria-pressed="false">Secrets (7)</button>
 <button type="button" class="filter-btn" data-filter="endings" aria-pressed="false">Endings (10)</button>
 </div>
 <span id="ach-count" class="filter-count">35 / 35 achievements</span>
@@ -1186,6 +1213,7 @@ def build_achievements_page() -> str:
 <li>Build up your own intoxication during a showdown so the highest Demon's Blessing tier activates.</li>
 <li>Pick a solid-ABV glass (such as 5 ABV or 9 ABV <a href="/drinks/">Hellspirytus</a>) and play <strong>two Demon's Blessing cards</strong> on the same glass (×5 × 5 = <strong>×25</strong>), capping the glass at <strong>99 ABV</strong>.</li>
 </ol>
+<p>Checked December 12 against the <a href="https://steamcommunity.com/stats/4150720/achievements/">Steam list</a> and <a href="https://wikily.gg/drunken-goddess-reflux/achievements">Wikily unlock conditions</a>. The 14 hidden entries are #05–14 and #29–32.</p>
 <h2>How to find the Black Bunny</h2>
 <p>Between matches, scan the bar corners and Femme's private room for a small dark plush bunny. Walk up and interact (<code>E</code>) to unlock its hidden achievement, claim <strong>+50 coins</strong>, and read an ending hint note.</p>
 </article>"""
@@ -1204,21 +1232,30 @@ def build_platforms_page() -> str:
     main = f"""<article class="prose wide">
 <header class="article-head">
 <h1>Drunken Goddess Reflux Platforms: Steam Deck, Mac, Mobile &amp; Demo</h1>
-<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated {UPDATED} · Ver. 1.0.0</span><span class="badge b-green">$4.99 on Steam</span></p>
-<div class="answer-box"><p><strong>Short answer:</strong> <strong>Drunken Goddess Reflux</strong> launched on <strong>Windows PC (Steam)</strong> for <strong>$4.99</strong> on December 8, 2026. On <strong>Steam Deck</strong>, it runs the Windows Steam build through Proton (check your Steam Library for the latest compatibility badge). There is no official native Mac, iOS/Android mobile, PS5, or Nintendo Switch version, and the public Steam demo was canceled in October 2026.</p></div>
+<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-12 · Ver. 1.0.1</span><span class="badge b-green">$4.99 on Steam</span></p>
+<div class="answer-box"><p><strong>Short answer:</strong> <strong>Drunken Goddess Reflux</strong> launched on <strong>Windows PC (Steam)</strong> for <strong>$4.99</strong> on December 8, 2026. On <strong>Steam Deck</strong>, Steam lists it as <strong>Verified</strong> with the built-in controls. There is no official native Mac, iOS/Android mobile, PS5, or Nintendo Switch version, and the public Steam demo was canceled in October 2026.</p></div>
 </header>
 <h2 style="margin-top:.3em">Platform availability</h2>
 <div class="scroll"><table>
 <thead><tr><th>Platform</th><th>Available?</th><th>Price / Notes</th></tr></thead>
 <tbody>
 <tr><td><strong>Windows PC (Steam)</strong></td><td><span class="badge b-green">Available</span></td><td>$4.99 — official launch platform (WHO YOU / Alliance Arts, Ver. 1.0.0).</td></tr>
-<tr><td><strong>Steam Deck</strong></td><td><span class="badge b-happy">Via Proton</span></td><td>Runs the Windows Steam build through Proton; check your Steam Library compatibility badge for current Verified/Playable status.</td></tr>
+<tr><td><strong>Steam Deck</strong></td><td><span class="badge b-happy">Verified</span></td><td>Use the built-in controls. Valve flags external controllers as unsupported for the primary player on Deck. If the first drink freezes, check the <a href="#freeze">1.0.1 fix</a>.</td></tr>
 <tr><td><strong>Mac (macOS)</strong></td><td><span class="badge b-bad">Not native</span></td><td>No native macOS build listed on Steam.</td></tr>
 <tr><td><strong>Mobile (iOS / Android)</strong></td><td><span class="badge b-bad">No</span></td><td>No official mobile port announced.</td></tr>
 <tr><td><strong>PS5 / Nintendo Switch / Xbox</strong></td><td><span class="badge b-bad">No</span></td><td>PC-only release; no console dates announced.</td></tr>
 <tr><td><strong>Public Steam Demo</strong></td><td><span class="badge b-bad">Canceled</span></td><td>Canceled in October 2026 ahead of Steam Next Fest; full version is out now.</td></tr>
 </tbody>
 </table></div>
+<h2 id="freeze">Game freezes during the first drink?</h2>
+<ol>
+<li>Close the game and let Steam finish updating it to <strong>1.0.1 or later</strong>. The <a href="{PATCH_URL}">developer’s patch notes</a> specifically cover a freeze during drinking scenes on some systems.</li>
+<li>Check the version on the title screen, then retry the scene. The launch screenshot below shows 1.0.0, before the fix.</li>
+<li>If it still hangs, report the version, device and exact scene in <a href="https://steamcommunity.com/app/4150720/discussions/">Steam Discussions</a>. A silent opening or a failure to launch is a different symptom.</li>
+</ol>
+<h2 id="settings">Movement, controls and language</h2>
+<p>Open <strong>Settings</strong> to change Exploration FOV or Movement Speed when walking around the bar. Use Special Effects ON/OFF to toggle visual effects. All three options arrived in 1.0.1.</p>
+<p>Steam lists single-player only, with full controller support and Steam Input. English menus and subtitles are available. The voice track is Japanese, so selecting English keeps the Japanese dialogue.</p>
 <h2>Where to buy and play</h2>
 <p>Download the full PC version directly from the <a href="{STEAM_URL}" rel="noopener noreferrer" target="_blank">official Steam store page (App 4150720)</a>. Avoid third-party mobile APKs or browser clones claiming to be a free port.</p>
 {fig_html("/assets/frames/title-menu-v100.webp", 959, 540, "In-game Ver. 1.0.0 PC title screen showing New Game, Continue, 99 Showdowns in Hell, Settings, and Delete Save Data", "Drunken Goddess Reflux Ver. 1.0.0 running on Windows PC (Steam).")}

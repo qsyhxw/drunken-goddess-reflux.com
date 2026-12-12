@@ -24,7 +24,7 @@
     "name": "Drunken Goddess Reflux Guide",
     "tagline": "Keys, cards, drinks, achievements and all 11 endings for Drunken Goddess Reflux.",
     "disclaimer": "Unofficial fan handbook. Not affiliated with WHO YOU or Alliance Arts.",
-    "version": "Checked 2026-12-10 · Ver. 1.0.0 (Steam PC)",
+    "version": "Patch checked 2026-12-12 · Ver. 1.0.1 (Steam PC)",
     "columns": [
       {
         "label": "Endings & key routes",
@@ -106,10 +106,16 @@
       "href": "/platforms/",
       "img": "/assets/frames/title-menu-v100.webp",
       "alt": "Drunken Goddess Reflux Ver. 1.0.0 PC title screen showing New Game and 99 Showdowns",
-      "blurb": "Steam PC ($4.99), Steam Deck Proton, Mac/Console and Demo status."
+      "blurb": "Steam Deck controls, the first-drink freeze fix and platform availability."
     }
   ],
   "updates": [
+    {
+      "date": "2026-12-12",
+      "text": "Version 1.0.1 fixes a drinking scene freeze and adds View Hand, exploration speed and FOV settings.",
+      "label": "Check the fix",
+      "href": "/platforms/"
+    },
     {
       "date": "2026-12-10",
       "text": "Added 4 new guides: All 12 Drinks & ABV, Beginner Guide (Candles/Overkill/Save), All 35 Achievements (99 ABV & Black Bunny), and Platforms & Demo Status.",
@@ -174,6 +180,11 @@
   ],
   "faq": [
     {
+      "q": "Why does the game freeze during the first drink?",
+      "a": "Update to version 1.0.1 or later. WHO YOU fixed a freeze during drinking scenes on some systems. Check the version at the title screen before retrying.",
+      "href": "/platforms/#freeze"
+    },
+    {
       "q": "How do you use the Silver and Golden keys in Drunken Goddess Reflux?",
       "a": "You do not use keys from an inventory screen. After Femme returns both keys following your third win in Level 3, speak to her at the bar stool and pick the \"I want to open the door\" prompt.",
       "href": "/how-to-use-keys/"
@@ -200,12 +211,12 @@
     },
     {
       "q": "How do you save, and how long is Drunken Goddess Reflux?",
-      "a": "The game autosaves between duels during bar exploration (avoid quitting mid-match). A main story run takes roughly 1 to 2 hours, while collecting all 11 endings, 35 achievements, and Level 5's 99 Showdowns takes much longer.",
+      "a": "The game autosaves between duels during bar exploration (avoid quitting mid-match). A main story run takes roughly 1 to 2 hours, while collecting all 11 endings, 35 achievements, and the 99 Showdowns challenge takes much longer.",
       "href": "/beginner-guide/"
     },
     {
       "q": "Is Drunken Goddess Reflux on Mac, Mobile, PS5, Switch, or Steam Deck?",
-      "a": "It launched on Steam (Windows PC, Ver. 1.0.0) for $4.99 on December 8, 2026. On Steam Deck, the Windows Steam build runs via Proton (check your Steam Library for the current compatibility badge). There are no official native Mac, mobile, PS5, or Switch ports, and the public Steam demo was canceled in October 2026.",
+      "a": "It launched on Steam (Windows PC, Ver. 1.0.0) for $4.99 on December 8, 2026. On Steam Deck, Steam lists it as Verified. There are no official native Mac, mobile, PS5, or Switch ports, and the public Steam demo was canceled in October 2026.",
       "href": "/platforms/"
     },
     {
@@ -215,30 +226,30 @@
     }
   ],
   "pages": [
-    { "slug": "", "title": "Drunken Goddess Reflux Guide", "section": "", "updated": "2026-12-10" },
+    { "slug": "", "title": "Drunken Goddess Reflux Guide", "section": "", "updated": "2026-12-12" },
     { "slug": "endings", "title": "All 11 endings", "section": "endings", "related": ["goddess-fragment-true-ending", "how-to-use-keys", "cards", "achievements"], "updated": "2026-12-10", "footer": true },
-    { "slug": "how-to-use-keys", "title": "How to use the keys", "section": "keys", "related": ["goddess-fragment-true-ending", "endings", "characters/cursed-souls", "beginner-guide"], "updated": "2026-12-10", "footer": true },
-    { "slug": "goddess-fragment-true-ending", "title": "Goddess Fragment & true ending", "section": "true-ending", "related": ["how-to-use-keys", "endings/goddess-regained", "drinks", "cards"], "updated": "2026-12-10", "footer": true },
-    { "slug": "cards", "title": "Cards & levels", "section": "cards", "related": ["drinks", "characters/sin-souls", "achievements", "endings"], "updated": "2026-12-10", "footer": true },
-    { "slug": "drinks", "title": "All 12 drinks & ABV", "section": "drinks", "related": ["cards", "characters/sin-souls", "goddess-fragment-true-ending", "achievements"], "updated": "2026-12-10", "footer": true },
-    { "slug": "beginner-guide", "title": "Beginner guide & rules", "section": "guides", "related": ["how-to-use-keys", "drinks", "cards", "endings"], "updated": "2026-12-10", "footer": true },
-    { "slug": "achievements", "title": "All 35 achievements", "section": "guides", "related": ["endings", "drinks", "cards", "beginner-guide"], "updated": "2026-12-10", "footer": true },
-    { "slug": "platforms", "title": "Platforms & Demo status", "section": "guides", "related": ["beginner-guide", "endings", "cards"], "updated": "2026-12-10", "footer": true },
+    { "slug": "how-to-use-keys", "title": "How to use the keys", "section": "keys", "related": ["goddess-fragment-true-ending", "endings", "characters/cursed-souls", "beginner-guide"], "updated": "2026-12-12", "footer": true },
+    { "slug": "goddess-fragment-true-ending", "title": "Goddess Fragment & true ending", "section": "true-ending", "related": ["how-to-use-keys", "endings/goddess-regained", "drinks", "cards"], "updated": "2026-12-12", "footer": true },
+    { "slug": "cards", "title": "Cards & levels", "section": "cards", "related": ["drinks", "characters/sin-souls", "achievements", "endings"], "updated": "2026-12-12", "footer": true },
+    { "slug": "drinks", "title": "All 12 drinks & ABV", "section": "drinks", "related": ["cards", "characters/sin-souls", "goddess-fragment-true-ending", "achievements"], "updated": "2026-12-12", "footer": true },
+    { "slug": "beginner-guide", "title": "Beginner guide & rules", "section": "guides", "related": ["how-to-use-keys", "drinks", "cards", "endings"], "updated": "2026-12-12", "footer": true },
+    { "slug": "achievements", "title": "All 35 achievements", "section": "guides", "related": ["endings", "drinks", "cards", "beginner-guide"], "updated": "2026-12-12", "footer": true },
+    { "slug": "platforms", "title": "Platforms & Demo status", "section": "guides", "related": ["beginner-guide", "endings", "cards"], "updated": "2026-12-12", "footer": true },
     { "slug": "characters", "title": "Characters", "section": "characters", "related": ["characters/femme-soule", "characters/sin-souls", "characters/cursed-souls", "drinks"], "updated": "2026-12-10", "footer": true },
     { "slug": "characters/femme-soule", "title": "Femme Soule", "section": "characters", "related": ["how-to-use-keys", "endings/lussuria", "beginner-guide", "cards"], "updated": "2026-12-10", "footer": true },
     { "slug": "characters/sin-souls", "title": "Sin Souls & drinks", "section": "characters", "related": ["drinks", "cards", "goddess-fragment-true-ending", "characters"], "updated": "2026-12-10", "footer": true },
     { "slug": "characters/cursed-souls", "title": "Cursed Souls", "section": "characters", "related": ["endings/cocytus", "endings/riveder-le-stelle", "how-to-use-keys", "beginner-guide"], "updated": "2026-12-10", "footer": true },
-    { "slug": "endings/goddess-regained", "title": "Goddess Regained", "section": "endings", "related": ["goddess-fragment-true-ending", "endings/paradise-lost", "endings"], "updated": "2026-12-10", "footer": true },
+    { "slug": "endings/goddess-regained", "title": "Goddess Regained", "section": "endings", "related": ["goddess-fragment-true-ending", "endings/paradise-lost", "endings"], "updated": "2026-12-12", "footer": true },
     { "slug": "endings/riveder-le-stelle", "title": "Riveder le Stelle", "section": "endings", "related": ["how-to-use-keys", "characters/cursed-souls", "endings/cocytus"], "updated": "2026-12-10", "footer": true },
-    { "slug": "endings/paradise-lost", "title": "Paradise Lost", "section": "endings", "related": ["endings/goddess-regained", "goddess-fragment-true-ending", "endings"], "updated": "2026-12-10", "footer": true },
+    { "slug": "endings/paradise-lost", "title": "Paradise Lost", "section": "endings", "related": ["endings/goddess-regained", "goddess-fragment-true-ending", "endings"], "updated": "2026-12-12", "footer": true },
     { "slug": "endings/a-toast-to-hell", "title": "A Toast to Hell", "section": "endings", "related": ["cards", "achievements", "endings/paradise-lost"], "updated": "2026-12-10" },
     { "slug": "endings/perdition", "title": "Perdition", "section": "endings", "related": ["beginner-guide", "endings/darling-died", "endings"], "updated": "2026-12-10" },
     { "slug": "endings/lussuria", "title": "Lussuria", "section": "endings", "related": ["characters/femme-soule", "beginner-guide", "endings"], "updated": "2026-12-10" },
-    { "slug": "endings/cocytus", "title": "Cocytus", "section": "endings", "related": ["characters/cursed-souls", "endings/riveder-le-stelle", "how-to-use-keys"], "updated": "2026-12-10" },
+    { "slug": "endings/cocytus", "title": "Cocytus", "section": "endings", "related": ["characters/cursed-souls", "endings/riveder-le-stelle", "how-to-use-keys"], "updated": "2026-12-12" },
     { "slug": "endings/darling-died", "title": "Darling Died", "section": "endings", "related": ["beginner-guide", "endings/perdition", "endings"], "updated": "2026-12-10" },
     { "slug": "endings/self-pollution", "title": "Self-Pollution", "section": "endings", "related": ["cards", "achievements", "endings"], "updated": "2026-12-10" },
     { "slug": "endings/pandoras-box", "title": "Pandora's Box", "section": "endings", "related": ["characters/femme-soule", "endings/lussuria", "achievements"], "updated": "2026-12-10" },
-    { "slug": "endings/behold-hell-is-within-you", "title": "Behold, Hell Is Within You", "section": "endings", "related": ["goddess-fragment-true-ending", "endings/goddess-regained", "endings"], "updated": "2026-12-10" },
+    { "slug": "endings/behold-hell-is-within-you", "title": "Behold, Hell Is Within You", "section": "endings", "related": ["goddess-fragment-true-ending", "endings/goddess-regained", "endings"], "updated": "2026-12-12" },
     { "slug": "about", "title": "About", "plain": true, "updated": "2026-12-10" },
     { "slug": "contact", "title": "Contact", "plain": true, "updated": "2026-12-10" },
     { "slug": "privacy", "title": "Privacy Policy", "plain": true, "updated": "2026-12-10" }
