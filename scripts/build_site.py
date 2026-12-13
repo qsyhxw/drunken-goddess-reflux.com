@@ -257,18 +257,20 @@ def build_keys_page() -> str:
     main = f"""<article class="prose">
 <header class="article-head">
 <h1>How to Use the Keys in Drunken Goddess Reflux</h1>
-<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-12 · Steam PC</span><span class="badge b-green">Progression</span></p>
-<div class="answer-box"><p><strong>Short answer:</strong> You do not click the keys in an inventory menu. Spend both keys through dialogue with Femme at her bar stool: once she returns them after Level 3, select <strong>"I want to open the door"</strong> to use the Silver and Golden keys.</p></div>
+<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-13 · Steam PC</span><span class="badge b-green">Progression</span></p>
+<div class="answer-box"><p><strong>Win three rounds in Level 3, then sit at Femme’s stool.</strong> Choose <strong>I want to open the door</strong> to spend the Silver and Golden Keys. The dialogue uses both keys for you. There is no need to click the stands.</p>
+<p>Want Level 4? Stay away from the door option. Get the <a href="/goddess-fragment-true-ending/">Goddess Fragment</a> and choose <strong>I want to close Hell</strong> instead.</p></div>
 </header>
-{fig_html("/assets/frames/final-choice-hell.webp", 959, 540, "In-game bar counter showing the floating golden key on the left and two shot glasses labeled Close Hell and Keep Toasting", "Late-game bar counter with the golden key beside Femme Soule.", eager=True)}
 <h2>How to get and pick up the Silver and Golden keys</h2>
 <ol>
 <li><strong>Silver key:</strong> Win three rounds on Level 1. If it does not enter your pocket automatically, interact with the wall mirror after the third win to swallow/claim it.</li>
 <li><strong>Golden key:</strong> Win three rounds on Level 2, then check the wall mirror if it does not auto-collect.</li>
 </ol>
-<h2>Why the keys disappear in Level 3</h2>
+<h2 id="stuck">Both keys are visible. Why can’t I use them?</h2>
 <p>Femme swallows both keys when you enter Level 3. Keep playing through Level 3 showdowns — she returns the Silver and Golden keys after your third win in Level 3.</p>
-<h2>Open the door or keep going to Level 4?</h2>
+<p>Check the <strong>Round</strong> label. Turn 4 of Round 1 still counts as the first round. A draw repeats the round. Once you win Round 3, return to the stool and talk to Femme.</p>
+{fig_html("/assets/frames/keys-at-stool.webp",960,540,"Silver and Golden Keys on the left side of the counter opposite Femme","Both keys are visible on the left. Talk to Femme from the stool to pick the door route.",eager=False)}
+<h2 id="choice">Open the door or keep going to Level 4?</h2>
 <ul>
 <li><strong>Open the door with &lt;3 Cursed Souls:</strong> Triggers <a href="/endings/riveder-le-stelle/">Riveder le Stelle</a> ("True End?").</li>
 <li><strong>Open the door with all 3 Cursed Souls:</strong> Triggers the bad ending <a href="/endings/cocytus/">Cocytus</a> (see <a href="/characters/cursed-souls/">Cursed Souls</a>).</li>
@@ -289,10 +291,9 @@ def build_true_ending_page() -> str:
     main = f"""<article class="prose">
 <header class="article-head">
 <h1>Goddess Fragment and the True Ending</h1>
-<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-12 · Steam PC</span><span class="badge b-true">True End Route</span></p>
-<div class="answer-box"><p><strong>Short answer:</strong> Obtain the <strong>Goddess Fragment</strong> by winning a showdown after drinking <strong>Asmoretto</strong> and playing the <strong>Pukey Kiss</strong> card. Then win 3 rounds in Level 4 and choose <strong>"Close Hell"</strong> at the final glass to unlock <strong>Goddess Regained</strong>.</p></div>
+<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-13 · Steam PC</span><span class="badge b-true">True End Route</span></p>
+<div class="answer-box"><p><strong>The third key is the Goddess Fragment.</strong> Visit Femme’s room, spend 50 coins on Lustful Soul I, drink Asmoretto, then play Pukey Kiss and win that showdown. Check for the fragment before choosing to close Hell.</p><p>Already holding it? <a href="#level-four">Skip to the Level 3 dialogue and final glass</a>.</p></div>
 </header>
-{fig_html("/assets/frames/final-choice-hell.webp", 959, 540, "Level 4 final choice screen with Femme Soule and two shot glasses labeled Close Hell and Keep Toasting", "Choose Close Hell at the Level 4 final glass while holding the Goddess Fragment.", eager=True)}
 <h2>Step 1: Enter Femme's room, unlock Asmoretto &amp; Pukey Kiss</h2>
 <ol>
 <li>Win a showdown on <strong>Level 3 or higher by Overkill</strong> (pushing Femme 10+ points over her max intoxication) to trigger the One-Night event and wake up in Femme's private room.</li>
@@ -302,12 +303,19 @@ def build_true_ending_page() -> str:
 {fig_html("/assets/frames/overkill-bonus.webp", 959, 540, "In-game Overkill Bonus banner with Femme at 121/78 intoxication and red candles burning on the right", "An Overkill win on Level 3+ opens Femme's room and unlocks Lustful Soul I in exploration.")}
 <h2>Step 2: Trigger the Goddess Fragment</h2>
 <p>Use <strong>Pukey Kiss</strong> at least once in a match where you drink Asmoretto and win that showdown. Check for the fragment before you choose a route at the stool.</p>
-<h2>Step 3: Reach Goddess Regained in Level 4</h2>
+<h3>Still missing the fragment?</h3>
+<ul>
+<li><strong>No Lustful Soul I:</strong> Check whether you actually entered the room after the Overkill. One visit is enough. The <a href="/endings/lussuria/">third visit ends the run</a>.</li>
+<li><strong>No Asmoretto:</strong> Buying the soul adds a drink to the pool. Check the bottle name before the shuffle. Other 1 ABV drinks give different cards.</li>
+<li><strong>Pukey Kiss is grey:</strong> Check the card’s <a href="/cards/#card-level">Required Intoxication</a>. Play it before choosing a glass and make sure you win the showdown.</li>
+</ul>
+<h2 id="level-four">Step 3: Reach Goddess Regained in Level 4</h2>
 <ol>
 <li>After three Level 3 wins, Femme returns both keys. With the fragment, sit at her stool and choose <strong>I want to close Hell</strong>.</li>
 <li>Choose <strong>Swallow the pain of reality</strong> to start Level 4. This is the DELIRIUM achievement trigger. Win three more rounds to reach the two glasses.</li>
 <li>At the final glass, select <strong>"Close Hell"</strong> and confirm with <strong>"I'm sure"</strong> to unlock <a href="/endings/goddess-regained/">Goddess Regained</a>.</li>
 </ol>
+{fig_html("/assets/frames/final-choice-hell.webp", 959, 540, "Level 4 final choice screen with Femme Soule and two shot glasses labeled Close Hell and Keep Toasting", "Choose Close Hell at the Level 4 final glass while holding the Goddess Fragment.", eager=False)}
 <h2>Alternate final choices</h2>
 <ul>
 <li>Picking <strong>"Keep Toasting"</strong> at the final glass unlocks the happy ending <a href="/endings/paradise-lost/">Paradise Lost</a>.</li>
@@ -418,10 +426,10 @@ def build_endings_hub() -> str:
         ("paradise-lost", "Paradise Lost", "happy", "Happy", 'Complete Level 4 and choose "Keep Toasting".'),
         ("a-toast-to-hell", "A Toast to Hell", "happy", "Happy", "Clear 99 Showdowns in Hell."),
         ("perdition", "Perdition", "bad", "Bad", "Lose a showdown with no candles left."),
-        ("lussuria", "Lussuria", "bad", "Bad", "Visit Femme's room a third time after Overkill wins."),
+        ("lussuria", "Lussuria", "bad", "Bad", "Enter Femme’s room three times in one run after Level 3+ Overkill wins."),
         ("cocytus", "Cocytus", "bad", "Bad", "Open the door while holding all three Cursed Souls and both keys."),
-        ("darling-died", "Darling Died", "bad", "Bad", "Suffer an Overkill loss, then fall down the restroom stairs."),
-        ("self-pollution", "Self-Pollution", "bad", "Bad", "Use Cool Off repeatedly until max intoxication reaches 0 before glass selection."),
+        ("darling-died", "Darling Died", "bad", "Bad", "Lose by Overkill with a candle left, then fall on the stairs returning to the bar."),
+        ("self-pollution", "Self-Pollution", "bad", "Bad", "Lower the YOU limit to 0 with Cool Off, then proceed to glass selection."),
         ("pandoras-box", "Pandora's Box", "bad", "Bad", "Examine the three paintings of the triptych in order."),
         ("behold-hell-is-within-you", "Behold, Hell Is Within You", "bad", "Bad", 'Fail to close Hell, or choose "Fear the pain of reality".'),
     ]
@@ -465,7 +473,7 @@ def build_endings_hub() -> str:
     main = f"""<article class="prose wide">
 <header class="article-head">
 <h1>All 11 Endings in Drunken Goddess Reflux</h1>
-<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated {UPDATED} · Ver. 1.0.0</span><span class="badge b-true">1 True</span><span class="badge b-happy">1 True? · 2 Happy</span><span class="badge b-bad">7 Bad</span></p>
+<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-13 · Steam PC</span><span class="badge b-true">1 True</span><span class="badge b-happy">1 True? · 2 Happy</span><span class="badge b-bad">7 Bad</span></p>
 <div class="answer-box"><p><strong>Complete ending list:</strong> Drunken Goddess Reflux features 11 endings — 1 real True ending (Goddess Regained), 1 door True? ending (Riveder le Stelle), 2 Happy endings, and 7 Bad endings. Select any ending below for step-by-step requirements.</p></div>
 </header>
 <h2 style="margin-top:.3em">Ending unlock table</h2>
@@ -646,7 +654,7 @@ def build_ending_pages() -> None:
             "desc": "Reach Goddess Regained in Drunken Goddess Reflux. Get the fragment, choose the Level 3 dialogue and confirm Close Hell at the final glass.",
             "h1": "Goddess Regained",
             "badge": ("True End", "b-true"),
-            "unlock": 'Complete Level 4 and choose "Close Hell" while holding the Goddess Fragment.',
+            "unlock": 'At the two glasses after Level 4, pick “Close Hell” and confirm “I’m sure”. At the Level 3 stool, you need the Goddess Fragment and “Swallow the pain of reality” to get this far.',
             "steps": [
                 "Unlock Asmoretto via Lustful Soul I, then win a showdown after drinking Asmoretto and using Pukey Kiss to obtain the Goddess Fragment.",
                 'After three Level 3 wins, sit at the stool with both keys and the fragment. Choose "I want to close Hell" and "Swallow the pain of reality".',
@@ -654,7 +662,7 @@ def build_ending_pages() -> None:
                 'At the final glass, pick "Close Hell" and confirm with "I\'m sure".',
             ],
             "tips": [
-                "The first Close Hell choice opens the Level 3 dialogue. The second is a glass at the end of Level 4.",
+                "Got Riveder le Stelle? You opened the door. Got Behold, Hell Is Within You? Check for the <a href=\"/goddess-fragment-true-ending/\">fragment</a> and choose Swallow the pain of reality at the stool.",
                 'Sister ending: picking "Keep Toasting" on the exact same route unlocks <a href="/endings/paradise-lost/">Paradise Lost</a>.',
             ],
             "img": ("/assets/frames/final-choice-hell.webp", 959, 540, "In-game Level 4 decision showing Femme Soule behind the Close Hell and Keep Toasting shot glasses"),
@@ -665,7 +673,7 @@ def build_ending_pages() -> None:
             "desc": "How to get the Riveder le Stelle ending in Drunken Goddess Reflux: True End? door unlock condition and steps.",
             "h1": "Riveder le Stelle",
             "badge": ('True? ("True End?")', "b-true"),
-            "unlock": "Open the door with both the Silver and Golden keys before collecting all three Cursed Souls.",
+            "unlock": "After three Level 3 wins, choose “I want to open the door” at the stool with both keys and zero, one or two Cursed Souls.",
             "steps": [
                 "Collect the Silver and Golden keys and clear 3 wins in Level 3 so Femme returns them.",
                 "Make sure you have fewer than three Cursed Souls from the restroom mirror.",
@@ -673,9 +681,9 @@ def build_ending_pages() -> None:
             ],
             "tips": [
                 'The game labels this "True End?", but <a href="/endings/goddess-regained/">Goddess Regained</a> is the full Level 4 true ending.',
-                'Opening the same door while holding all three <a href="/characters/cursed-souls/">Cursed Souls</a> triggers <a href="/endings/cocytus/">Cocytus</a> instead.',
+                'If you have two Cursed Souls, leave the third one in the restroom mirror. Opening the same door while holding all three <a href="/characters/cursed-souls/">Cursed Souls</a> triggers <a href="/endings/cocytus/">Cocytus</a> instead.',
             ],
-            "img": ("/assets/frames/final-choice-hell.webp", 959, 540, "In-game bar counter showing the floating golden key beside Femme Soule before opening the door"),
+            "img": ("/assets/frames/keys-at-stool.webp", 960, 540, "Both keys on the left side of Femme’s counter before the door choice"),
         },
         {
             "slug": "paradise-lost",
@@ -701,10 +709,10 @@ def build_ending_pages() -> None:
             "desc": "How to get the A Toast to Hell ending in Drunken Goddess Reflux: Happy end unlock condition and steps.",
             "h1": "A Toast to Hell",
             "badge": ("Happy End", "b-happy"),
-            "unlock": "Clear 99 Showdowns in Hell.",
+            "unlock": "Finish Paradise Lost to unlock 99 Showdowns in Hell on the title screen. Clear that challenge to earn A Toast to Hell.",
             "steps": [
-                "Continue playing showdowns against Femme in Hell.",
-                "Reach 99 cleared showdowns to unlock the ending.",
+                "At the final Level 4 glasses, choose Keep Toasting and confirm to get <a href=\"/endings/paradise-lost/\">Paradise Lost</a>. Return to the title menu and start 99 Showdowns in Hell.",
+                "Watch the challenge counter. Starting the mode earns Engagement Shot. Clearing showdown 99 earns the ending.",
             ],
             "tips": [
                 "This is a long endurance route — keep an eye on the in-game showdown counter and lean on defensive cards like <a href=\"/cards/\">Doping</a> and Check.",
@@ -733,13 +741,14 @@ def build_ending_pages() -> None:
             "desc": "How to unlock the Lussuria bad ending in Drunken Goddess Reflux via Level 3+ Overkill wins and visiting Femme Soule's room three times.",
             "h1": "Lussuria",
             "badge": ("Bad End", "b-bad"),
-            "unlock": "Visit Femme's room a third time.",
+            "unlock": "Enter Femme’s room three times in one run. From Level 3 onward, win by at least 10 over her limit and accept the room visit each time.",
             "steps": [
-                "Defeat Femme with an Overkill win to unlock room visits (focus on Levels 3–4 if earlier visits do not count).",
-                "Visit Femme's room three times across the run to trigger Lussuria.",
+                "Read Femme’s limit on the right and add 10. At 72/78, you need 16 more points for an Overkill. A 6-point glass wins the round but misses the room.",
+                "Keep your own meter below its limit. After the win, enter the room. Count the visits you complete, including the first one that unlocks Lustful Soul I.",
+                "Repeat twice in the same run. If you are collecting paintings, inspect the first one during visit one or two. The third visit triggers Lussuria.",
             ],
             "tips": [
-                "Check the room for the hidden Black bunny collectible (50 coins) while working toward the third visit.",
+                "Trying for Goddess Regained instead? Stop after the first visit and put 50 coins toward <a href=\"/goddess-fragment-true-ending/\">Lustful Soul I</a>. For a normal win against a limit of 78, finish between 78 and 87.",
             ],
             "img": ("/assets/frames/ending-lussuria.webp", 959, 540, "In-game Lussuria cutscene with Femme Soule saying But if this is a dream I can do whatever I want right"),
         },
@@ -767,13 +776,13 @@ def build_ending_pages() -> None:
             "desc": "How to unlock the Darling Died bad ending in Drunken Goddess Reflux by suffering an Overkill loss (10+ over max) then taking the restroom stairs.",
             "h1": "Darling Died",
             "badge": ("Bad End", "b-bad"),
-            "unlock": "Suffer an Overkill loss, then go down the restroom stairs.",
+            "unlock": "Lose by at least 10 over your limit with a candle left. Try to return to the bar from the restroom. A fall on the stairs triggers Darling Died.",
             "steps": [
                 "Lose a showdown by Overkill (pushing your intoxication at least 10 over your max limit).",
-                "Head down the restroom stairs immediately afterward.",
+                "Take the door back toward the bar. If you make it upstairs safely, repeat the Overkill loss while you still have a candle.",
             ],
             "tips": [
-                "High-ABV cards like Demon's Blessing or Double-Fist make it easy to force an Overkill loss intentionally.",
+                "At 18/24 you need a gain of 16 to reach 34. Keep Femme below her limit or the result is a draw. Losing with zero candles leads to Perdition.",
             ],
             "img": ("/assets/frames/ending-darling-died.webp", 959, 540, "In-game DARLING DIED red ending title screen on black background"),
         },
@@ -783,13 +792,13 @@ def build_ending_pages() -> None:
             "desc": "How to get the Self-Pollution ending in Drunken Goddess Reflux: Secret bad end unlock condition and steps.",
             "h1": "Self-Pollution",
             "badge": ("Bad End · Secret", "b-bad"),
-            "unlock": "Use Cool Off repeatedly until your maximum intoxication drops to 0 before glass selection.",
+            "unlock": "Use Cool Off to bring the limit on the YOU meter to zero, then proceed to glass selection. A reading of 0/12 still leaves a limit of 12.",
             "steps": [
-                "Draw and play Cool Off (basic draw card).",
-                "Keep playing Cool Off before selecting a glass until your max intoxication reaches 0.",
+                "Look for the ice pick on Cool Off. Read the maximum reduction on the active card before playing it.",
+                "For a limit of 15, five reductions of 3 take it through 12, 9, 6, 3 and 0. Check the card’s required intoxication each time. You may need another turn before you can play it again.",
             ],
             "tips": [
-                'Level 1 Cool Off reduces max intoxication by 3 per cast (higher levels reduce max by less), so lower-level Cool Off reaches 0 faster. See the <a href="/cards/">Cards table</a>.',
+                'If the limit drops by only 1 or 2, check the active card level. The base card takes 3 off the limit each time. Recalculate from the current limit instead of counting five uses. See the <a href="/cards/">Cards table</a>.',
             ],
             "img": ("/assets/frames/ending-self-pollution.webp", 959, 540, "In-game showdown screen showing Femme Soule reacting with shocked eyes and dialogue I'm glad you died for me"),
         },
@@ -827,7 +836,7 @@ def build_ending_pages() -> None:
                 'Sit at her stool and choose "I want to close Hell." Without the fragment, this ends the run. If you have it, pick "Fear the pain of reality" to get the same ending.',
             ],
             "tips": [
-                'Choosing "Swallow the pain of reality" starts Level 4. For the true ending, follow <a href="/goddess-fragment-true-ending/">Goddess Fragment &amp; true ending</a> and pick "Close Hell" + "I\'m sure".',
+                'If you expected Level 4, check whether you chose Fear at the second prompt. Choosing "Swallow the pain of reality" starts Level 4. For the true ending, follow <a href="/goddess-fragment-true-ending/">Goddess Fragment &amp; true ending</a> and pick "Close Hell" + "I\'m sure".',
             ],
             "img": ("/assets/frames/ending-behold-hell.webp", 959, 540, "In-game Behold Hell Is Within You cutscene showing Femme Soule holding a blue flame with dialogue Living dying none of that matters"),
         },
@@ -835,11 +844,27 @@ def build_ending_pages() -> None:
 
     for s in specs:
         stamp = "2026-12-12 · Steam PC" if s["slug"] in {"goddess-regained", "behold-hell-is-within-you", "paradise-lost", "cocytus"} else f"{UPDATED} · Ver. 1.0.0"
+        if s["slug"] in {"behold-hell-is-within-you","goddess-regained","lussuria","riveder-le-stelle","a-toast-to-hell","darling-died","self-pollution"}:
+            stamp = "2026-12-13 · Steam PC"
         steps_li = "".join(f"<li>{x}</li>" for x in s["steps"])
         tips_li = "".join(f"<li>{x}</li>" for x in s["tips"])
         src, w, h, alt = s["img"]
         badge_label, badge_cls = s["badge"]
         extra_html = "".join(fig_html(esrc, ew, eh, ealt, ecap) for esrc, ew, eh, ealt, ecap in s.get("extra_figs", []))
+        if s["slug"] == "riveder-le-stelle":
+            extra_html += fig_html("/assets/frames/ending-cocytus.webp",959,540,"Femme looks through the doorway on the Cocytus branch","If you see the Cocytus scene, you opened the door with all three Cursed Souls. Leave at least one behind on your next attempt.")
+        if s["slug"] == "behold-hell-is-within-you":
+            extra_html += fig_html("/assets/frames/keys-at-stool.webp",960,540,"Femme across the bar with both keys back on display","Choose I want to close Hell here. The door choice leads to a different ending.")
+        if s["slug"] == "goddess-regained":
+            extra_html += fig_html("/assets/frames/overkill-bonus.webp",959,540,"Femme over her limit in a Level 3 win","If you still need the fragment, first win by 10 or more above Femme’s limit to reach her room.")
+        if s["slug"] == "a-toast-to-hell":
+            extra_html += fig_html("/assets/frames/final-choice-hell.webp",959,540,"The two Level 4 glasses","Pick Keep Toasting at this choice to unlock the challenge.")
+        if s["slug"] in {"lussuria","darling-died","self-pollution"}:
+            extra_html += fig_html("/assets/frames/overkill-bonus.webp" if s["slug"] == "lussuria" else "/assets/frames/showdown-bottles.webp",959,540,
+                "Femme at 121 out of 78" if s["slug"] == "lussuria" else "The YOU meter beside the opening deal",
+                {"lussuria":"121 against 78 clears the Overkill threshold of 88. Count one room visit if you enter.",
+                 "darling-died":"With a limit of 19, an Overkill loss requires at least 29 on your side.",
+                 "self-pollution":"Read the bottom number under YOU. Cool Off needs to reduce that limit to zero."}[s["slug"]])
         main = f"""<article class="prose">
 <header class="article-head">
 <h1>{e(s["h1"])}</h1>
@@ -1013,8 +1038,8 @@ def build_drinks_page() -> str:
     main = f"""<article class="prose wide">
 <header class="article-head">
 <h1>All 12 Drinks in Drunken Goddess Reflux: ABV &amp; Unlocks</h1>
-<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-12 · Steam PC</span><span class="badge b-green">12 Drinks</span></p>
-<div class="answer-box"><p><strong>Complete drink list:</strong> Every showdown draws from 2 base drinks (1 &amp; 5 ABV), 7 House Specials unlocked via <a href="/characters/sin-souls/">Sin Souls</a> (50 coins each), and 3 rule-based drinks (<strong>Water −3 ABV</strong>, <strong>Hellspirytus 9 ABV</strong>, and <strong>Astaquila</strong>).</p></div>
+<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-13 · Steam PC</span><span class="badge b-green">12 Drinks</span></p>
+<div class="answer-box"><p><strong>Complete drink list:</strong> Every showdown draws from 2 base drinks (1 &amp; 5 ABV), 7 House Specials unlocked via <a href="/characters/sin-souls/">Sin Souls</a> (50 coins each), and 3 rule-based drinks (<strong>Water −3 ABV</strong>, <strong>Hellspirytus 9 ABV</strong>, and <a href="#astaquila">Astaquila</a>).</p></div>
 </header>
 <h2 style="margin-top:.3em">Drinks &amp; ABV database</h2>
 <div class="filter-bar" role="search">
@@ -1033,7 +1058,9 @@ def build_drinks_page() -> str:
 <tbody>{tr_html}</tbody>
 </table></div>
 {fig_html("/assets/frames/showdown-bottles.webp", 959, 540, "In-game Level 1 Round 1 showdown showing three liquor bottles labeled 5, 1, and 1 ABV with Challenge Bonus and House Special panel", "Showdown bottle selection displaying ABV values and House Special bonus tracking.")}
-<h2>Key drinks for routes and achievements</h2>
+<h2 id="astaquila">Can you survive Astaquila?</h2>
+<p>Subtract your current intoxication from your limit. With no other effects, the glass must be <strong>strictly smaller</strong> than that gap. For a 20 ABV glass and a limit of 24, a starting value of 3 leaves you at 23. Starting at 4 fills the meter exactly and makes you puke.</p>
+<h3>Key drinks for routes and achievements</h3>
 <ul>
 <li><strong>Asmoretto (1 ABV):</strong> Unlocks <a href="/cards/">Pukey Kiss</a>, required for the <a href="/goddess-fragment-true-ending/">Goddess Fragment true ending</a>. Requires visiting Femme's room before Lustful Soul I appears.</li>
 <li><strong>Mammotreau (5 ABV) + Hellspirytus (9 ABV):</strong> Mammotreau grants <strong>Demon's Blessing</strong>; stacking two ×5 Demon's Blessing cards onto a high-ABV glass is the standard setup for the <a href="/achievements/">99 ABV achievement</a>.</li>
@@ -1061,7 +1088,7 @@ def build_beginner_guide_page() -> str:
 <ol style="margin:.25em 0 0;font-size:.93rem">
 <li>Accept early losses — permanent <strong>Player Level</strong> unlocks <strong>Candles</strong> at Lv 3, 6 &amp; 10.</li>
 <li>Win 3 rounds on Lv 1 (<strong>Silver Key</strong>) and 3 on Lv 2 (<strong>Golden Key</strong>).</li>
-<li>Explore between duels for 50-coin <a href="/characters/sin-souls/">Sin Souls</a> and the <a href="/achievements/">Black Bunny</a>.</li>
+<li>Explore between duels for 50-coin <a href="/characters/sin-souls/">Sin Souls</a> and the <a href="/notes/">Black Bunny notes</a>.</li>
 <li>Score a Lv 3+ <strong>Overkill</strong> (+10) win to unlock Femme's room and <strong>Lustful Soul I</strong>.</li>
 <li>Exit only during bar exploration so autosave writes cleanly.</li>
 </ol>
@@ -1125,7 +1152,7 @@ def build_beginner_guide_page() -> str:
 <p>An <strong>Overkill</strong> occurs when either side finishes <strong>10 or more points above their maximum intoxication</strong>:</p>
 <ul>
 <li><strong>Overkill Win (Level 3+):</strong> Triggers the One-Night event and lets you wake up in Femme's private room — required to unlock <strong>Lustful Soul I</strong> (<a href="/drinks/">Asmoretto</a>), inspect the 1st painting for <a href="/endings/pandoras-box/">Pandora's Box</a>, and progress toward <a href="/endings/lussuria/">Lussuria</a>.</li>
-<li><strong>Overkill Loss:</strong> Going 10+ over your own cap while surviving with a candle opens the path to <a href="/endings/darling-died/">Darling Died</a> if you head down the restroom stairs.</li>
+<li><strong>Overkill Loss:</strong> Going 10+ over your own cap while surviving with a candle opens the path to <a href="/endings/darling-died/">Darling Died</a> if you fall on the way back up the restroom stairs.</li>
 </ul>
 <h2 id="save">Story Levels, length &amp; how to save</h2>
 <ul>
@@ -1157,7 +1184,7 @@ def build_achievements_page() -> str:
         ("LUSSURIA", "endings", "Endings", 'Visit Femme\'s room a third time after Overkill wins (<a href="/endings/lussuria/">Route</a>).'),
         ("RIVEDER LE STELLE", "endings", "Endings", 'Open the door with both keys before collecting all 3 Cursed Souls (<a href="/endings/riveder-le-stelle/">Route</a>).'),
         ("I'm In", "endings", "Endings", 'Reach the COCYTUS ending: open the door with both keys while holding all 3 Cursed Souls (<a href="/endings/cocytus/">Route</a>).'),
-        ("DARLING DIED", "endings", "Endings", 'Suffer an Overkill loss, then go down the restroom stairs (<a href="/endings/darling-died/">Route</a>).'),
+        ("DARLING DIED", "endings", "Endings", 'Lose by Overkill with a candle left and fall on the stairs returning to the bar (<a href="/endings/darling-died/">Route</a>).'),
         ("SELF-POLLUTION", "endings", "Endings", 'Use Cool Off repeatedly until max intoxication drops to 0 before glass selection (<a href="/endings/self-pollution/">Route</a>).'),
         ("PANDORA'S BOX", "endings", "Endings", 'Inspect all 3 paintings in order: Room → Restroom → Bar armor (<a href="/endings/pandoras-box/">Route</a>).'),
         ("BEHOLD, HELL IS WITHIN YOU", "endings", "Endings", 'At the Level 3 stool, try to close Hell without the fragment or choose "Fear the pain of reality" (<a href="/endings/behold-hell-is-within-you/">Route</a>).'),
@@ -1180,7 +1207,7 @@ def build_achievements_page() -> str:
         ("Silver Key", "secrets", "Secrets", 'Win 3 matches on Level 1 and claim the Silver Key from the wall mirror (<a href="/how-to-use-keys/">Keys guide</a>).'),
         ("Golden Key", "secrets", "Secrets", "Win 3 matches on Level 2 and claim the Golden Key from the wall mirror."),
         ("Goddess Fragment", "secrets", "Secrets", 'Win a showdown after drinking Asmoretto and using Pukey Kiss (<a href="/goddess-fragment-true-ending/">Full route</a>).'),
-        ("Bunny", "secrets", "Secrets", "Spot and interact with the randomly spawning Black Bunny in the bar or Femme's room (+50 coins + lore note)."),
+        ("Bunny", "secrets", "Secrets", "Inspect a Black Bunny while exploring for 50 coins. Story mode can also award a note."),
         ("COCYTUS", "duels", "Duels", "Lose a showdown with a candle left and wake up in the restroom. For the door ending, see #08."),
         ("DELIRIUM", "story", "Story", 'Win 3 matches on Level 3, hold the Goddess Fragment, sit at the stool, select "I want to close Hell", and choose "Swallow the pain of reality".'),
         ("Flat Broke", "secrets", "Secrets", "Spend down to 0 coins during a run."),
@@ -1223,8 +1250,8 @@ def build_achievements_page() -> str:
     main = f"""<article class="prose wide">
 <header class="article-head">
 <h1>Drunken Goddess Reflux Achievements Guide (All 35)</h1>
-<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-12 · Steam PC</span><span class="badge b-true">35 Achievements</span></p>
-<div class="answer-box"><p><strong>Complete 35-achievement checklist:</strong> Every Steam achievement listed individually across 5 categories — 3 Story, 5 Duels &amp; Cards, 10 Drinks, 7 Keys/Secrets (including <strong>99 ABV</strong> and <strong>Bunny</strong>), and 10 Hidden Endings.</p>
+<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-13 · Steam PC</span><span class="badge b-true">35 Achievements</span></p>
+<div class="answer-box"><p><strong>Complete 35-achievement checklist:</strong> Every Steam achievement listed individually across 5 categories — 3 Story, 5 Duels &amp; Cards, 10 Drinks, 7 Keys/Secrets (including <strong>99 ABV</strong> and <strong>Bunny</strong>), and 10 Hidden Endings. <a href="/notes/">Track Black Bunny notes separately</a>.</p>
 <p><strong>Looking for I'm In?</strong> Open the door with both keys and all three Cursed Souls for #08. Waking up in the restroom gives #33, COCYTUS. You can have #33 and still be missing #08.</p></div>
 </header>
 <h2 style="margin-top:.3em">All 35 achievements table</h2>
@@ -1253,8 +1280,8 @@ def build_achievements_page() -> str:
 <li>Pick a solid-ABV glass (such as 5 ABV or 9 ABV <a href="/drinks/">Hellspirytus</a>) and play <strong>two Demon's Blessing cards</strong> on the same glass (×5 × 5 = <strong>×25</strong>), capping the glass at <strong>99 ABV</strong>.</li>
 </ol>
 <p>Checked December 12 against the <a href="https://steamcommunity.com/stats/4150720/achievements/">Steam list</a> and <a href="https://wikily.gg/drunken-goddess-reflux/achievements">Wikily unlock conditions</a>. The 14 hidden entries are #05–14 and #29–32.</p>
-<h2>How to find the Black Bunny</h2>
-<p>Between matches, scan the bar corners and Femme's private room for a small dark plush bunny. Walk up and interact (<code>E</code>) to unlock its hidden achievement, claim <strong>+50 coins</strong>, and read an ending hint note.</p>
+<h2 id="bunny">How to find the Black Bunny</h2>
+<p>Between matches, scan the bar corners and Femme's private room for a small dark plush bunny. Walk up and interact (<code>E</code>) to unlock its hidden achievement, claim <strong>50 coins</strong> and check the bar book for a new note. Use the <a href="/notes/">17-entry checklist</a> to track the bunny drops and paintings separately.</p>
 </article>"""
     return page_shell(
         title="Drunken Goddess Reflux Achievements Guide (All 35)",
@@ -1267,12 +1294,111 @@ def build_achievements_page() -> str:
     )
 
 
+def build_notes_page() -> str:
+    entries = [
+        ("Someone’s Notes", "The writer and the reader"),
+        ("Paintings", "Which pictures to inspect"),
+        ("Femme Soule’s Secret", "The room behind the counter"),
+        ("Bunny", "The small visitor in the bar"),
+        ("Souls", "Why visitors come here"),
+        ("Goddess Fragment", "Femme’s hidden power"),
+        ("Femme Soule", "The bartender’s role"),
+        ("Hell", "Why leaving is difficult"),
+        ("Darling", "Who Femme is looking for"),
+        ("The Restroom", "The stairs behind the bar"),
+        ("The Door", "The two metals on the lock"),
+        ("Cursed Soul", "The price of the mirror’s power"),
+        ("Pandemonium", "What the bar’s name means"),
+        ("Key", "Two keys versus three"),
+        ("The Demon of Drink", "Femme’s room"),
+        ("Decay", "Restroom"),
+        ("Goddess of Fertility", "Bar, next to the armor"),
+    ]
+    rows = []
+    for i, (name, hint) in enumerate(entries, 1):
+        group = "Bunny" if i <= 14 else "Painting"
+        rows.append(f'<label data-kind="{group}"><input type="checkbox"><span><small>{group} {i if i <= 14 else i-14}</small><strong>{e(name)}</strong>{e(hint)}</span></label>')
+    style = """<style>
+.note-tools{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center;margin:1rem 0}
+.note-tools input,.note-tools select,.note-tools button{color:#fff;background:#291329;border:1px solid #ab668d;border-radius:8px;padding:.7rem;font:inherit;min-width:0;max-width:100%}
+.note-tools input{flex:1 1 14rem}
+.note-tools button,.note-grid label{cursor:pointer}
+.note-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:.65rem}
+.note-grid label:not([hidden]){display:flex;align-items:flex-start;gap:.75rem;padding:.9rem;background:#221125;border:1px solid #60314f;border-radius:10px;font-size:.94rem}
+.note-grid input{accent-color:#34e88a;width:20px;height:20px;flex-shrink:0}
+.note-grid strong,.note-grid small{display:block}
+.note-grid small{color:#ff8fbc;font-weight:bold}
+.note-grid label:has(:checked){border-color:#34e88a;background:#122b29}
+#note-count{color:#69f3b1;font-weight:700}
+</style>"""
+    main = f"""<article class="prose wide"><header class="article-head">
+<h1>Drunken Goddess Reflux Notes Checklist</h1>
+<p class="meta-line">Updated 2026-12-13 · Steam PC · Contains spoilers</p>
+<div class="answer-box"><p>Open the book on the bar table and compare its <strong>17 entries</strong> with the list below. Look for black bunnies in story mode for 14 notes. The last three come from <a href="#paintings">paintings</a>. If you only get coins in 99 Showdowns in Hell, switch back to story mode.</p></div></header>
+<h2>Which notes are you missing?</h2>
+<p>Tick the entries you have, then select Missing. The numbers follow the book list. Checks stay on this page only. Reloading can clear them.</p>
+<div class="note-tools">
+<input id="note-search" type="search" aria-label="Search notes and hints" placeholder="Search titles or hints">
+<select id="note-kind" aria-label="Show notes"><option value="">All entries</option><option>Bunny</option><option>Painting</option><option>Missing</option></select>
+<button type="button" id="note-sort">Sort A–Z</button>
+</div>
+<p role="status" id="note-count">0 of 17 checked · 17 shown</p>
+<div class="note-grid">{"".join(rows)}</div>
+<h2 id="bunny">Why did the bunny only give coins?</h2>
+<p>A bunny can give 50 coins without adding a new note. Inspect it when you see it during exploration. It costs no search. Compare the book with the checklist after each visit. The <a href="/achievements/#bunny">Bunny achievement</a> only tracks finding a bunny, so you can have that achievement with gaps in your book.</p>
+<h2 id="paintings">Where are the three paintings?</h2>
+<p>Inspect the panels in order. Save the last one for a run where you want <a href="/endings/pandoras-box/">Pandora’s Box</a>. Confirming it can end the run.</p>
+{fig_html("/assets/frames/pandora-painting-1.webp",959,540,"First panel in Femme’s private room","1. Win by Overkill on Level 3 or later and inspect the painting in Femme’s room before leaving.")}
+{fig_html("/assets/frames/pandora-painting-2.webp",959,540,"Second triptych panel inside the restroom","2. Lose with a candle left to reach the restroom. Look for the second panel there.")}
+{fig_html("/assets/frames/pandora-painting-3.webp",960,540,"Third triptych panel near the armor in the main bar","3. Return to the bar and examine the panel beside the suit of armor.")}
+<h2>Why do some lists count 19?</h2>
+<p>Two more messages appear around your first room visit. Check the table in Femme’s room for her personal note and watch for the Lustful Soul unlock notice. Counting those messages separately gives 19. Once you have all 14 bunny entries, look for missing panels instead.</p>
+<p>Book titles and the two extra messages were checked December 13 against <a href="https://wikily.gg/drunken-goddess-reflux/notes">Wikily</a> and the <a href="https://drunkengoddessrefluxwiki.com/notes">Pandemonium archive</a>.</p>
+</article>"""
+    script = """<script>
+(() => {
+  const grid = document.querySelector('.note-grid');
+  const rows = Array.from(grid.children);
+  const search = document.querySelector('#note-search');
+  const kind = document.querySelector('#note-kind');
+  const sort = document.querySelector('#note-sort');
+  let az = false;
+  function update() {
+    let checked = 0, shown = 0;
+    for (const row of rows) {
+      const done = row.querySelector('input').checked;
+      if (done) checked++;
+      const match = kind.value === 'Missing' ? !done : !kind.value || row.dataset.kind === kind.value;
+      row.hidden = !match || !row.textContent.toLowerCase().includes(search.value.trim().toLowerCase());
+      if (!row.hidden) shown++;
+    }
+    document.querySelector('#note-count').textContent = checked + ' of 17 checked · ' + shown + ' shown' + (shown ? '' : ' — clear the search or change the filter');
+  }
+  sort.onclick = () => {
+    az = !az;
+    const title = row => row.querySelector('strong').textContent;
+    const ordered = az ? rows.slice().sort((a,b) => title(a).localeCompare(title(b),'en')) : rows;
+    grid.append(...ordered);
+    sort.textContent = az ? 'Book order' : 'Sort A–Z';
+  };
+  grid.onchange = kind.onchange = search.oninput = update;
+  update();
+})();
+</script>"""
+    return page_shell("Drunken Goddess Reflux Notes: All 17 Book Entries",
+                      "Track 14 Black Bunny notes and three paintings in Drunken Goddess Reflux. Find missing entries, check the order and see why some lists count 19.",
+                      "/notes/", "dgr-theme dgr-guide", "database", main, extra_head=style, extra_script=script)
+
+
+
+
 def build_platforms_page() -> str:
     main = f"""<article class="prose wide">
 <header class="article-head">
 <h1>Drunken Goddess Reflux Platforms: Steam Deck, Mac, Mobile &amp; Demo</h1>
 <p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-13 · Ver. 1.0.1</span><span class="badge b-green">$4.99 on Steam</span></p>
-<div class="answer-box"><p><strong>Short answer:</strong> <strong>Drunken Goddess Reflux</strong> launched on <strong>Windows PC (Steam)</strong> for <strong>$4.99</strong> on December 8, 2026. On <strong>Steam Deck</strong>, Steam lists it as <strong>Verified</strong> with the built-in controls. There is no official native Mac, iOS/Android mobile, PS5, or Nintendo Switch version, and the public Steam demo was canceled in October 2026.</p></div>
+<div class="answer-box"><p><strong>Play on Windows PC through Steam or on a Steam Deck with its built-in controls.</strong> The Steam release launched at $4.99 on December 8, 2026. There is no official browser version, native Mac app, mobile port or PS5 release listed.</p>
+<p><a href="#browser">Browser and Mac options</a> · <a href="#freeze">First drink freeze</a> · <a href="#streaming">Streaming rules</a></p></div>
 </header>
 <h2 style="margin-top:.3em">Platform availability</h2>
 <div class="scroll"><table>
@@ -1287,9 +1413,14 @@ def build_platforms_page() -> str:
 <tr><td><strong>Public Steam Demo</strong></td><td><span class="badge b-bad">Canceled</span></td><td>Canceled in October 2026 ahead of Steam Next Fest; full version is out now.</td></tr>
 </tbody>
 </table></div>
+<h2 id="browser">Can I play in a browser or on Mac?</h2>
+<p>The Steam page opens in a browser, but the game requires installation. Check for App 4150720, published by Alliance Arts. A page offering an instant web port or an APK is outside that release.</p>
+<p>On a Mac, check the operating system icons before buying. Steam lists Windows only. Installing the Mac Steam client alone won’t run this build. On PS5, Xbox, Switch, iPhone and Android, there is no announced port date in the release information checked December 13.</p>
+<h3>Steam Deck controls</h3>
+<p>Valve rates the game Verified with the Deck’s own buttons. If you are docked and an external pad will not control the first player, try the built-in controls before changing Proton versions. A freeze during the toast needs a different check.</p>
 <h2 id="freeze">Game freezes during the first drink?</h2>
 <ol>
-<li>Close the game and let Steam finish updating it to <strong>1.0.1 or later</strong>. The <a href="{PATCH_URL}">developer’s patch notes</a> specifically cover a freeze during drinking scenes on some systems.</li>
+<li>Close the game and let Steam finish updating it to <strong>1.0.1 or later</strong>. The developer’s patch notes specifically cover a freeze during drinking scenes on some systems.</li>
 <li>Check the version on the title screen, then retry the scene. The launch screenshot below shows 1.0.0, before the fix.</li>
 <li>If it still hangs, report the version, device and exact scene in the <a href="https://steamcommunity.com/app/4150720/discussions/0/564801369037612369/">developer’s bug thread</a>.</li>
 </ol>
@@ -1313,6 +1444,13 @@ def build_platforms_page() -> str:
 <h2>Where to buy and play</h2>
 <p>Download the full PC version directly from the <a href="{STEAM_URL}" rel="noopener noreferrer" target="_blank">official Steam store page (App 4150720)</a>. Select the base game in your Steam Library and choose Install. The Soundtrack and Digital Artworks are optional extras. Neither unlocks a story route.</p>
 {fig_html("/assets/frames/title-menu-v100.webp", 959, 540, "In-game Ver. 1.0.0 PC title screen showing New Game, Continue, 99 Showdowns in Hell, Settings, and Delete Save Data", "Drunken Goddess Reflux Ver. 1.0.0 running on Windows PC (Steam).")}
+<h2 id="streaming">Can I stream Drunken Goddess Reflux and monetize it?</h2>
+<p>Yes. The <a href="https://alliance-arts.co.jp/en/news-detail/2794/">Alliance Arts streaming guidelines</a> allow individuals and companies to publish gameplay with platform revenue, subscriptions or tips. For a monetized stream or video, <strong>exclude the opening movie</strong>.</p>
+<ol>
+<li>Launch the game before going live. Start capture at the title menu shown above. Trim the startup movie from any monetized edit.</li>
+<li>Label major story scenes and ending footage with a clear spoiler warning.</li>
+<li>Keep your own gameplay or commentary in the upload. Standalone voice, music or sound-effect tracks and unedited reposts of official assets are prohibited.</li>
+</ol>
 <h2>Why was the Steam Demo canceled?</h2>
 <p>In October 2026, WHO YOU and Alliance Arts canceled the planned Steam Next Fest public demo, citing concerns over AI-assisted copycat clones reproducing the game's presentation before launch and the difficulty of enforcing streaming restrictions on an open demo build. Closed playtests ran on Discord until the full Steam release in December 2026.</p>
 <h2>Ready to start?</h2>
@@ -1337,6 +1475,7 @@ def main() -> None:
     write_page("drinks/index.html", build_drinks_page())
     write_page("beginner-guide/index.html", build_beginner_guide_page())
     write_page("achievements/index.html", build_achievements_page())
+    write_page("notes/index.html", build_notes_page())
     write_page("platforms/index.html", build_platforms_page())
     write_page("endings/index.html", build_endings_hub())
     write_page("characters/index.html", build_characters_hub())
