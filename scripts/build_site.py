@@ -1087,7 +1087,7 @@ def build_beginner_guide_page() -> str:
 </tbody></table></div>
 <p>For example, in Level 3, Round 3 on Straight, aim for <strong>88</strong> for Overkill (78 + 10). On Strong the same target is <strong>127</strong> (117 + 10). After the third win, <a href="/how-to-use-keys/">talk to Femme at the stool</a> to choose your route.</p>
 <p>Round limits checked December 12 against WikiTactics and All Things How.</p>
-<h2>Player Level and Candles (lives)</h2>
+<h2 id="levels">Player Level and Candles (lives)</h2>
 <ul>
 <li><strong>Permanent progression:</strong> Your Player Level bar fills from cumulative intoxication across every run and never resets, even on a Game Over or New Game. Leveling up raises max tolerance, hand size, and unlocks Candles.</li>
 <li><strong>Candle milestones:</strong> You start with <strong>0 candles</strong>. Unlock your <strong>1st Candle at Player Level 3</strong>, <strong>2nd at Level 6</strong>, and <strong>3rd at Level 10</strong>.</li>
@@ -1095,13 +1095,39 @@ def build_beginner_guide_page() -> str:
 <li><strong>What happens on a loss:</strong> Losing with a candle remaining consumes 1 candle and sends you to the <strong>restroom</strong> (where <a href="/characters/cursed-souls/">Cursed Souls</a> spawn at the mirror). Losing with 0 candles triggers the <a href="/endings/perdition/">Perdition</a> Game Over.</li>
 </ul>
 {fig_html("/assets/frames/overkill-bonus.webp", 959, 540, "In-game Overkill Bonus banner with Femme at 121/78 intoxication and red candles burning on the bar counter", "Finishing 10+ over Femme's limit triggers Overkill Bonus and opens Femme's private room on Level 3+.")}
+<h3>What changes at Player Level 18?</h3>
+<p>At Level 18 your base limit rises from 31 to <strong>32</strong>. You can hold six cards and have three candles. To hold a seventh card, reach Level 20. The hand column shows capacity, so you still start with just two cards.</p>
+<details><summary>Show Player Levels 1–20 and XP for both difficulties</summary>
+<div class="scroll"><table>
+<thead><tr><th>Level</th><th>XP (Straight / Strong)</th><th>Limit</th><th>Hand</th><th>Candles</th></tr></thead>
+<tbody><tr><th scope="row">1</th><td>0 / 0</td><td>15</td><td>2</td><td>0</td></tr>
+<tr><th scope="row">2</th><td>30 / 33</td><td>16</td><td>3</td><td>0</td></tr>
+<tr><th scope="row">3</th><td>33 / 38</td><td>17</td><td>3</td><td>1</td></tr>
+<tr><th scope="row">4</th><td>37 / 44</td><td>18</td><td>3</td><td>1</td></tr>
+<tr><th scope="row">5</th><td>41 / 50</td><td>19</td><td>3</td><td>1</td></tr>
+<tr><th scope="row">6</th><td>45 / 57</td><td>20</td><td>4</td><td>2</td></tr>
+<tr><th scope="row">7</th><td>50 / 64</td><td>21</td><td>4</td><td>2</td></tr>
+<tr><th scope="row">8</th><td>54 / 71</td><td>22</td><td>4</td><td>2</td></tr>
+<tr><th scope="row">9</th><td>59 / 79</td><td>23</td><td>4</td><td>2</td></tr>
+<tr><th scope="row">10</th><td>64 / 87</td><td>24</td><td>4</td><td>3</td></tr>
+<tr><th scope="row">11</th><td>69 / 96</td><td>25</td><td>5</td><td>3</td></tr>
+<tr><th scope="row">12</th><td>75 / 105</td><td>26</td><td>5</td><td>3</td></tr>
+<tr><th scope="row">13</th><td>80 / 114</td><td>27</td><td>5</td><td>3</td></tr>
+<tr><th scope="row">14</th><td>86 / 124</td><td>28</td><td>5</td><td>3</td></tr>
+<tr><th scope="row">15</th><td>92 / 134</td><td>29</td><td>5</td><td>3</td></tr>
+<tr><th scope="row">16</th><td>98 / 145</td><td>30</td><td>6</td><td>3</td></tr>
+<tr><th scope="row">17</th><td>105 / 156</td><td>31</td><td>6</td><td>3</td></tr>
+<tr><th scope="row">18</th><td>111 / 167</td><td>32</td><td>6</td><td>3</td></tr>
+<tr><th scope="row">19</th><td>118 / 179</td><td>33</td><td>6</td><td>3</td></tr>
+<tr><th scope="row">20</th><td>125 / 191</td><td>34</td><td>7</td><td>3</td></tr></tbody></table></div>
+<p>Base values before card effects, checked December 13 against WikiTactics and Wikily. Read the two XP numbers separately for your difficulty.</p></details>
 <h2>How Overkill and Femme's room work</h2>
 <p>An <strong>Overkill</strong> occurs when either side finishes <strong>10 or more points above their maximum intoxication</strong>:</p>
 <ul>
 <li><strong>Overkill Win (Level 3+):</strong> Triggers the One-Night event and lets you wake up in Femme's private room — required to unlock <strong>Lustful Soul I</strong> (<a href="/drinks/">Asmoretto</a>), inspect the 1st painting for <a href="/endings/pandoras-box/">Pandora's Box</a>, and progress toward <a href="/endings/lussuria/">Lussuria</a>.</li>
 <li><strong>Overkill Loss:</strong> Going 10+ over your own cap while surviving with a candle opens the path to <a href="/endings/darling-died/">Darling Died</a> if you head down the restroom stairs.</li>
 </ul>
-<h2>Story Levels, length &amp; how to save</h2>
+<h2 id="save">Story Levels, length &amp; how to save</h2>
 <ul>
 <li><strong>Story structure:</strong> Levels 1–3 cover the <a href="/how-to-use-keys/">Silver and Golden Keys</a>; Level 4 leads to <a href="/goddess-fragment-true-ending/">Goddess Regained</a> or <a href="/endings/paradise-lost/">Paradise Lost</a>; choose <strong>Keep Toasting</strong> for Paradise Lost to unlock Level 5 (<a href="/endings/a-toast-to-hell/">99 Showdowns in Hell</a>) on the title screen.</li>
 <li><strong>Game length:</strong> A single story clear takes roughly 1–2 hours; completing all 11 endings, 35 achievements, and 99 Showdowns takes significantly longer.</li>
@@ -1277,6 +1303,13 @@ def build_platforms_page() -> str:
 <h2 id="settings">Movement, controls and language</h2>
 <p>Open <strong>Settings</strong> to change Exploration FOV or Movement Speed when walking around the bar. Use Special Effects ON/OFF to toggle visual effects. All three options arrived in 1.0.1.</p>
 <p>The game is single-player, so there is no online co-op or crossplay option. Steam lists full controller support and Steam Input. Menus and subtitles support 15 languages, including English, Spanish (Spain and Latin America), French, German, Korean and both Simplified and Traditional Chinese. The voice track is Japanese, so selecting English keeps the Japanese dialogue.</p>
+<h2 id="mods">Where are the mods and Indonesian translation?</h2>
+<p>Search Nexus Mods under <strong>Drunken Goddess Reflux</strong> for “Indonesian Language Localization” or “RefluxLoader”. The first is a community translation. The second manages mods. Indonesian is absent from Steam’s 15 built-in languages.</p>
+<ol>
+<li>Check the game version on the title screen against the translation’s supported build. The loader has its own version number, so matching numbers alone do not establish compatibility.</li>
+<li>Close the game and <a href="/beginner-guide/#save">back up your save files</a>. Read the mod’s Requirements and removal steps before changing any files. Use the loader only if the author calls for it.</li>
+<li>Try one change at a time. If the title screen stops loading after a change, remove that mod using its author’s instructions and retry the base game before reporting a launch bug.</li>
+</ol>
 <h2>Where to buy and play</h2>
 <p>Download the full PC version directly from the <a href="{STEAM_URL}" rel="noopener noreferrer" target="_blank">official Steam store page (App 4150720)</a>. Select the base game in your Steam Library and choose Install. The Soundtrack and Digital Artworks are optional extras. Neither unlocks a story route.</p>
 {fig_html("/assets/frames/title-menu-v100.webp", 959, 540, "In-game Ver. 1.0.0 PC title screen showing New Game, Continue, 99 Showdowns in Hell, Settings, and Delete Save Data", "Drunken Goddess Reflux Ver. 1.0.0 running on Windows PC (Steam).")}
