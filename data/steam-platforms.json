@@ -1,0 +1,33 @@
+{
+  "appid": 4150720,
+  "deck": 3,
+  "features": [
+    "#SteamDeckVerified_TestResult_ControllerGlyphsMatchDeckDevice",
+    "#SteamDeckVerified_TestResult_DefaultConfigurationIsPerformant",
+    "#SteamDeckVerified_TestResult_DefaultControllerConfigFullyFunctional",
+    "#SteamDeckVerified_TestResult_ExternalControllersNotSupportedPrimaryPlayer",
+    "#SteamDeckVerified_TestResult_InterfaceTextIsLegible"
+  ],
+  "languages": [
+    "English",
+    "French",
+    "German",
+    "Italian",
+    "Japanese",
+    "Korean",
+    "Polish",
+    "Portuguese - Brazil",
+    "Russian",
+    "Simplified Chinese",
+    "Spanish - Latin America",
+    "Spanish - Spain",
+    "Thai",
+    "Traditional Chinese",
+    "Turkish"
+  ],
+  "platforms": {
+    "linux": false,
+    "mac": false,
+    "windows": true
+  }
+}

@@ -1,0 +1,57 @@
+"""Rebuild and check the exact working tree, including bot candidates."""
+import argparse
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+from xml.etree import ElementTree
+
+from steam_sync import FILE, LANGS
+
+
+def check(value, reason):
+    if not value:
+        raise ValueError(reason)
+
+
+def snapshot():
+    paths = subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")
+    return {f: Path(f).read_bytes().replace(b"\r\n", b"\n") for f in paths
+            if f.endswith((".html", ".json", ".xml"))}
+
+
+def validate(candidate=False):
+    steam = json.loads(FILE.read_text(encoding="utf8"))
+    check(steam["appid"] == 4150720 and steam["deck"] == 3 and steam["platforms"]["windows"], "Unexpected Steam identity")
+    check(set(steam["languages"]) <= LANGS and len(set(steam["languages"])) == len(steam["languages"]) >= 15, "Language list")
+    before = snapshot()
+    for args in (["build_site.py"], ["register_page.py", ".", "drunken-goddess-reflux", "--check"], ["content_gate.py", "."]):
+        subprocess.run([sys.executable, "-B", "scripts/" + args[0], *args[1:]], check=True)
+    check(before == snapshot(), "Generated pages drifted. Rebuild and commit before publishing.")
+    if not candidate:
+        subprocess.run(["git", "diff", "--exit-code", "--stat", "HEAD"], check=True)
+    manifest = json.loads(Path("data/drunken-goddess-reflux-pages.json").read_text(encoding="utf8"))
+    pages = {manifest["site"] + "/" + (row["slug"] + "/" if row["slug"] else "") for row in manifest["pages"]}
+    sitemap = [n.text for n in ElementTree.parse("sitemap.xml").iterfind(".//{*}loc")]
+    check(set(sitemap) == pages and len(sitemap) == len(pages), "Sitemap and registry disagree")
+    analytics = json.loads(Path("config/integrations.json").read_text())["integrations"]
+    check(len(analytics) == 1 and analytics[0]["website_id"] == "3aee5af9-550f-455b-a243-9a69765b480d"
+          and analytics[0]["src"] == "https://stats.megabonk.org/script.js", "Analytics baseline changed")
+    tag = '<script defer src="{}" data-website-id="{}"></script>'.format(analytics[0]["src"], analytics[0]["website_id"])
+    for f, data in before.items():
+        if not f.endswith(".html"):
+            continue
+        html = data.decode()
+        check(html.count(tag) == html.count("data-website-id=") == 1, f + ": analytics")
+        check(not re.search(r"\{(?:deck|native|LANGUAGE_COUNT|DECK_RATING)\}", html), f + ": placeholder")
+        for path in re.findall(r'(?:src|href)="(/assets/[^"?#]+)', html):
+            check(Path(path[1:]).is_file(), f + ": missing " + path)
+    check(sum(p.endswith(".html") for p in before) == len(pages) + 1, "Unexpected HTML inventory")
+    print("PASS: build, registry, content, sitemap, assets, analytics", len(pages), "+ 404")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--candidate", action="store_true")
+    validate(parser.parse_args().candidate)

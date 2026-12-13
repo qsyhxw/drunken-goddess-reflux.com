@@ -249,7 +249,7 @@
     },
     {
       "q": "Is Drunken Goddess Reflux on Mac, Mobile, PS5, Switch, or Steam Deck?",
-      "a": "It launched on Steam (Windows PC, Ver. 1.0.0) for $4.99 on December 8, 2026. On Steam Deck, Steam lists it as Verified. There are no official native Mac, mobile, PS5, or Switch ports, and the public Steam demo was canceled in October 2026.",
+      "a": "It launched on Steam (Windows PC, Ver. 1.0.0) for $4.99 on December 8, 2026. On Steam Deck, Steam lists it as {deck}. There are no official {native}mobile, PS5, or Switch ports, and the public Steam demo was canceled in October 2026.",
       "href": "/platforms/"
     },
     {

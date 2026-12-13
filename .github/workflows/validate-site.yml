@@ -1,0 +1,50 @@
+name: Validate site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      test_mail:
+        type: boolean
+        description: Send one validation test to the configured site owner
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: validate-site-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  run:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      MAIL_FILE: ${{ github.workspace }}/../validate-site-mail.txt
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Offline tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Validate site
+        timeout-minutes: 9
+        run: python3 scripts/validate_site.py
+      - name: Notify on changes or failure
+        if: always() && !cancelled()
+        env:
+          TEST_MAIL: ${{ inputs.test_mail }}
+          RESULT: ${{ job.status }}
+          GMAIL_USERNAME: ${{ secrets.GMAIL_USERNAME }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          PATCH_ALERT_EMAIL: ${{ secrets.PATCH_ALERT_EMAIL }}
+        run: |
+          if [ "$RESULT" != success ]; then
+            echo '任务失败，请检查运行日志与远端状态。' >> "$MAIL_FILE"
+          fi
+          if [ "$RESULT" = success ] && [ "$TEST_MAIL" = true ]; then
+            echo '站点自动化测试：全站构建、内容和统计集成检查通过。此信仅验证 Gmail 渠道，无需处理。' >> "$MAIL_FILE"
+          fi
+          if [ -s "$MAIL_FILE" ]; then
+            python3 scripts/notify_email.py --subject "[drunken-goddess-reflux.com] Validate site · $RESULT" --body-file "$MAIL_FILE"
+          fi

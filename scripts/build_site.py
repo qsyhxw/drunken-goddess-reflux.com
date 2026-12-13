@@ -107,7 +107,21 @@ def write_page(rel_path: str, content: str) -> None:
     p.write_text(content, encoding="utf-8", newline="\n")
 
 
+STEAM = json.loads((ROOT / "data/steam-platforms.json").read_text(encoding="utf8"))
+MAC = STEAM["platforms"]["mac"]
+LINUX = STEAM["platforms"]["linux"]
+OS_LIST = ", ".join(name for name, enabled in (("Windows", True), ("macOS", MAC), ("Linux", LINUX)) if enabled)
+DECK_RATING = {3: "Verified"}[STEAM["deck"]]
+LANGUAGE_COUNT = len(STEAM["languages"])
+
+
 def build_homepage(m: dict) -> str:
+    m = dict(m, faq=[dict(row) for row in m["faq"]])
+    for item in m["faq"]:
+        item["a"] = item["a"].replace("{deck}", DECK_RATING).replace("{native}", "native Mac, ")
+        if item["href"] == "/platforms/" and (MAC or LINUX):
+            item["a"] = (f"Steam lists {OS_LIST}. The Steam Deck rating is {DECK_RATING}. "
+                         "No official mobile, PS5 or Switch port is listed. The public Steam demo was canceled.")
     cards_li = []
     for i, c in enumerate(m["cards"]):
         loading = "eager" if i < 2 else "lazy"
@@ -1393,11 +1407,17 @@ def build_notes_page() -> str:
 
 
 def build_platforms_page() -> str:
+    mac_advice = ("Steam lists native macOS support. Check the Mac requirements before buying." if MAC else
+                  f"Steam lists {OS_LIST}{'' if LINUX else ' only'}. Installing the Mac Steam client alone won’t run this build.")
+    linux_note = ("Steam lists a native Linux build." if LINUX else
+                  'Steam lists no native Linux build. <a href="#launch">Check Proton reports</a> before buying.')
+    lang_info = ("15 languages, including English, Spanish (Spain and Latin America), French, German, Korean and both Simplified and Traditional Chinese"
+                 if LANGUAGE_COUNT == 15 else f"{LANGUAGE_COUNT} languages including " + ", ".join(map(e, STEAM["languages"])))
     main = f"""<article class="prose wide">
 <header class="article-head">
 <h1>Drunken Goddess Reflux Platforms: Steam Deck, Mac, Mobile &amp; Demo</h1>
 <p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-13 · Ver. 1.0.1</span><span class="badge b-green">$4.99 on Steam</span></p>
-<div class="answer-box"><p><strong>Play on Windows PC through Steam or on a Steam Deck with its built-in controls.</strong> The Steam release launched at $4.99 on December 8, 2026. There is no official browser version, native Mac app, mobile port or PS5 release listed.</p>
+<div class="answer-box"><p><strong>Play on Windows PC through Steam or on a Steam Deck with its built-in controls.</strong> The Steam release launched at $4.99 on December 8, 2026. There is no official browser version, {"native Mac app, " if not MAC else ""}mobile port or PS5 release listed.</p>
 <p><a href="#browser">Browser and Mac options</a> · <a href="#freeze">First drink freeze</a> · <a href="#streaming">Streaming rules</a></p></div>
 </header>
 <h2 style="margin-top:.3em">Platform availability</h2>
@@ -1405,9 +1425,9 @@ def build_platforms_page() -> str:
 <thead><tr><th>Platform</th><th>Available?</th><th>Price / Notes</th></tr></thead>
 <tbody>
 <tr><td><strong>Windows PC (Steam)</strong></td><td><span class="badge b-green">Available</span></td><td>$4.99 — official launch platform (WHO YOU / Alliance Arts, Ver. 1.0.0).</td></tr>
-<tr><td><strong>Steam Deck</strong></td><td><span class="badge b-happy">Verified</span></td><td>Use the built-in controls. Valve flags external controllers as unsupported for the primary player on Deck. If the first drink freezes, check the <a href="#freeze">1.0.1 fix</a>.</td></tr>
-<tr><td><strong>Linux desktop</strong></td><td>Windows build</td><td>Steam lists no native Linux build. <a href="#launch">Check Proton reports</a> before buying.</td></tr>
-<tr><td><strong>Mac (macOS)</strong></td><td><span class="badge b-bad">Not native</span></td><td>No native macOS build listed on Steam.</td></tr>
+<tr><td><strong>Steam Deck</strong></td><td><span class="badge b-happy">{DECK_RATING}</span></td><td>Use the built-in controls. Valve flags external controllers as unsupported for the primary player on Deck. If the first drink freezes, check the <a href="#freeze">1.0.1 fix</a>.</td></tr>
+<tr><td><strong>Linux desktop</strong></td><td>{"Native" if LINUX else "Windows build"}</td><td>{linux_note}</td></tr>
+<tr><td><strong>Mac (macOS)</strong></td><td><span class="badge {"b-green" if MAC else "b-bad"}">{"Native" if MAC else "Not native"}</span></td><td>{"Native macOS build listed on Steam." if MAC else "No native macOS build listed on Steam."}</td></tr>
 <tr><td><strong>Mobile (iOS / Android)</strong></td><td><span class="badge b-bad">No</span></td><td>No official mobile port announced.</td></tr>
 <tr><td><strong>PS5 / Nintendo Switch / Xbox</strong></td><td><span class="badge b-bad">No</span></td><td>PC-only release; no console dates announced.</td></tr>
 <tr><td><strong>Public Steam Demo</strong></td><td><span class="badge b-bad">Canceled</span></td><td>Canceled in October 2026 ahead of Steam Next Fest; full version is out now.</td></tr>
@@ -1415,9 +1435,9 @@ def build_platforms_page() -> str:
 </table></div>
 <h2 id="browser">Can I play in a browser or on Mac?</h2>
 <p>The Steam page opens in a browser, but the game requires installation. Check for App 4150720, published by Alliance Arts. A page offering an instant web port or an APK is outside that release.</p>
-<p>On a Mac, check the operating system icons before buying. Steam lists Windows only. Installing the Mac Steam client alone won’t run this build. On PS5, Xbox, Switch, iPhone and Android, there is no announced port date in the release information checked December 13.</p>
+<p>On a Mac, check the operating system icons before buying. {mac_advice} On PS5, Xbox, Switch, iPhone and Android, there is no announced port date in the release information checked December 13.</p>
 <h3>Steam Deck controls</h3>
-<p>Valve rates the game Verified with the Deck’s own buttons. If you are docked and an external pad will not control the first player, try the built-in controls before changing Proton versions. A freeze during the toast needs a different check.</p>
+<p>Valve rates the game {DECK_RATING} with the Deck’s own buttons. If you are docked and an external pad will not control the first player, try the built-in controls before changing Proton versions. A freeze during the toast needs a different check.</p>
 <h2 id="freeze">Game freezes during the first drink?</h2>
 <ol>
 <li>Close the game and let Steam finish updating it to <strong>1.0.1 or later</strong>. The developer’s patch notes specifically cover a freeze during drinking scenes on some systems.</li>
@@ -1433,9 +1453,9 @@ def build_platforms_page() -> str:
 <p>If the opening stays silent, include your audio device and which sounds are missing in the bug thread. These audio checks, also described by GamerBlurb, help narrow down the cause. Some players still report silence after switching devices.</p>
 <h2 id="settings">Movement, controls and language</h2>
 <p>Open <strong>Settings</strong> to change Exploration FOV or Movement Speed when walking around the bar. Use Special Effects ON/OFF to toggle visual effects. All three options arrived in 1.0.1.</p>
-<p>The game is single-player, so there is no online co-op or crossplay option. Steam lists full controller support and Steam Input. Menus and subtitles support 15 languages, including English, Spanish (Spain and Latin America), French, German, Korean and both Simplified and Traditional Chinese. The voice track is Japanese, so selecting English keeps the Japanese dialogue.</p>
+<p>The game is single-player, so there is no online co-op or crossplay option. Steam lists full controller support and Steam Input. Menus and subtitles support {lang_info}. The voice track is Japanese, so selecting English keeps the Japanese dialogue.</p>
 <h2 id="mods">Where are the mods and Indonesian translation?</h2>
-<p>Search Nexus Mods under <strong>Drunken Goddess Reflux</strong> for “Indonesian Language Localization” or “RefluxLoader”. The first is a community translation. The second manages mods. Indonesian is absent from Steam’s 15 built-in languages.</p>
+<p>Search Nexus Mods under <strong>Drunken Goddess Reflux</strong> for “Indonesian Language Localization” or “RefluxLoader”. The first is a community translation. The second manages mods. Indonesian is absent from Steam’s {LANGUAGE_COUNT} built-in languages.</p>
 <ol>
 <li>Check the game version on the title screen against the translation’s supported build. The loader has its own version number, so matching numbers alone do not establish compatibility.</li>
 <li>Close the game and <a href="/beginner-guide/#save">back up your save files</a>. Read the mod’s Requirements and removal steps before changing any files. Use the loader only if the author calls for it.</li>

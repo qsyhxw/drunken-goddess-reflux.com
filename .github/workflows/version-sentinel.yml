@@ -1,0 +1,47 @@
+name: Steam announcements
+on:
+  schedule:
+    - cron: '37 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        type: boolean
+        description: Check sources without posting issues, committing or sending mail
+        default: true
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: version-sentinel-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  run:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      MAIL_FILE: ${{ github.workspace }}/../version-sentinel-mail.txt
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Steam announcements
+        timeout-minutes: 9
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/site_watch.py news ${{ inputs.dry_run && '--dry-run' || '' }}
+      - name: Notify on changes or failure
+        if: always() && !cancelled() && !inputs.dry_run
+        env:
+          RESULT: ${{ job.status }}
+          GMAIL_USERNAME: ${{ secrets.GMAIL_USERNAME }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          PATCH_ALERT_EMAIL: ${{ secrets.PATCH_ALERT_EMAIL }}
+        run: |
+          if [ "$RESULT" != success ]; then
+            echo '任务失败，请检查运行日志与远端状态。' >> "$MAIL_FILE"
+          fi
+          if [ -s "$MAIL_FILE" ]; then
+            python3 scripts/notify_email.py --subject "[drunken-goddess-reflux.com] Steam announcements · $RESULT" --body-file "$MAIL_FILE"
+          fi

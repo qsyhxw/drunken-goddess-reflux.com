@@ -1,0 +1,37 @@
+{
+  "site": "drunken-goddess-reflux.com",
+  "appid": 4150720,
+  "feed": "steam_community_announcements",
+  "impact": {
+    "key|door|level|fragment|kiss": [
+      "how-to-use-keys/#stuck",
+      "goddess-fragment-true-ending/#level-four",
+      "beginner-guide/#levels"
+    ],
+    "card|hand|deception|cool off": [
+      "cards/#card-level",
+      "cards/#view-hand",
+      "endings/self-pollution/"
+    ],
+    "drink|abv|intoxication|overkill": [
+      "drinks/#astaquila",
+      "beginner-guide/#tie",
+      "endings/lussuria/",
+      "endings/darling-died/"
+    ],
+    "ending|femme|story|soul": [
+      "endings/",
+      "characters/",
+      "achievements/"
+    ],
+    "achieve|trophy|bunny|note|painting": [
+      "achievements/",
+      "notes/#paintings"
+    ],
+    "freeze|crash|steam deck|mac|linux|language|controller|setting|fix|performance": [
+      "platforms/#freeze",
+      "platforms/#settings",
+      "platforms/#launch"
+    ]
+  }
+}
