@@ -268,7 +268,7 @@ def main():
         if new != old:
             diffs.append(f"structure out of date: {f.relative_to(root).as_posix()}")
             if not check:
-                f.write_text(new, encoding="utf-8")
+                f.write_text(new, encoding="utf-8", newline="\n")
     diffs += sync_registries(root, m, check)
     diffs += ["footer: " + x for x in footer_problems(m)]
     # orphans: inbound links from other section pages
