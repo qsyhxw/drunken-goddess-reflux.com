@@ -162,7 +162,7 @@ def build_homepage(m: dict) -> str:
 <li>$4.99</li>
 <li>Released 2026-12-08</li>
 <li>11 Endings · 12 Cards</li>
-<li class="live">Updated 2026-12-12</li>
+<li class="live">Updated 2026-12-13</li>
 </ul>
 <div class="dgr-actions">
 <a class="btn" href="/how-to-use-keys/">Keys &amp; door guide</a>
@@ -231,7 +231,7 @@ def build_homepage(m: dict) -> str:
 <section id="about-game">
 <h2 class="dgr-sec">About Pandemonium</h2>
 <div class="dgr-summary">
-<p><strong>Drunken Goddess Reflux</strong> (WHO YOU / Alliance Arts) is a shot-glass roulette and deception card game set inside Pandemonium, Hell's bar. Each showdown pits you against demon bartender <strong>Femme Soule</strong>: track alcohol proofs, play cards unlocked by Sin Souls, and push her past her intoxication limit before your own candles burn out.</p>
+<p><strong>Drunken Goddess Reflux</strong> (WHO YOU / Alliance Arts) is a shot-glass roulette and deception card game set inside Pandemonium, Hell's bar. Each showdown pits you against demon bartender <strong>Femme Soule</strong>: track alcohol proofs, play cards unlocked by Sin Souls, and get her to her limit while staying below yours.</p>
 </div>
 </section>
 
@@ -365,8 +365,8 @@ def build_cards_page() -> str:
     main = f"""<article class="prose wide">
 <header class="article-head">
 <h1>Cards in Drunken Goddess Reflux</h1>
-<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-12 · Steam PC</span><span class="badge b-green">12 Cards</span></p>
-<div class="answer-box"><p><strong>Database overview:</strong> All 10 drawable showdown cards plus 2 generated cards (Bad Buzz and Demon's Liver), with unlock drinks and Level 1 to Max scaling. Exact numbers follow the Steam launch build.</p></div>
+<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-13 · Steam PC</span><span class="badge b-green">12 Cards</span></p>
+<div class="answer-box"><p><strong>Database overview:</strong> All 10 drawable showdown cards plus 2 generated cards (Bad Buzz and Demon's Liver), with unlock drinks and Level 1 to Max scaling. Upgraded a card but still seeing Lv. 1? Check <a href="#card-level">your current intoxication</a>.</p></div>
 </header>
 <h2 style="margin-top:.3em">All 12 showdown cards</h2>
 <div class="filter-bar" role="search">
@@ -379,11 +379,19 @@ def build_cards_page() -> str:
 <tbody>{tr_html}</tbody>
 </table></div>
 {fig_html("/assets/frames/ending-self-pollution.webp", 959, 540, "In-game showdown screen showing Femme Soule across the bar mat with the FAM vs YOU scoreboard and View Status panel", "Cards played during a showdown modify shot proofs, hand draws, or intoxication totals.")}
+<h2 id="card-level">Why is my upgraded card still Level 1?</h2>
+<p>Buying another copy of the same soul raises the effect you can reach. Your <strong>current intoxication</strong> decides which effect you get this turn. A low reading can leave an upgraded card at Lv. 1.</p>
+<ol>
+<li>Compare the first number on the YOU meter with <strong>Required Intoxication</strong> on the card. Below that number, you cannot play it.</li>
+<li>Check the multiplier before using Demon’s Blessing. On a 5 ABV glass, Lv. 1 gives 10, while Max gives 25. If Femme needs 12 more, the first outcome falls short.</li>
+<li>Play inspection cards first. You can use several cards before choosing a glass. Save any card marked <em>Go straight to glass selection</em> for last.</li>
+</ol>
+<p>Card timing and soul upgrades follow the <a href="https://steamcommunity.com/app/4150720/discussions/0/564801369037611572/">developer’s strategy guide</a>.</p>
 <h2 id="cool-off">Does Cool Off permanently lower your limit?</h2>
 <p>Plan around the lower cap for the rest of the run. <a href="https://gaming.stackexchange.com/questions/421940/does-cool-offs-reduced-max-intoxication-persist-after-the-round-ends">Players report</a> that it carries into the next round and resets on New Game. The exact reset point is disputed, so check the second number on your YOU meter before spending another card.</p>
 <p>At <strong>14/16</strong>, a Level 1 Cool Off takes you to <strong>6/13</strong>. That leaves 7 points of room instead of 2. You gained 5 points of breathing room because the card also took 3 off your limit. If you can already take the next shot safely, save the card.</p>
 <h2 id="view-hand">Check your cards before accepting Femme’s Deception</h2>
-<p>When Femme proposes a rule, select <strong>View Hand</strong> before you decide. Look for Check to inspect a glass or Breakthrough to skip your drink. Since <a href="{PATCH_URL}">version 1.0.1</a>, you can also pause while a Drunken Deception card is active.</p>
+<p>After every three glasses Femme drinks, she proposes a rule. <strong>Double</strong> doubles both ABV and coins. If the extra ABV puts you at risk, you can spend coins to change the rule. Select <strong>View Hand</strong> before you decide. Look for Check to inspect a glass or Breakthrough to skip your drink. Since version 1.0.1, you can also pause while a Drunken Deception card is active.</p>
 <h2>Cards that unlock endings</h2>
 <ul>
 <li><strong>Pukey Kiss (Asmoretto):</strong> Winning a showdown after using Pukey Kiss unlocks the Goddess Fragment needed for <a href="/goddess-fragment-true-ending/">Goddess Regained</a>.</li>
@@ -1047,7 +1055,7 @@ def build_beginner_guide_page() -> str:
     main = f"""<article class="prose">
 <header class="article-head">
 <h1>Drunken Goddess Reflux Beginner Guide: Rules, Candles, Overkill &amp; Saving</h1>
-<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-12 · Steam PC</span><span class="badge b-green">Starter Handbook</span></p>
+<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-13 · Steam PC</span><span class="badge b-green">Starter Handbook</span></p>
 <div class="answer-box">
 <p><strong>First 30 minutes (5 steps):</strong></p>
 <ol style="margin:.25em 0 0;font-size:.93rem">
@@ -1059,9 +1067,13 @@ def build_beginner_guide_page() -> str:
 </ol>
 </div>
 </header>
-<h2>Core showdown rules</h2>
-<p>Each match pits you against <a href="/characters/femme-soule/">Femme Soule</a> in shot-glass roulette. Shot glasses look identical on the mat but carry different ABV values (from −3 Water to 9 Hellspirytus — see <a href="/drinks/">all 12 drinks</a>). Push Femme past her maximum intoxication before you exceed yours to win the round; winning 3 rounds clears a Story Level.</p>
+<h2 id="tie">What counts as a win or a tie?</h2>
+<p>Each match pits you against <a href="/characters/femme-soule/">Femme Soule</a> in shot-glass roulette. Shot glasses look identical on the mat but carry different ABV values (from −3 Water to 9 Hellspirytus — see <a href="/drinks/">all 12 drinks</a>). <strong>Hitting the limit exactly counts.</strong> You win if only Femme reaches or exceeds her limit. You lose if only you do. If both of you reach your limits on the same toast, it’s a draw. Replay the round.</p>
+<p>In the 5 / 1 / 1 deal below, imagine YOU is at 14/19 instead of 1/19, with Femme still at 5/6. If you take 5 and she takes 1, both meters fill. Take 1 and leave her either remaining glass, and you win under normal rules.</p>
 {fig_html("/assets/frames/showdown-bottles.webp", 959, 540, "In-game Level 1 Round 1 showdown showing three bottles labeled 5, 1, and 1 ABV with the FAM vs YOU scoreboard", "Read the FAM / YOU scoreboard on the right before committing a card or taking a shot.", eager=True)}
+<h2 id="coins">When should you spend coins?</h2>
+<p>Look at all three drinks before you lock in. Your first <strong>Change</strong> each turn is free. If all three would fill your meter, use it. Once the glasses shuffle, play <a href="/cards/#card-level">Check</a> before picking a glass.</p>
+<p>Wins, draws and discarded overflow cards earn coins. Overkill pays a bonus. Keep 50 coins for a <a href="/characters/sin-souls/">Sin Soul</a> you want. Changing Femme’s rule costs coins even if you skipped the free drink change. See the <a href="https://steamcommunity.com/app/4150720/discussions/0/564801369037611572/">developer’s strategy guide</a> for payout rules.</p>
 <h2 id="rounds">How many rounds are in Level 3?</h2>
 <p>Win <strong>three rounds</strong> to get both keys back. A turn is one deal of glasses, so you can see Turn 4 while still in Round 1. The full story takes 12 wins across four levels if you take the Level 4 route.</p>
 <div class="scroll"><table>
@@ -1074,11 +1086,12 @@ def build_beginner_guide_page() -> str:
 <tr><th>4</th><td>108 / 138 / 168</td><td>162 / 207 / 252</td></tr>
 </tbody></table></div>
 <p>For example, in Level 3, Round 3 on Straight, aim for <strong>88</strong> for Overkill (78 + 10). On Strong the same target is <strong>127</strong> (117 + 10). After the third win, <a href="/how-to-use-keys/">talk to Femme at the stool</a> to choose your route.</p>
-<p>Round limits checked December 12 against <a href="https://drunkengoddess.wikitactics.com/levels/">WikiTactics</a> and <a href="https://allthings.how/how-long-is-drunken-goddess-reflux/">All Things How</a>.</p>
+<p>Round limits checked December 12 against WikiTactics and All Things How.</p>
 <h2>Player Level and Candles (lives)</h2>
 <ul>
 <li><strong>Permanent progression:</strong> Your Player Level bar fills from cumulative intoxication across every run and never resets, even on a Game Over or New Game. Leveling up raises max tolerance, hand size, and unlocks Candles.</li>
 <li><strong>Candle milestones:</strong> You start with <strong>0 candles</strong>. Unlock your <strong>1st Candle at Player Level 3</strong>, <strong>2nd at Level 6</strong>, and <strong>3rd at Level 10</strong>.</li>
+<li><strong>Starting hand:</strong> At Player Level 6 you start each match with one card. At 15 you start with two. These are player milestones, separate from the four story levels.</li>
 <li><strong>What happens on a loss:</strong> Losing with a candle remaining consumes 1 candle and sends you to the <strong>restroom</strong> (where <a href="/characters/cursed-souls/">Cursed Souls</a> spawn at the mirror). Losing with 0 candles triggers the <a href="/endings/perdition/">Perdition</a> Game Over.</li>
 </ul>
 {fig_html("/assets/frames/overkill-bonus.webp", 959, 540, "In-game Overkill Bonus banner with Femme at 121/78 intoxication and red candles burning on the bar counter", "Finishing 10+ over Femme's limit triggers Overkill Bonus and opens Femme's private room on Level 3+.")}
@@ -1090,10 +1103,10 @@ def build_beginner_guide_page() -> str:
 </ul>
 <h2>Story Levels, length &amp; how to save</h2>
 <ul>
-<li><strong>Story structure:</strong> Levels 1–3 cover the <a href="/how-to-use-keys/">Silver and Golden Keys</a>; Level 4 leads to <a href="/goddess-fragment-true-ending/">Goddess Regained</a> or <a href="/endings/paradise-lost/">Paradise Lost</a>; clearing Paradise Lost unlocks <em>99 Showdowns in Hell</em> on the title screen.</li>
+<li><strong>Story structure:</strong> Levels 1–3 cover the <a href="/how-to-use-keys/">Silver and Golden Keys</a>; Level 4 leads to <a href="/goddess-fragment-true-ending/">Goddess Regained</a> or <a href="/endings/paradise-lost/">Paradise Lost</a>; choose <strong>Keep Toasting</strong> for Paradise Lost to unlock Level 5 (<a href="/endings/a-toast-to-hell/">99 Showdowns in Hell</a>) on the title screen.</li>
 <li><strong>Game length:</strong> A single story clear takes roughly 1–2 hours; completing all 11 endings, 35 achievements, and 99 Showdowns takes significantly longer.</li>
 <li><strong>How saving works:</strong> There is no manual save button. The game <strong>autosaves between duels</strong> during bar exploration (quitting mid-duel discards the active round). Player Level, coins, and achievements persist across New Game resets.</li>
-<li><strong>PC save file location:</strong> <code>%USERPROFILE%\\AppData\\LocalLow\\AllianceArts\\PUKEY_GODDESS_SHOT_TRICK</code> (useful if you want to back up before branching endings).</li>
+<li><strong>PC save file location:</strong> <code>%USERPROFILE%\\AppData\\LocalLow\\AllianceArts\\PUKEY_GODDESS_SHOT_TRICK</code> — close the game and copy the <code>*.sav</code> files to a separate folder before branching. Keep the originals in place. <a href="https://steamdb.info/app/4150720/ufs/">Steam Cloud file list</a>.</li>
 </ul>
 {fig_html("/assets/frames/title-menu-v100.webp", 959, 540, "In-game Ver. 1.0.0 title menu displaying New Game, Continue, 99 Showdowns in Hell, Settings, and Delete Save Data", "Use Continue on the title screen to resume from your last between-duel autosave.")}
 </article>"""
@@ -1232,7 +1245,7 @@ def build_platforms_page() -> str:
     main = f"""<article class="prose wide">
 <header class="article-head">
 <h1>Drunken Goddess Reflux Platforms: Steam Deck, Mac, Mobile &amp; Demo</h1>
-<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-12 · Ver. 1.0.1</span><span class="badge b-green">$4.99 on Steam</span></p>
+<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-13 · Ver. 1.0.1</span><span class="badge b-green">$4.99 on Steam</span></p>
 <div class="answer-box"><p><strong>Short answer:</strong> <strong>Drunken Goddess Reflux</strong> launched on <strong>Windows PC (Steam)</strong> for <strong>$4.99</strong> on December 8, 2026. On <strong>Steam Deck</strong>, Steam lists it as <strong>Verified</strong> with the built-in controls. There is no official native Mac, iOS/Android mobile, PS5, or Nintendo Switch version, and the public Steam demo was canceled in October 2026.</p></div>
 </header>
 <h2 style="margin-top:.3em">Platform availability</h2>
@@ -1241,6 +1254,7 @@ def build_platforms_page() -> str:
 <tbody>
 <tr><td><strong>Windows PC (Steam)</strong></td><td><span class="badge b-green">Available</span></td><td>$4.99 — official launch platform (WHO YOU / Alliance Arts, Ver. 1.0.0).</td></tr>
 <tr><td><strong>Steam Deck</strong></td><td><span class="badge b-happy">Verified</span></td><td>Use the built-in controls. Valve flags external controllers as unsupported for the primary player on Deck. If the first drink freezes, check the <a href="#freeze">1.0.1 fix</a>.</td></tr>
+<tr><td><strong>Linux desktop</strong></td><td>Windows build</td><td>Steam lists no native Linux build. <a href="#launch">Check Proton reports</a> before buying.</td></tr>
 <tr><td><strong>Mac (macOS)</strong></td><td><span class="badge b-bad">Not native</span></td><td>No native macOS build listed on Steam.</td></tr>
 <tr><td><strong>Mobile (iOS / Android)</strong></td><td><span class="badge b-bad">No</span></td><td>No official mobile port announced.</td></tr>
 <tr><td><strong>PS5 / Nintendo Switch / Xbox</strong></td><td><span class="badge b-bad">No</span></td><td>PC-only release; no console dates announced.</td></tr>
@@ -1251,13 +1265,20 @@ def build_platforms_page() -> str:
 <ol>
 <li>Close the game and let Steam finish updating it to <strong>1.0.1 or later</strong>. The <a href="{PATCH_URL}">developer’s patch notes</a> specifically cover a freeze during drinking scenes on some systems.</li>
 <li>Check the version on the title screen, then retry the scene. The launch screenshot below shows 1.0.0, before the fix.</li>
-<li>If it still hangs, report the version, device and exact scene in <a href="https://steamcommunity.com/app/4150720/discussions/">Steam Discussions</a>. A silent opening or a failure to launch is a different symptom.</li>
+<li>If it still hangs, report the version, device and exact scene in the <a href="https://steamcommunity.com/app/4150720/discussions/0/564801369037612369/">developer’s bug thread</a>.</li>
 </ol>
+<h2 id="launch">Steam returns to Play before the title screen</h2>
+<p><strong>Windows minimum:</strong> Windows 10 or 11 (64-bit), Core i5-9400, 8 GB RAM, GeForce GTX 1050 Ti with 4 GB VRAM and 2 GB free storage.</p>
+<p>If you see <code>CreateProcess() returned 11c7</code>, check Windows Security for a matching block at the time of launch. Pukey Wiki’s roundup of player reports links this message to Smart App Control. Leave protection enabled and send the exact error and game version to the developer.</p>
+<p><strong>Linux and Steam Deck:</strong> A Deck rating does not guarantee the same result on desktop Linux. In Steam, open Properties → Compatibility and note your current selection. In Steam Discussions, Linux players report mixed results with Proton Hotfix and Experimental. If you test one, restore the previous selection if it fails.</p>
+<h2 id="sound">The game opens but there’s no sound</h2>
+<p>Play a scene with dialogue. If voices work, check Music and Sound Effects separately under Sound Settings. If everything is silent, check Master Volume, then leave the game running and open Windows Settings → System → Sound → Volume mixer. Check the game’s mute button and output device against the speakers or headset you’re using. Restart the game after switching outputs.</p>
+<p>If the opening stays silent, include your audio device and which sounds are missing in the bug thread. These audio checks, also described by GamerBlurb, help narrow down the cause. Some players still report silence after switching devices.</p>
 <h2 id="settings">Movement, controls and language</h2>
 <p>Open <strong>Settings</strong> to change Exploration FOV or Movement Speed when walking around the bar. Use Special Effects ON/OFF to toggle visual effects. All three options arrived in 1.0.1.</p>
-<p>Steam lists single-player only, with full controller support and Steam Input. English menus and subtitles are available. The voice track is Japanese, so selecting English keeps the Japanese dialogue.</p>
+<p>The game is single-player, so there is no online co-op or crossplay option. Steam lists full controller support and Steam Input. Menus and subtitles support 15 languages, including English, Spanish (Spain and Latin America), French, German, Korean and both Simplified and Traditional Chinese. The voice track is Japanese, so selecting English keeps the Japanese dialogue.</p>
 <h2>Where to buy and play</h2>
-<p>Download the full PC version directly from the <a href="{STEAM_URL}" rel="noopener noreferrer" target="_blank">official Steam store page (App 4150720)</a>. Avoid third-party mobile APKs or browser clones claiming to be a free port.</p>
+<p>Download the full PC version directly from the <a href="{STEAM_URL}" rel="noopener noreferrer" target="_blank">official Steam store page (App 4150720)</a>. Select the base game in your Steam Library and choose Install. The Soundtrack and Digital Artworks are optional extras. Neither unlocks a story route.</p>
 {fig_html("/assets/frames/title-menu-v100.webp", 959, 540, "In-game Ver. 1.0.0 PC title screen showing New Game, Continue, 99 Showdowns in Hell, Settings, and Delete Save Data", "Drunken Goddess Reflux Ver. 1.0.0 running on Windows PC (Steam).")}
 <h2>Why was the Steam Demo canceled?</h2>
 <p>In October 2026, WHO YOU and Alliance Arts canceled the planned Steam Next Fest public demo, citing concerns over AI-assisted copycat clones reproducing the game's presentation before launch and the difficulty of enforcing streaming restrictions on an open demo build. Closed playtests ran on Discord until the full Steam release in December 2026.</p>

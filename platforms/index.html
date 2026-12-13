@@ -30,7 +30,7 @@
 <article class="prose wide">
 <nav class="crumbs" data-reg aria-label="Breadcrumb"><a href="/">Drunken Goddess Reflux</a> <span aria-hidden="true">›</span> <a href="/beginner-guide/">Beginner</a> <span aria-hidden="true">›</span> <span aria-current="page">Platforms &amp; Demo status</span></nav><header class="article-head">
 <h1>Drunken Goddess Reflux Platforms: Steam Deck, Mac, Mobile &amp; Demo</h1>
-<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-12 · Ver. 1.0.1</span><span class="badge b-green">$4.99 on Steam</span></p>
+<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-13 · Ver. 1.0.1</span><span class="badge b-green">$4.99 on Steam</span></p>
 <div class="answer-box"><p><strong>Short answer:</strong> <strong>Drunken Goddess Reflux</strong> launched on <strong>Windows PC (Steam)</strong> for <strong>$4.99</strong> on December 8, 2026. On <strong>Steam Deck</strong>, Steam lists it as <strong>Verified</strong> with the built-in controls. There is no official native Mac, iOS/Android mobile, PS5, or Nintendo Switch version, and the public Steam demo was canceled in October 2026.</p></div>
 </header>
 <h2 style="margin-top:.3em">Platform availability</h2>
@@ -39,6 +39,7 @@
 <tbody>
 <tr><td><strong>Windows PC (Steam)</strong></td><td><span class="badge b-green">Available</span></td><td>$4.99 — official launch platform (WHO YOU / Alliance Arts, Ver. 1.0.0).</td></tr>
 <tr><td><strong>Steam Deck</strong></td><td><span class="badge b-happy">Verified</span></td><td>Use the built-in controls. Valve flags external controllers as unsupported for the primary player on Deck. If the first drink freezes, check the <a href="#freeze">1.0.1 fix</a>.</td></tr>
+<tr><td><strong>Linux desktop</strong></td><td>Windows build</td><td>Steam lists no native Linux build. <a href="#launch">Check Proton reports</a> before buying.</td></tr>
 <tr><td><strong>Mac (macOS)</strong></td><td><span class="badge b-bad">Not native</span></td><td>No native macOS build listed on Steam.</td></tr>
 <tr><td><strong>Mobile (iOS / Android)</strong></td><td><span class="badge b-bad">No</span></td><td>No official mobile port announced.</td></tr>
 <tr><td><strong>PS5 / Nintendo Switch / Xbox</strong></td><td><span class="badge b-bad">No</span></td><td>PC-only release; no console dates announced.</td></tr>
@@ -49,13 +50,20 @@
 <ol>
 <li>Close the game and let Steam finish updating it to <strong>1.0.1 or later</strong>. The <a href="https://store.steampowered.com/news/app/4150720/view/699909759597281885">developer’s patch notes</a> specifically cover a freeze during drinking scenes on some systems.</li>
 <li>Check the version on the title screen, then retry the scene. The launch screenshot below shows 1.0.0, before the fix.</li>
-<li>If it still hangs, report the version, device and exact scene in <a href="https://steamcommunity.com/app/4150720/discussions/">Steam Discussions</a>. A silent opening or a failure to launch is a different symptom.</li>
+<li>If it still hangs, report the version, device and exact scene in the <a href="https://steamcommunity.com/app/4150720/discussions/0/564801369037612369/">developer’s bug thread</a>.</li>
 </ol>
+<h2 id="launch">Steam returns to Play before the title screen</h2>
+<p><strong>Windows minimum:</strong> Windows 10 or 11 (64-bit), Core i5-9400, 8 GB RAM, GeForce GTX 1050 Ti with 4 GB VRAM and 2 GB free storage.</p>
+<p>If you see <code>CreateProcess() returned 11c7</code>, check Windows Security for a matching block at the time of launch. Pukey Wiki’s roundup of player reports links this message to Smart App Control. Leave protection enabled and send the exact error and game version to the developer.</p>
+<p><strong>Linux and Steam Deck:</strong> A Deck rating does not guarantee the same result on desktop Linux. In Steam, open Properties → Compatibility and note your current selection. In Steam Discussions, Linux players report mixed results with Proton Hotfix and Experimental. If you test one, restore the previous selection if it fails.</p>
+<h2 id="sound">The game opens but there’s no sound</h2>
+<p>Play a scene with dialogue. If voices work, check Music and Sound Effects separately under Sound Settings. If everything is silent, check Master Volume, then leave the game running and open Windows Settings → System → Sound → Volume mixer. Check the game’s mute button and output device against the speakers or headset you’re using. Restart the game after switching outputs.</p>
+<p>If the opening stays silent, include your audio device and which sounds are missing in the bug thread. These audio checks, also described by GamerBlurb, help narrow down the cause. Some players still report silence after switching devices.</p>
 <h2 id="settings">Movement, controls and language</h2>
 <p>Open <strong>Settings</strong> to change Exploration FOV or Movement Speed when walking around the bar. Use Special Effects ON/OFF to toggle visual effects. All three options arrived in 1.0.1.</p>
-<p>Steam lists single-player only, with full controller support and Steam Input. English menus and subtitles are available. The voice track is Japanese, so selecting English keeps the Japanese dialogue.</p>
+<p>The game is single-player, so there is no online co-op or crossplay option. Steam lists full controller support and Steam Input. Menus and subtitles support 15 languages, including English, Spanish (Spain and Latin America), French, German, Korean and both Simplified and Traditional Chinese. The voice track is Japanese, so selecting English keeps the Japanese dialogue.</p>
 <h2>Where to buy and play</h2>
-<p>Download the full PC version directly from the <a href="https://store.steampowered.com/app/4150720/Drunken_Goddess_Reflux/" rel="noopener noreferrer" target="_blank">official Steam store page (App 4150720)</a>. Avoid third-party mobile APKs or browser clones claiming to be a free port.</p>
+<p>Download the full PC version directly from the <a href="https://store.steampowered.com/app/4150720/Drunken_Goddess_Reflux/" rel="noopener noreferrer" target="_blank">official Steam store page (App 4150720)</a>. Select the base game in your Steam Library and choose Install. The Soundtrack and Digital Artworks are optional extras. Neither unlocks a story route.</p>
 <figure class="guide-fig"><img src="/assets/frames/title-menu-v100.webp" width="959" height="540" loading="lazy" alt="In-game Ver. 1.0.0 PC title screen showing New Game, Continue, 99 Showdowns in Hell, Settings, and Delete Save Data"><figcaption>Drunken Goddess Reflux Ver. 1.0.0 running on Windows PC (Steam).</figcaption></figure>
 <h2>Why was the Steam Demo canceled?</h2>
 <p>In October 2026, WHO YOU and Alliance Arts canceled the planned Steam Next Fest public demo, citing concerns over AI-assisted copycat clones reproducing the game's presentation before launch and the difficulty of enforcing streaming restrictions on an open demo build. Closed playtests ran on Discord until the full Steam release in December 2026.</p>

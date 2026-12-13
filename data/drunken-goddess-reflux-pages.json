@@ -111,6 +111,12 @@
   ],
   "updates": [
     {
+      "date": "2026-12-13",
+      "text": "See how a 5 / 1 / 1 deal can end in a win or a draw, and when to use your free drink change.",
+      "label": "Check the example",
+      "href": "/beginner-guide/#tie"
+    },
+    {
       "date": "2026-12-12",
       "text": "Version 1.0.1 fixes a drinking scene freeze and adds View Hand, exploration speed and FOV settings.",
       "label": "Check the fix",
@@ -179,6 +185,16 @@
     }
   ],
   "faq": [
+    {
+      "q": "What happens if both players hit their limit?",
+      "a": "It’s a draw. Replay the round. Even an exact hit counts, so leave yourself at least one point below your limit to win.",
+      "href": "/beginner-guide/#tie"
+    },
+    {
+      "q": "Why is my upgraded card still Level 1?",
+      "a": "Stacking souls unlocks stronger effects. Your current intoxication determines the effect you can use this turn. Check the card before choosing a glass.",
+      "href": "/cards/#card-level"
+    },
     {
       "q": "Why does the game freeze during the first drink?",
       "a": "Update to version 1.0.1 or later. WHO YOU fixed a freeze during drinking scenes on some systems. Check the version at the title screen before retrying.",
