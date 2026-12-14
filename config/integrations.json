@@ -1,6 +1,6 @@
 {
   "site": "drunken-goddess-reflux.com",
-  "updated": "2026-12-10",
+  "updated": "2026-12-14",
   "integrations": [
     {
       "id": "umami-analytics",
@@ -9,6 +9,21 @@
       "website_id": "3aee5af9-550f-455b-a243-9a69765b480d",
       "scope": "all_html",
       "authorized_by": "user 2026-12-10"
+    },
+    {
+      "id": "social-bar-ad",
+      "type": "ad",
+      "position": "body_end",
+      "src": "https://bicea.org/14/b8940daf656b3f436e3418170619860f",
+      "cfasync": false,
+      "scope": "content_html",
+      "exclude": [
+        "about/index.html",
+        "contact/index.html",
+        "privacy/index.html",
+        "404.html"
+      ],
+      "authorized_by": "user 2026-12-14"
     }
   ]
 }

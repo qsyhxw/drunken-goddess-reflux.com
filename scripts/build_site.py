@@ -33,6 +33,18 @@ def analytics_tags() -> str:
     return "\n".join(out)
 
 
+def body_end_tags() -> str:
+    if not INTEGRATIONS_PATH.exists():
+        return ""
+    cfg = json.loads(INTEGRATIONS_PATH.read_text(encoding="utf-8"))
+    out = []
+    for item in cfg.get("integrations", []):
+        if item.get("type") == "ad" and item.get("position") == "body_end" and item.get("src"):
+            cfasync = ' data-cfasync="false"' if item.get("cfasync") is False else ""
+            out.append(f'<script{cfasync} src="{e(item["src"])}"></script>')
+    return "\n".join(out)
+
+
 def e(text: str) -> str:
     return html.escape(text, quote=True)
 
@@ -75,20 +87,25 @@ def header_html() -> str:
 
 
 def page_shell(title: str, desc: str, rel_url: str, body_cls: str, data_format: str, main_html: str,
-               extra_css=(), extra_head="", noindex=False, extra_script="") -> str:
+               extra_css=(), extra_head="", noindex=False, extra_script="", include_ads: bool = True) -> str:
     canonical = SITE + rel_url
     preview = re.search(r'<img src="(/assets/frames/[^"]+)"', main_html)
     if preview and not noindex:
         extra_head += f'<meta property="og:image" content="{SITE}{e(preview.group(1))}">\n'
 
     fmt_attr = f' data-format="{data_format}"' if data_format else ""
+    extra = extra_script if (not extra_script or extra_script.endswith("\n")) else extra_script + "\n"
+    body_ads = body_end_tags() if include_ads else ""
+    if body_ads:
+        body_ads += "\n"
     return (
         head_html(title, desc, canonical, extra_css=extra_css, extra_head=extra_head, noindex=noindex)
         + f'\n<body class="{body_cls}"{fmt_attr}>\n'
         + header_html()
         + f"\n<main>\n{main_html}\n</main>\n"
         + '<footer class="site-footer"></footer>\n'
-        + extra_script
+        + extra
+        + body_ads
         + "</body>\n</html>\n"
     )
 
@@ -925,7 +942,7 @@ def build_trust_and_404() -> None:
 </article>"""
     write_page(
         "about/index.html",
-        page_shell("About | Drunken Goddess Reflux Guide", "About this unofficial Drunken Goddess Reflux guide.", "/about/", "dgr-theme dgr-guide", "", about_main),
+        page_shell("About | Drunken Goddess Reflux Guide", "About this unofficial Drunken Goddess Reflux guide.", "/about/", "dgr-theme dgr-guide", "", about_main, include_ads=False),
     )
 
     contact_main = f"""<article class="prose">
@@ -943,7 +960,7 @@ def build_trust_and_404() -> None:
 </article>"""
     write_page(
         "contact/index.html",
-        page_shell("Contact | Drunken Goddess Reflux Guide", "How to contact the Drunken Goddess Reflux guide.", "/contact/", "dgr-theme dgr-guide", "", contact_main),
+        page_shell("Contact | Drunken Goddess Reflux Guide", "How to contact the Drunken Goddess Reflux guide.", "/contact/", "dgr-theme dgr-guide", "", contact_main, include_ads=False),
     )
 
     privacy_main = f"""<article class="prose">
@@ -953,13 +970,13 @@ def build_trust_and_404() -> None:
 </header>
 <p>This site is a static HTML handbook hosted via Cloudflare Pages. Cloudflare may process standard server request logs and may inject Cloudflare Web Analytics (RUM) to measure page performance. We also use self-hosted, privacy-friendly Umami analytics (<code>stats.megabonk.org</code>) without tracking cookies to understand aggregate page views.</p>
 <h2>Advertising and cookies</h2>
-<p>We do not run third-party advertising networks or account logins on this site at the moment. If an advertising partner is added in the future, this policy will be updated before deployment.</p>
+<p>This site displays third-party advertising scripts to help support hosting and maintenance. Third-party ad providers may use cookies or similar technologies to serve and measure ads. We do not offer account logins on this site.</p>
 <h2>Email inquiries</h2>
 <p>If you email <a href="mailto:contact@megabonk.org">contact@megabonk.org</a>, your message is handled through Gmail solely to reply to your inquiry or apply a guide correction.</p>
 </article>"""
     write_page(
         "privacy/index.html",
-        page_shell("Privacy Policy | Drunken Goddess Reflux Guide", "How drunken-goddess-reflux.com handles hosting logs, analytics and contact emails.", "/privacy/", "dgr-theme dgr-guide", "", privacy_main),
+        page_shell("Privacy Policy | Drunken Goddess Reflux Guide", "How drunken-goddess-reflux.com handles hosting logs, analytics and contact emails.", "/privacy/", "dgr-theme dgr-guide", "", privacy_main, include_ads=False),
     )
 
     notfound_main = """<article class="prose">
@@ -980,7 +997,7 @@ def build_trust_and_404() -> None:
 </article>"""
     write_page(
         "404.html",
-        page_shell("Page not found | Drunken Goddess Reflux Guide", "Find your way back to the Drunken Goddess Reflux guides for all 11 endings, keys, the Goddess Fragment, showdown cards and characters.", "/404.html", "dgr-theme dgr-guide", "", notfound_main, noindex=True),
+        page_shell("Page not found | Drunken Goddess Reflux Guide", "Find your way back to the Drunken Goddess Reflux guides for all 11 endings, keys, the Goddess Fragment, showdown cards and characters.", "/404.html", "dgr-theme dgr-guide", "", notfound_main, noindex=True, include_ads=False),
     )
 
 

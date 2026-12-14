@@ -35,20 +35,30 @@ def validate(candidate=False):
     pages = {manifest["site"] + "/" + (row["slug"] + "/" if row["slug"] else "") for row in manifest["pages"]}
     sitemap = [n.text for n in ElementTree.parse("sitemap.xml").iterfind(".//{*}loc")]
     check(set(sitemap) == pages and len(sitemap) == len(pages), "Sitemap and registry disagree")
-    analytics = json.loads(Path("config/integrations.json").read_text())["integrations"]
+    integrations = json.loads(Path("config/integrations.json").read_text())["integrations"]
+    analytics = [i for i in integrations if i.get("type") == "analytics"]
+    ads = [i for i in integrations if i.get("type") == "ad" and i.get("position") == "body_end"]
     check(len(analytics) == 1 and analytics[0]["website_id"] == "3aee5af9-550f-455b-a243-9a69765b480d"
           and analytics[0]["src"] == "https://stats.megabonk.org/script.js", "Analytics baseline changed")
+    check(len(ads) == 1 and ads[0]["src"] == "https://bicea.org/14/b8940daf656b3f436e3418170619860f",
+          "Ad integration baseline changed")
     tag = '<script defer src="{}" data-website-id="{}"></script>'.format(analytics[0]["src"], analytics[0]["website_id"])
+    ad_tag = '<script data-cfasync="false" src="{}"></script>'.format(ads[0]["src"])
+    ad_excluded = set(ads[0].get("exclude", []))
     for f, data in before.items():
         if not f.endswith(".html"):
             continue
         html = data.decode()
         check(html.count(tag) == html.count("data-website-id=") == 1, f + ": analytics")
+        if f in ad_excluded:
+            check(html.count(ad_tag) == 0, f + ": unexpected ad tag")
+        else:
+            check(html.count(ad_tag) == 1 and (ad_tag + "\n</body>") in html, f + ": ad tag")
         check(not re.search(r"\{(?:deck|native|LANGUAGE_COUNT|DECK_RATING)\}", html), f + ": placeholder")
         for path in re.findall(r'(?:src|href)="(/assets/[^"?#]+)', html):
             check(Path(path[1:]).is_file(), f + ": missing " + path)
     check(sum(p.endswith(".html") for p in before) == len(pages) + 1, "Unexpected HTML inventory")
-    print("PASS: build, registry, content, sitemap, assets, analytics", len(pages), "+ 404")
+    print("PASS: build, registry, content, sitemap, assets, analytics, ads", len(pages), "+ 404")
 
 
 if __name__ == "__main__":
