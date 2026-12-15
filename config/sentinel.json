@@ -28,6 +28,16 @@
       "achievements/",
       "notes/#paintings"
     ],
+    "rule|deception|reroll|double|triple|last call|prohibition|hangover|trick tax|chaos trick|brain fog": [
+      "rules/"
+    ],
+    "99|showdown|skip|round 99|strong|straight|difficulty": [
+      "endings/a-toast-to-hell/#mechanics",
+      "beginner-guide/"
+    ],
+    "trading card|points shop|badge|sticker|workshop|dlc|soundtrack|cloud|family sharing": [
+      "platforms/#steam-features"
+    ],
     "freeze|crash|steam deck|mac|linux|language|controller|setting|fix|performance": [
       "platforms/#freeze",
       "platforms/#settings",

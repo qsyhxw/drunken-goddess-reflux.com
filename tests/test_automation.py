@@ -30,18 +30,27 @@ class Automation(unittest.TestCase):
     def test_review_changes(self):
         for key, value in [("languages", []), ("deck", 2), ("features", []),
                            ("languages", self.old["languages"] + ["Unknown"]),
-                           ("languages", self.old["languages"] + ["Czech","Dutch","Danish","Greek"])]:
+                           ("languages", self.old["languages"] + ["Czech","Dutch","Danish","Greek"]),
+                           ("categories", self.old["categories"] + [{"id": 29, "description": "Steam Trading Cards"}]),
+                           ("achievements_total", 36),
+                           ("price_initial_usd", 599)]:
             self.assertTrue(sync.needs_review(self.old, dict(self.old, **{key: value})))
 
     def test_steam_schema(self):
         game = dict(name="Drunken Goddess Reflux", steam_appid=watch.APP, type="game",
                     platforms=self.old["platforms"], supported_languages=", ".join(self.old["languages"]).replace(
-                        "Japanese", "Japanese<strong>*</strong>") + "<br><strong>*</strong>languages with full audio support")
+                        "Japanese", "Japanese<strong>*</strong>") + "<br><strong>*</strong>languages with full audio support",
+                    categories=list(reversed(self.old["categories"])),
+                    achievements=dict(total=self.old["achievements_total"]),
+                    price_overview=dict(currency="USD", initial=self.old["price_initial_usd"], final=399, discount_percent=20))
         data = {str(watch.APP): dict(success=True, data=game)}
         deck = dict(success=1, results=dict(appid=watch.APP, resolved_category=3,
                     resolved_items=[dict(loc_token=f) for f in self.old["features"]]))
         self.assertEqual(sync.parse(data, deck), self.old)
-        for key, value in [("steam_appid", 0), ("platforms", {}), ("supported_languages", "")]:
+        for key, value in [("steam_appid", 0), ("platforms", {}), ("supported_languages", ""),
+                           ("categories", []), ("achievements", {"total": 0}),
+                           ("price_overview", {"currency": "EUR", "initial": 499}),
+                           ("price_overview", {"currency": "USD", "initial": 0})]:
             with patch.dict(game, {key: value}), self.assertRaises(watch.WatchError):
                 sync.parse(data, deck)
         with self.assertRaises(KeyError):
@@ -63,6 +72,13 @@ class Automation(unittest.TestCase):
         watch.news(self.issues)
         self.assertIn("/cards/#card-level", self.issues.create.call_args.args[1])
         self.assertFalse(self.issues.create.call_args.kwargs["close"])
+        self.issues.last_state.return_value = (self.issues.create.call_args.args[4], "second")
+        item["contents"] = "Adjusted Last Call reroll cost, Round 99 skip, and added Steam Trading Cards."
+        watch.news(self.issues)
+        body = self.issues.create.call_args.args[1]
+        self.assertIn("/rules/", body)
+        self.assertIn("/endings/a-toast-to-hell/#mechanics", body)
+        self.assertIn("/platforms/#steam-features", body)
 
     @patch("site_watch.sitemap")
     def test_sitemap_change_and_collapse(self, read):

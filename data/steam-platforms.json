@@ -1,5 +1,48 @@
 {
+  "achievements_total": 35,
   "appid": 4150720,
+  "categories": [
+    {
+      "description": "Single-player",
+      "id": 2
+    },
+    {
+      "description": "Steam Achievements",
+      "id": 22
+    },
+    {
+      "description": "Steam Cloud",
+      "id": 23
+    },
+    {
+      "description": "Full controller support",
+      "id": 28
+    },
+    {
+      "description": "DualShock Controller Support",
+      "id": 55
+    },
+    {
+      "description": "DualShock Controller Support",
+      "id": 56
+    },
+    {
+      "description": "DualSense Controller Support",
+      "id": 57
+    },
+    {
+      "description": "DualSense Controller Support",
+      "id": 58
+    },
+    {
+      "description": "Steam Input API Support",
+      "id": 59
+    },
+    {
+      "description": "Family Sharing",
+      "id": 62
+    }
+  ],
   "deck": 3,
   "features": [
     "#SteamDeckVerified_TestResult_ControllerGlyphsMatchDeckDevice",
@@ -29,5 +72,6 @@
     "linux": false,
     "mac": false,
     "windows": true
-  }
+  },
+  "price_initial_usd": 499
 }

@@ -25,6 +25,9 @@ def validate(candidate=False):
     steam = json.loads(FILE.read_text(encoding="utf8"))
     check(steam["appid"] == 4150720 and steam["deck"] == 3 and steam["platforms"]["windows"], "Unexpected Steam identity")
     check(set(steam["languages"]) <= LANGS and len(set(steam["languages"])) == len(steam["languages"]) >= 15, "Language list")
+    check(isinstance(steam.get("categories"), list) and len(steam["categories"]) >= 5, "Steam categories")
+    check(type(steam.get("achievements_total")) is int and steam["achievements_total"] >= 35, "Steam achievements count")
+    check(type(steam.get("price_initial_usd")) is int and 99 <= steam["price_initial_usd"] <= 10000, "Steam initial price")
     before = snapshot()
     for args in (["build_site.py"], ["register_page.py", ".", "drunken-goddess-reflux", "--check"], ["content_gate.py", "."]):
         subprocess.run([sys.executable, "-B", "scripts/" + args[0], *args[1:]], check=True)

@@ -42,7 +42,29 @@ def parse(store, deck):
     features = sorted(x["loc_token"] for x in d["resolved_items"])
     if len(features) != len(set(features)) or any(not re.fullmatch(r"#SteamDeckVerified_TestResult_\w+", f) for f in features):
         raise WatchError("Unexpected Deck features")
-    return dict(appid=APP, platforms=oses, languages=sorted(labels), deck=rating, features=features)
+    raw_cats = game.get("categories")
+    if not isinstance(raw_cats, list) or not raw_cats:
+        raise WatchError("Invalid Steam categories")
+    categories, seen_ids = [], set()
+    for item in raw_cats:
+        if not isinstance(item, dict) or type(item.get("id")) is not int or item["id"] <= 0:
+            raise WatchError("Invalid Steam category id")
+        desc = item.get("description")
+        if not isinstance(desc, str) or not desc.strip() or item["id"] in seen_ids:
+            raise WatchError("Invalid or duplicate Steam category")
+        seen_ids.add(item["id"])
+        categories.append({"id": item["id"], "description": desc.strip()})
+    categories.sort(key=lambda x: x["id"])
+    ach = game.get("achievements")
+    ach_total = ach.get("total") if isinstance(ach, dict) else None
+    if type(ach_total) is not int or not 1 <= ach_total <= 500:
+        raise WatchError("Invalid Steam achievements count")
+    price = game.get("price_overview")
+    initial_usd = price.get("initial") if isinstance(price, dict) else None
+    if not isinstance(price, dict) or price.get("currency") != "USD" or type(initial_usd) is not int or not 99 <= initial_usd <= 10000:
+        raise WatchError("Invalid Steam USD initial price")
+    return dict(appid=APP, platforms=oses, languages=sorted(labels), deck=rating, features=features,
+                categories=categories, achievements_total=ach_total, price_initial_usd=initial_usd)
 
 
 def needs_review(old, new):
@@ -50,7 +72,10 @@ def needs_review(old, new):
     return (not new["platforms"]["windows"] or not set(old["languages"]) <= set(new["languages"])
             or len(added) > 3 or not set(new["languages"]) <= LANGS
             or any(v and not new["platforms"][k] for k, v in old["platforms"].items())
-            or new["deck"] != 3 or old["features"] != new["features"])
+            or new["deck"] != 3 or old["features"] != new["features"]
+            or old.get("categories") != new["categories"]
+            or old.get("achievements_total") != new["achievements_total"]
+            or old.get("price_initial_usd") != new["price_initial_usd"])
 
 
 def git(*args):
@@ -115,13 +140,14 @@ def main(dry):
     if old == current:
         print("Steam data unchanged")
         return
-    changes = [f"- {key}: {old[key]} → {value}" for key,value in current.items() if value != old[key]]
-    lines = [STORE, DECK, *changes, SITE+"platforms/#settings", SITE+"platforms/#browser", SITE+"#faq"]
+    changes = [f"- {key}: {old.get(key)} → {value}" for key, value in current.items() if value != old.get(key)]
+    lines = [STORE, DECK, *changes, SITE+"platforms/#settings", SITE+"platforms/#steam-features",
+             SITE+"platforms/#browser", SITE+"achievements/", SITE+"#faq"]
     if needs_review(old, current):
         issues = Issues(dry)
         prev, url = issues.last_state("steam-review", "review")
         if not prev or prev["candidate"] != current or prev["old"] != old:
-            record(issues, "review", {"candidate": current, "old": old}, "Steam 兼容性或语言变化", lines, "weihu", url)
+            record(issues, "review", {"candidate": current, "old": old}, "Steam 兼容性、商店特性或语言变化", lines, "weihu", url)
         print("REVIEW_REQUIRED: publication withheld")
         return
     print(*changes, sep="\n")
@@ -138,6 +164,8 @@ def main(dry):
     verify_deploy(git("rev-parse","HEAD"))
     with open(os.environ["MAIL_FILE"], "a", encoding="utf8") as out:
         print("Steam 同步完成", git("rev-parse","HEAD"), *lines, sep="\n", file=out)
+        if len(old.get("languages", [])) != len(current["languages"]):
+            print("提示：/platforms/ 的 meta description 受 TDK 保护未自动改写，如语种数已变请人工评估是否更新。", file=out)
 
 
 if __name__ == "__main__":
