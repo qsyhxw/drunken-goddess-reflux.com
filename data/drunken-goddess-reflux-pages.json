@@ -9,6 +9,7 @@
     { "id": "true-ending", "label": "True Ending" },
     { "id": "cards", "label": "Cards" },
     { "id": "drinks", "label": "Drinks" },
+    { "id": "rules", "label": "Rules" },
     { "id": "characters", "label": "Characters" },
     { "id": "guides", "label": "Beginner" }
   ],
@@ -24,7 +25,7 @@
     "name": "Drunken Goddess Reflux Guide",
     "tagline": "Keys, cards, drinks, achievements and all 11 endings for Drunken Goddess Reflux.",
     "disclaimer": "Unofficial fan handbook. Not affiliated with WHO YOU or Alliance Arts.",
-    "version": "Patch checked 2026-12-12 · Ver. 1.0.1 (Steam PC)",
+    "version": "Patch checked 2026-12-15 · Ver. 1.0.1 (Steam PC)",
     "columns": [
       {
         "label": "Endings & key routes",
@@ -35,8 +36,8 @@
         "sections": ["cards", "drinks", "characters"]
       },
       {
-        "label": "Guides & platforms",
-        "sections": ["guides"]
+        "label": "Guides, rules & platforms",
+        "sections": ["guides", "rules"]
       }
     ],
     "official": [
@@ -111,6 +112,12 @@
   ],
   "updates": [
     {
+      "date": "2026-12-15",
+      "text": "Added the searchable database of all 16 Femme's Deception match rules with coin reroll costs, plus 99 Showdowns skip costs, Close Hell vs Keep Toasting comparison and Steam Points Shop status.",
+      "label": "Browse all 16 rules",
+      "href": "/rules/"
+    },
+    {
       "date": "2026-12-13",
       "text": "Compare your bar book with 14 bunny notes and three paintings. Filter the checklist to see only the entries you still need.",
       "label": "Check missing notes",
@@ -133,18 +140,6 @@
       "text": "Added 4 new guides: All 12 Drinks & ABV, Beginner Guide (Candles/Overkill/Save), All 35 Achievements (99 ABV & Black Bunny), and Platforms & Demo Status.",
       "label": "Browse drinks",
       "href": "/drinks/"
-    },
-    {
-      "date": "2026-12-10",
-      "text": "Updated Pandora's Box with exact 1-2-3 painting locations (Femme's room → Restroom → Bar armor) and Sin Souls prerequisites.",
-      "label": "Pandora's Box route",
-      "href": "/endings/pandoras-box/"
-    },
-    {
-      "date": "2026-12-10",
-      "text": "Added searchable filters for all 12 showdown cards and all 11 endings.",
-      "label": "All 11 endings",
-      "href": "/endings/"
     }
   ],
   "groups": [
@@ -179,19 +174,35 @@
       ]
     },
     {
-      "label": "Cards, Drinks & Characters",
-      "text": "Showdown deck effects, 12 drinks with ABV and Pandemonium regulars.",
+      "label": "Cards, Drinks, Rules & Characters",
+      "text": "Showdown deck effects, 12 drinks with ABV, 16 Femme's Deception rules and Pandemonium regulars.",
       "items": [
-        ["/cards/", "All 12 cards database", "Effects, drinks and Level 1–Max values"],
+        ["/cards/", "All 12 cards database", "Effects, drinks, combos and Level 1–Max values"],
         ["/drinks/", "All 12 drinks & ABV", "Base pool, 7 House Specials & special rules"],
+        ["/rules/", "All 16 Femme's Deception rules", "Trigger levels, reroll coin costs & counters"],
         ["/characters/", "Characters overview", "Femme, souls, Black bunny and patrons"],
-        ["/characters/femme-soule/", "Femme Soule", "Bartender mechanics and Lussuria"],
+        ["/characters/femme-soule/", "Femme Soule", "Bartender mechanics, name origin and Lussuria"],
         ["/characters/sin-souls/", "Sin Souls (7)", "Pride to Gluttony drink unlocks & prerequisites"],
         ["/characters/cursed-souls/", "Cursed Souls (3)", "Restroom mirror drops and door split"]
       ]
     }
   ],
   "faq": [
+    {
+      "q": "Should I pick Close Hell or Keep Toasting in Level 4?",
+      "a": "Pick Close Hell (with the Goddess Fragment) for the true ending Goddess Regained. Pick Keep Toasting for the happy ending Paradise Lost and to unlock 99 Showdowns in Hell on the title screen.",
+      "href": "/goddess-fragment-true-ending/#final-choice"
+    },
+    {
+      "q": "How do you skip rounds in 99 Showdowns in Hell?",
+      "a": "Between matches in 99 Showdowns in Hell (Level 5), you can spend coins to jump ahead: 400 coins skips 5 rounds and 800 coins skips 10 rounds. Femme's cap scales up to 258 on Straight (387 on Strong) by Round 99.",
+      "href": "/endings/a-toast-to-hell/#mechanics"
+    },
+    {
+      "q": "Does Drunken Goddess Reflux have Steam Trading Cards or Points Shop items?",
+      "a": "No. As of Ver. 1.0.1, Steam App 4150720 supports Steam Cloud, 35 Achievements, Full Controller Support and Family Sharing, but does not list Steam Trading Cards, Badges, Points Shop items or Steam Workshop.",
+      "href": "/platforms/#steam-features"
+    },
     {
       "q": "How do I get all 17 notes in the bar book?",
       "a": "Inspect black bunnies during story mode for 14 entries. Find the three paintings in order in Femme’s room, the restroom and the bar. Bunnies in 99 Showdowns in Hell only give coins.",
@@ -262,23 +273,24 @@
     { "slug": "", "title": "Drunken Goddess Reflux Guide", "section": "", "updated": "2026-12-15" },
     { "slug": "endings", "title": "All 11 endings", "section": "endings", "related": ["goddess-fragment-true-ending", "how-to-use-keys", "cards", "achievements"], "updated": "2026-12-13", "footer": true },
     { "slug": "how-to-use-keys", "title": "How to use the keys", "section": "keys", "related": ["goddess-fragment-true-ending", "endings", "characters/cursed-souls", "beginner-guide"], "updated": "2026-12-13", "footer": true },
-    { "slug": "goddess-fragment-true-ending", "title": "Goddess Fragment & true ending", "section": "true-ending", "related": ["how-to-use-keys", "endings/goddess-regained", "drinks", "cards"], "updated": "2026-12-13", "footer": true },
-    { "slug": "cards", "title": "Cards & levels", "section": "cards", "related": ["drinks", "characters/sin-souls", "achievements", "endings"], "updated": "2026-12-12", "footer": true },
-    { "slug": "drinks", "title": "All 12 drinks & ABV", "section": "drinks", "related": ["cards", "characters/sin-souls", "goddess-fragment-true-ending", "achievements"], "updated": "2026-12-13", "footer": true },
-    { "slug": "beginner-guide", "title": "Beginner guide & rules", "section": "guides", "related": ["how-to-use-keys", "drinks", "cards", "endings"], "updated": "2026-12-15", "footer": true },
-    { "slug": "notes", "title": "Notes & paintings", "section": "guides", "related": ["achievements", "endings/pandoras-box", "endings/lussuria", "how-to-use-keys"], "updated": "2026-12-13" },
-    { "slug": "achievements", "title": "All 35 achievements", "section": "guides", "related": ["endings", "drinks", "cards", "beginner-guide"], "updated": "2026-12-13", "footer": true },
+    { "slug": "goddess-fragment-true-ending", "title": "Goddess Fragment & true ending", "section": "true-ending", "related": ["how-to-use-keys", "endings/goddess-regained", "endings/paradise-lost", "cards"], "updated": "2026-12-15", "footer": true },
+    { "slug": "cards", "title": "Cards & levels", "section": "cards", "related": ["rules", "drinks", "characters/sin-souls", "achievements"], "updated": "2026-12-15", "footer": true },
+    { "slug": "drinks", "title": "All 12 drinks & ABV", "section": "drinks", "related": ["rules", "cards", "characters/sin-souls", "goddess-fragment-true-ending"], "updated": "2026-12-13", "footer": true },
+    { "slug": "rules", "title": "All 16 match rules", "section": "rules", "related": ["cards", "drinks", "beginner-guide", "endings/a-toast-to-hell"], "updated": "2026-12-15", "footer": true },
+    { "slug": "beginner-guide", "title": "Beginner guide & rules", "section": "guides", "related": ["rules", "how-to-use-keys", "drinks", "cards"], "updated": "2026-12-15", "footer": true },
+    { "slug": "notes", "title": "Notes & paintings", "section": "guides", "related": ["achievements", "endings/pandoras-box", "endings/lussuria", "how-to-use-keys"], "updated": "2026-12-13", "footer": true },
+    { "slug": "achievements", "title": "All 35 achievements", "section": "guides", "related": ["endings", "drinks", "cards", "rules"], "updated": "2026-12-13", "footer": true },
     { "slug": "platforms", "title": "Platforms & Demo status", "section": "guides", "related": ["beginner-guide", "endings", "cards"], "updated": "2026-12-15", "footer": true },
-    { "slug": "characters", "title": "Characters", "section": "characters", "related": ["characters/femme-soule", "characters/sin-souls", "characters/cursed-souls", "drinks"], "updated": "2026-12-10", "footer": true },
-    { "slug": "characters/femme-soule", "title": "Femme Soule", "section": "characters", "related": ["how-to-use-keys", "endings/lussuria", "beginner-guide", "cards"], "updated": "2026-12-10", "footer": true },
+    { "slug": "characters", "title": "Characters", "section": "characters", "related": ["characters/femme-soule", "characters/sin-souls", "characters/cursed-souls", "drinks"], "updated": "2026-12-15", "footer": true },
+    { "slug": "characters/femme-soule", "title": "Femme Soule", "section": "characters", "related": ["how-to-use-keys", "endings/lussuria", "rules", "cards"], "updated": "2026-12-15", "footer": true },
     { "slug": "characters/sin-souls", "title": "Sin Souls & drinks", "section": "characters", "related": ["drinks", "cards", "goddess-fragment-true-ending", "characters"], "updated": "2026-12-10", "footer": true },
     { "slug": "characters/cursed-souls", "title": "Cursed Souls", "section": "characters", "related": ["endings/cocytus", "endings/riveder-le-stelle", "how-to-use-keys", "beginner-guide"], "updated": "2026-12-10", "footer": true },
-    { "slug": "endings/goddess-regained", "title": "Goddess Regained", "section": "endings", "related": ["goddess-fragment-true-ending", "endings/paradise-lost", "endings"], "updated": "2026-12-13", "footer": true },
+    { "slug": "endings/goddess-regained", "title": "Goddess Regained", "section": "endings", "related": ["goddess-fragment-true-ending", "endings/paradise-lost", "endings"], "updated": "2026-12-15", "footer": true },
     { "slug": "endings/riveder-le-stelle", "title": "Riveder le Stelle", "section": "endings", "related": ["how-to-use-keys", "characters/cursed-souls", "endings/cocytus"], "updated": "2026-12-13", "footer": true },
-    { "slug": "endings/paradise-lost", "title": "Paradise Lost", "section": "endings", "related": ["endings/goddess-regained", "goddess-fragment-true-ending", "endings"], "updated": "2026-12-12", "footer": true },
-    { "slug": "endings/a-toast-to-hell", "title": "A Toast to Hell", "section": "endings", "related": ["cards", "achievements", "endings/paradise-lost"], "updated": "2026-12-13" },
+    { "slug": "endings/paradise-lost", "title": "Paradise Lost", "section": "endings", "related": ["endings/goddess-regained", "goddess-fragment-true-ending", "endings/a-toast-to-hell"], "updated": "2026-12-12", "footer": true },
+    { "slug": "endings/a-toast-to-hell", "title": "A Toast to Hell", "section": "endings", "related": ["rules", "cards", "achievements", "endings/paradise-lost"], "updated": "2026-12-15" },
     { "slug": "endings/perdition", "title": "Perdition", "section": "endings", "related": ["beginner-guide", "endings/darling-died", "endings"], "updated": "2026-12-10" },
-    { "slug": "endings/lussuria", "title": "Lussuria", "section": "endings", "related": ["characters/femme-soule", "beginner-guide", "endings"], "updated": "2026-12-13" },
+    { "slug": "endings/lussuria", "title": "Lussuria", "section": "endings", "related": ["characters/femme-soule", "beginner-guide", "endings"], "updated": "2026-12-15" },
     { "slug": "endings/cocytus", "title": "Cocytus", "section": "endings", "related": ["characters/cursed-souls", "endings/riveder-le-stelle", "how-to-use-keys"], "updated": "2026-12-12" },
     { "slug": "endings/darling-died", "title": "Darling Died", "section": "endings", "related": ["beginner-guide", "endings/perdition", "endings"], "updated": "2026-12-13" },
     { "slug": "endings/self-pollution", "title": "Self-Pollution", "section": "endings", "related": ["cards", "achievements", "endings"], "updated": "2026-12-13" },
