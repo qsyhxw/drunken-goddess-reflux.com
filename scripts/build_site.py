@@ -193,7 +193,7 @@ def build_homepage(m: dict) -> str:
 <li>$4.99</li>
 <li>Released 2026-12-08</li>
 <li>11 Endings · 12 Cards</li>
-<li class="live">Updated 2026-12-13</li>
+<li class="live">Updated 2026-12-15</li>
 </ul>
 <div class="dgr-actions">
 <a class="btn" href="/how-to-use-keys/">Keys &amp; door guide</a>
@@ -1113,7 +1113,7 @@ def build_beginner_guide_page() -> str:
     main = f"""<article class="prose">
 <header class="article-head">
 <h1>Drunken Goddess Reflux Beginner Guide: Rules, Candles, Overkill &amp; Saving</h1>
-<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-13 · Steam PC</span><span class="badge b-green">Starter Handbook</span></p>
+<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-15 · Steam PC</span><span class="badge b-green">Starter Handbook</span></p>
 <div class="answer-box">
 <p><strong>First 30 minutes (5 steps):</strong></p>
 <ol style="margin:.25em 0 0;font-size:.93rem">
@@ -1179,7 +1179,7 @@ def build_beginner_guide_page() -> str:
 <tr><th scope="row">19</th><td>118 / 179</td><td>33</td><td>6</td><td>3</td></tr>
 <tr><th scope="row">20</th><td>125 / 191</td><td>34</td><td>7</td><td>3</td></tr></tbody></table></div>
 <p>Base values before card effects, checked December 13 against WikiTactics and Wikily. Read the two XP numbers separately for your difficulty.</p></details>
-<h2>How Overkill and Femme's room work</h2>
+<h2 id="overkill">How Overkill and Femme's room work</h2>
 <p>An <strong>Overkill</strong> occurs when either side finishes <strong>10 or more points above their maximum intoxication</strong>:</p>
 <ul>
 <li><strong>Overkill Win (Level 3+):</strong> Triggers the One-Night event and lets you wake up in Femme's private room — required to unlock <strong>Lustful Soul I</strong> (<a href="/drinks/">Asmoretto</a>), inspect the 1st painting for <a href="/endings/pandoras-box/">Pandora's Box</a>, and progress toward <a href="/endings/lussuria/">Lussuria</a>.</li>
@@ -1190,13 +1190,15 @@ def build_beginner_guide_page() -> str:
 <li><strong>Story structure:</strong> Levels 1–3 cover the <a href="/how-to-use-keys/">Silver and Golden Keys</a>; Level 4 leads to <a href="/goddess-fragment-true-ending/">Goddess Regained</a> or <a href="/endings/paradise-lost/">Paradise Lost</a>; choose <strong>Keep Toasting</strong> for Paradise Lost to unlock Level 5 (<a href="/endings/a-toast-to-hell/">99 Showdowns in Hell</a>) on the title screen.</li>
 <li><strong>Game length:</strong> A single story clear takes roughly 1–2 hours; completing all 11 endings, 35 achievements, and 99 Showdowns takes significantly longer.</li>
 <li><strong>How saving works:</strong> There is no manual save button. The game <strong>autosaves between duels</strong> during bar exploration (quitting mid-duel discards the active round). Player Level, coins, and achievements persist across New Game resets.</li>
-<li><strong>PC save file location:</strong> <code>%USERPROFILE%\\AppData\\LocalLow\\AllianceArts\\PUKEY_GODDESS_SHOT_TRICK</code> — close the game and copy the <code>*.sav</code> files to a separate folder before branching. Keep the originals in place. <a href="https://steamdb.info/app/4150720/ufs/">Steam Cloud file list</a>.</li>
+<li><strong>Windows save file location:</strong> <code>%USERPROFILE%\\AppData\\LocalLow\\AllianceArts\\PUKEY_GODDESS_SHOT_TRICK</code> — close the game and copy the <code>*.sav</code> files to a separate folder before branching. Keep the originals in place. <a href="https://steamdb.info/app/4150720/ufs/">Steam Cloud file list</a>.</li>
+<li><strong>Steam Deck / Linux (Proton) save path:</strong> <code>~/.local/share/Steam/steamapps/compatdata/4150720/pfx/drive_c/users/steamuser/AppData/LocalLow/AllianceArts/PUKEY_GODDESS_SHOT_TRICK</code>.</li>
+<li><strong>Restoring a backup without Steam Cloud overwrite:</strong> Right-click the game in Steam → <strong>Properties → General</strong>, temporarily disable Steam Cloud, replace the <code>*.sav</code> files, launch once to confirm your progress, then re-enable Steam Cloud.</li>
 </ul>
 {fig_html("/assets/frames/title-menu-v100.webp", 959, 540, "In-game Ver. 1.0.0 title menu displaying New Game, Continue, 99 Showdowns in Hell, Settings, and Delete Save Data", "Use Continue on the title screen to resume from your last between-duel autosave.")}
 </article>"""
     return page_shell(
         title="Drunken Goddess Reflux Beginner Guide: Rules & Saving",
-        desc="How to play Drunken Goddess Reflux: first 30 minutes, permanent Player Level, candles at Level 3/6/10, Overkill room access and save file path.",
+        desc="How to play Drunken Goddess Reflux: first 30 minutes, permanent Player Level, candles at Level 3/6/10, Overkill room access and save file location.",
         rel_url="/beginner-guide/",
         body_cls="dgr-theme dgr-guide",
         data_format="beginner",
@@ -1433,7 +1435,7 @@ def build_platforms_page() -> str:
     main = f"""<article class="prose wide">
 <header class="article-head">
 <h1>Drunken Goddess Reflux Platforms: Steam Deck, Mac, Mobile &amp; Demo</h1>
-<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-13 · Ver. 1.0.1</span><span class="badge b-green">$4.99 on Steam</span></p>
+<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-15 · Ver. 1.0.1</span><span class="badge b-green">$4.99 on Steam</span></p>
 <div class="answer-box"><p><strong>Play on Windows PC through Steam or on a Steam Deck with its built-in controls.</strong> The Steam release launched at $4.99 on December 8, 2026. There is no official browser version, {"native Mac app, " if not MAC else ""}mobile port or PS5 release listed.</p>
 <p><a href="#browser">Browser and Mac options</a> · <a href="#freeze">First drink freeze</a> · <a href="#streaming">Streaming rules</a></p></div>
 </header>
@@ -1441,7 +1443,7 @@ def build_platforms_page() -> str:
 <div class="scroll"><table>
 <thead><tr><th>Platform</th><th>Available?</th><th>Price / Notes</th></tr></thead>
 <tbody>
-<tr><td><strong>Windows PC (Steam)</strong></td><td><span class="badge b-green">Available</span></td><td>$4.99 — official launch platform (WHO YOU / Alliance Arts, Ver. 1.0.0).</td></tr>
+<tr><td><strong>Windows PC (Steam)</strong></td><td><span class="badge b-green">Available</span></td><td>$4.99 — official launch platform (WHO YOU / Alliance Arts, Ver. 1.0.1).</td></tr>
 <tr><td><strong>Steam Deck</strong></td><td><span class="badge b-happy">{DECK_RATING}</span></td><td>Use the built-in controls. Valve flags external controllers as unsupported for the primary player on Deck. If the first drink freezes, check the <a href="#freeze">1.0.1 fix</a>.</td></tr>
 <tr><td><strong>Linux desktop</strong></td><td>{"Native" if LINUX else "Windows build"}</td><td>{linux_note}</td></tr>
 <tr><td><strong>Mac (macOS)</strong></td><td><span class="badge {"b-green" if MAC else "b-bad"}">{"Native" if MAC else "Not native"}</span></td><td>{"Native macOS build listed on Steam." if MAC else "No native macOS build listed on Steam."}</td></tr>
@@ -1459,6 +1461,7 @@ def build_platforms_page() -> str:
 <ol>
 <li>Close the game and let Steam finish updating it to <strong>1.0.1 or later</strong>. The developer’s patch notes specifically cover a freeze during drinking scenes on some systems.</li>
 <li>Check the version on the title screen, then retry the scene. The launch screenshot below shows 1.0.0, before the fix.</li>
+<li>If the toast still locks up while streaming or recording, disable overlays and capture hooks (such as Discord Go Live, OBS game capture, or hardware acceleration), then verify game files in Steam under <strong>Properties → Installed Files</strong>.</li>
 <li>If it still hangs, report the version, device and exact scene in the <a href="https://steamcommunity.com/app/4150720/discussions/0/564801369037612369/">developer’s bug thread</a>.</li>
 </ol>
 <h2 id="launch">Steam returns to Play before the title screen</h2>
@@ -1494,8 +1497,8 @@ def build_platforms_page() -> str:
 <p>If you just picked up the game on Steam, start with the <a href="/beginner-guide/">Beginner guide &amp; rules</a> for Candle unlocks, Overkill mechanics, and safe autosaving.</p>
 </article>"""
     return page_shell(
-        title="Drunken Goddess Reflux: Steam Deck, Mac, Mobile & Demo",
-        desc="Where to play Drunken Goddess Reflux: Steam PC ($4.99), Steam Deck Proton status, Mac/Mobile/PS5/Switch availability and why the demo was canceled.",
+        title="Drunken Goddess Reflux: Platforms, Deck & Freeze Fixes",
+        desc="Where to play Drunken Goddess Reflux (Steam PC, Deck, Mac, Mobile), 15 languages, plus fixes for the first-drink freeze, 11c7 launch error and no sound.",
         rel_url="/platforms/",
         body_cls="dgr-theme dgr-guide",
         data_format="platform",
