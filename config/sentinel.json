@@ -15,6 +15,7 @@
     ],
     "drink|abv|intoxication|overkill": [
       "drinks/#astaquila",
+      "strategy/#calculator",
       "beginner-guide/#tie",
       "endings/lussuria/",
       "endings/darling-died/"
@@ -36,7 +37,8 @@
       "beginner-guide/"
     ],
     "trading card|points shop|badge|sticker|workshop|dlc|soundtrack|cloud|family sharing": [
-      "platforms/#steam-features"
+      "platforms/#steam-features",
+      "platforms/#dlc"
     ],
     "freeze|crash|steam deck|mac|linux|language|controller|setting|fix|performance": [
       "platforms/#freeze",

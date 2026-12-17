@@ -167,8 +167,7 @@ def build_homepage(m: dict) -> str:
     for f in m["faq"]:
         faq_html.append(
             f'<details><summary>{e(f["q"])}</summary>'
-            f'<p>{e(f["a"])}</p>'
-            f'<a class="dgr-faq-more" href="{e(f["href"])}">Read the full guide →</a></details>'
+            f'<p>{e(f["a"])}</p></details>'
         )
         faq_ld_items.append({
             "@type": "Question",
@@ -192,8 +191,8 @@ def build_homepage(m: dict) -> str:
 <li>Steam PC · Ver. 1.0.1</li>
 <li>$4.99</li>
 <li>Released 2026-12-08</li>
-<li>11 Endings · 12 Cards · 16 Rules</li>
-<li class="live">Updated 2026-12-15</li>
+<li>11 Endings · 12 Cards · 16 Rules · Calculator</li>
+<li class="live">Updated 2026-12-17</li>
 </ul>
 <div class="dgr-actions">
 <a class="btn" href="/how-to-use-keys/">Keys &amp; door guide</a>
@@ -288,9 +287,9 @@ def build_keys_page() -> str:
     main = f"""<article class="prose">
 <header class="article-head">
 <h1>How to Use the Keys in Drunken Goddess Reflux</h1>
-<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-13 · Steam PC</span><span class="badge b-green">Progression</span></p>
+<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-17 · Ver. 1.0.1</span><span class="badge b-green">Progression</span></p>
 <div class="answer-box"><p><strong>Win three rounds in Level 3, then sit at Femme’s stool.</strong> Choose <strong>I want to open the door</strong> to spend the Silver and Golden Keys. The dialogue uses both keys for you. There is no need to click the stands.</p>
-<p>Want Level 4? Stay away from the door option. Get the <a href="/goddess-fragment-true-ending/">Goddess Fragment</a> and choose <strong>I want to close Hell</strong> instead.</p></div>
+<p>Want Level 4? Stay away from the door option. Get the <a href="/goddess-fragment-true-ending/">Goddess Fragment</a> and choose <strong>I want to close Hell</strong> instead. <a href="#stool-choices">4-way stool table</a> · <a href="#third-key">Where is the third key?</a></p></div>
 </header>
 <h2>How to get and pick up the Silver and Golden keys</h2>
 <ol>
@@ -307,6 +306,24 @@ def build_keys_page() -> str:
 <li><strong>Open the door with all 3 Cursed Souls:</strong> Triggers the bad ending <a href="/endings/cocytus/">Cocytus</a> (see <a href="/characters/cursed-souls/">Cursed Souls</a>).</li>
 <li><strong>Keep going for Level 4 (third key / Goddess Fragment):</strong> Before choosing a route, check that you have the fragment. Unlock Asmoretto via <a href="/characters/sin-souls/">Lustful Soul I</a>, win a match after using <a href="/cards/">Pukey Kiss</a> to obtain the Goddess Fragment, then choose <strong>I want to close Hell</strong> and <strong>Swallow the pain of reality</strong> at the stool. See the <a href="/goddess-fragment-true-ending/">Level 4 route</a> for the final glass.</li>
 </ul>
+<h2 id="stool-choices">Level 3 stool decision matrix</h2>
+<p>Once Femme returns both keys after Level 3 Round 3, your stool dialogue locks in one of four outcomes:</p>
+<div class="scroll"><table>
+<thead><tr><th>Stool Dialogue Choice</th><th>Required Condition</th><th>Outcome</th></tr></thead>
+<tbody>
+<tr><td><strong>I want to open the door</strong></td><td>Silver + Golden Keys, 0–2 Cursed Souls</td><td><a href="/endings/riveder-le-stelle/">Riveder le Stelle</a> ("True End?")</td></tr>
+<tr><td><strong>I want to open the door</strong></td><td>Silver + Golden Keys, all 3 Cursed Souls</td><td><a href="/endings/cocytus/">Cocytus</a> (Bad End · <em>I'm In</em>)</td></tr>
+<tr><td><strong>I want to close Hell</strong> (or pick <em>Fear</em>)</td><td>Missing Goddess Fragment, or choose <em>Fear the pain of reality</em></td><td><a href="/endings/behold-hell-is-within-you/">Behold, Hell Is Within You</a> (Bad End)</td></tr>
+<tr><td><strong>I want to close Hell</strong> → <em>Swallow the pain</em></td><td>Silver + Golden Keys + <strong>Goddess Fragment</strong></td><td>Opens <strong>Level 4</strong> → <a href="/endings/goddess-regained/">Goddess Regained</a> or <a href="/endings/paradise-lost/">Paradise Lost</a></td></tr>
+</tbody></table></div>
+<h2 id="third-key">Where is the third key?</h2>
+<p>There is no third metal key on the counter or in the wall mirror. The "third key" referenced in the bar notes is the <a href="/goddess-fragment-true-ending/">Goddess Fragment</a>:</p>
+<ol>
+<li>Win a Level 3+ showdown by <strong>Overkill (+10 over Femme's cap)</strong> and enter Femme's private room once (use the <a href="/strategy/#calculator">Overkill calculator</a> to hit the exact target).</li>
+<li>Buy <strong>Lustful Soul I</strong> (50 coins) during exploration to add <a href="/drinks/#asmoretto">Asmoretto</a> to the bar menu.</li>
+<li>Drink Asmoretto during a match, play <strong>Pukey Kiss</strong>, and win that showdown. The fragment stays active automatically for the stool prompt.</li>
+</ol>
+{fig_html("/assets/frames/final-choice-hell.webp", 959, 540, "Level 4 shot glass decision showing Close Hell and Keep Toasting after clearing the third-key route", "Choosing I want to close Hell with the Goddess Fragment opens Level 4 and the final two-glass choice.", eager=False)}
 </article>"""
     return page_shell(
         title="How to Use the Keys in Drunken Goddess Reflux",
@@ -568,14 +585,14 @@ def build_characters_hub() -> str:
     main = f"""<article class="prose wide">
 <header class="article-head">
 <h1>Characters in Drunken Goddess Reflux</h1>
-<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-15 · Steam PC</span><span class="badge b-green">Cast &amp; Souls</span></p>
-<div class="answer-box"><p><strong>Cast overview:</strong> Pandemonium revolves around demon bartender <strong>Femme Soule</strong>, the unnamed player character (a wandering soul), the seven <strong>Sin Souls</strong> that unlock drinks and cards, and the three <strong>Cursed Souls</strong> that decide the door ending.</p></div>
+<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-17 · Ver. 1.0.1</span><span class="badge b-green">Cast &amp; Souls</span></p>
+<div class="answer-box"><p><strong>Cast overview:</strong> Pandemonium revolves around demon bartender <strong>Femme Soule</strong> (voiced in Japanese by <strong>Nanahira</strong>), the unnamed player character (a wandering soul), the seven <strong>Sin Souls</strong> that unlock drinks and cards, and the three <strong>Cursed Souls</strong> that decide the door ending.</p></div>
 </header>
 <h2 style="margin-top:.3em">Character roster</h2>
 <div class="scroll"><table>
 <thead><tr><th>Character</th><th>Role</th><th>Unlock or gameplay effect</th></tr></thead>
 <tbody>
-<tr><td><a href="/characters/femme-soule/"><strong>Femme Soule</strong></a></td><td>Demon of alcohol, hostess of Pandemonium</td><td>Main opponent. Pours shots, holds keys in Level 3, rotates <a href="/rules/">16 match rules</a>, and unlocks Lussuria via room visits.</td></tr>
+<tr><td><a href="/characters/femme-soule/"><strong>Femme Soule</strong></a></td><td>Demon of alcohol, hostess of Pandemonium (CV: Nanahira)</td><td>Main opponent. Pours shots, holds keys in Level 3, rotates <a href="/rules/">16 match rules</a>, and unlocks Lussuria via <a href="/characters/femme-soule/#room-scenes">room visits</a>.</td></tr>
 <tr><td><strong>Wandering soul (you)</strong></td><td>Unnamed protagonist (no official character name)</td><td>Playable human patron trapped in Pandemonium bar throughout every showdown.</td></tr>
 <tr><td><a href="/characters/sin-souls/"><strong>Sin Souls (7)</strong></a></td><td>Pride, Sloth, Lust, Wrath, Greed, Envy, Gluttony</td><td>Each Sin Soul unlocks one specialty drink and its tied showdown card.</td></tr>
 <tr><td><a href="/characters/cursed-souls/"><strong>Cursed Souls (3)</strong></a></td><td>Souls found at the restroom mirror</td><td>Decide whether opening the door gives Cocytus or Riveder le Stelle.</td></tr>
@@ -605,10 +622,9 @@ def build_femme_page() -> str:
     main = f"""<article class="prose">
 <header class="article-head">
 <h1>Femme Soule</h1>
-<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-15 · Steam PC</span><span class="badge b-true">Main Antagonist</span></p>
-<div class="answer-box"><p><strong>Femme Soule</strong> is the demon bartender of Pandemonium and your opponent in every showdown. She manages the bar stool key prompts, rotates <a href="/rules/">16 Femme's Deception rules</a>, absorbs redirected intoxication from Pukey Kiss, and governs the Lussuria ending.</p></div>
+<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-17 · Ver. 1.0.1</span><span class="badge b-true">Main Antagonist</span></p>
+<div class="answer-box"><p><strong>Femme Soule</strong> (voiced by <strong>Nanahira</strong>) is the demon bartender of Pandemonium and your opponent in every showdown. She manages the bar stool key prompts, rotates <a href="/rules/">16 Femme's Deception rules</a>, absorbs redirected intoxication from Pukey Kiss, and governs the private room scenes and Lussuria ending.</p><p><a href="#room-scenes">Room scenes &amp; NSFW check</a> · <a href="#voice">Voice actor &amp; credits</a> · <a href="#origin">Name meaning</a></p></div>
 </header>
-{fig_html("/assets/frames/intro-femme.webp", 959, 540, "In-game opening scene of Femme Soule behind the Pandemonium bar counter", "Femme Soule — hostess of Pandemonium.", eager=True)}
 <h2>What matters for gameplay</h2>
 <ul>
 <li><strong>Keys in Level 3:</strong> She swallows the Silver and Golden keys entering Level 3 and returns them after your third Level 3 win. Spend them at her stool via the <a href="/how-to-use-keys/">keys guide</a>.</li>
@@ -616,17 +632,32 @@ def build_femme_page() -> str:
 <li><strong>Pukey Kiss &amp; Goddess Fragment:</strong> Redirecting intoxication onto her with <a href="/cards/">Pukey Kiss</a> and winning the match unlocks the <a href="/goddess-fragment-true-ending/">Goddess Fragment</a>.</li>
 <li><strong>Lussuria ending:</strong> Beating her by Overkill and visiting her room three times triggers <a href="/endings/lussuria/">Lussuria</a>.</li>
 </ul>
+{fig_html("/assets/frames/intro-femme.webp", 959, 540, "In-game opening scene of Femme Soule behind the Pandemonium bar counter", "Femme Soule — hostess of Pandemonium.", eager=False)}
+<h2 id="room-scenes">Femme's room scenes, Pukey Kiss &amp; NSFW / nudity check</h2>
+<p><strong>No explicit nudity or adult-only sexual scenes appear in the Steam release.</strong> Steam App 4150720 carries only Content Descriptor ID 5 (heavy alcohol consumption, intoxication, and vomiting) with no age gate and no Steam adult sexual-content tag (see full rating details on <a href="/platforms/#content-rating">Platforms &amp; Content Rating</a>). Femme's room and card animations use suggestive dialogue and obsessive comedy rather than explicit imagery.</p>
+<ul>
+<li><strong>How to enter Femme's private room:</strong> Defeat Femme by <strong>Overkill (+10 or more over her cap)</strong> on Level 3 or higher, then accept the room invitation to trigger the <em>One-Night Stand</em> event.</li>
+<li><strong>What happens on visits 1, 2 and 3:</strong> Visit 1 unlocks <strong>Lustful Soul I</strong> (<a href="/drinks/#asmoretto">Asmoretto</a>) in bar exploration and lets you inspect Femme's table note, the <a href="/endings/pandoras-box/">1st triptych painting</a>, and a random <a href="/notes/">Black Bunny</a>. Visit 2 is a safe repeat visit. Visit 3 immediately ends the run with the <a href="/endings/lussuria/">Lussuria</a> bad ending cutscene.</li>
+<li><strong>Pukey Kiss animation:</strong> Buy Lustful Soul I after Visit 1, drink <strong>Asmoretto</strong> in a match to draw <strong>Pukey Kiss</strong>, and play it on your turn to trigger the kiss redirection scene that unlocks the <a href="/goddess-fragment-true-ending/">Goddess Fragment</a> on a win.</li>
+</ul>
 <h2 id="origin">Name meaning, protagonist name and Japanese title</h2>
 <ul>
 <li><strong>Femme Soule's name:</strong> A French/Japanese wordplay combining <em>femme saoule</em> ("drunk woman") with <em>soul</em> and <em>sour</em> cocktail cues, matching her role as Pandemonium's alcohol demon.</li>
 <li><strong>Main character (player) name:</strong> The player character has no official name and is presented as an unnamed human patron / wandering soul caught in Hell's bar.</li>
 <li><strong>Original Japanese title:</strong> Released in Japan and early Steam builds under the subtitle <em>PUKEY GODDESS SHOT TRICK</em> (<em>酒鬼女神的酒诡</em>), developed by <strong>WHO YOU</strong> and published by <strong>Alliance Arts</strong>.</li>
 </ul>
-<h2>Voice &amp; design credits</h2>
-<ul>
-<li><strong>Japanese voice:</strong> Nanahira.</li>
-<li><strong>Character design:</strong> odyk.</li>
-</ul>
+<h2 id="voice">Who voices Femme Soule? Voice &amp; staff credits</h2>
+<p><strong>Femme Soule is voiced by Japanese singer and voice actress Nanahira (ななひら).</strong> The game features Japanese voice audio exclusively—selecting English or any of the other 14 text languages keeps Nanahira's Japanese voice lines with localized subtitles.</p>
+<div class="scroll"><table>
+<thead><tr><th>Role</th><th>Official Steam Credit</th></tr></thead>
+<tbody>
+<tr><td><strong>Femme Soule Voice (CV)</strong></td><td><strong>Nanahira</strong> (Japanese full audio only)</td></tr>
+<tr><td><strong>Producer / Director / Scenario</strong></td><td>WHO YOU (Fuyuki Hayashi)</td></tr>
+<tr><td><strong>Art Director / Character Design / Animation</strong></td><td>odyk</td></tr>
+<tr><td><strong>Lead Game Designer</strong></td><td>Masatoshi Tokuoka</td></tr>
+<tr><td><strong>Insert Illustration</strong></td><td>Hajime Ueda</td></tr>
+<tr><td><strong>Theme Song ("DEMON'S SHOT") &amp; BGM</strong></td><td>Aiobahn +81 (composition/arrangement) · DEMONDICE (lyrics &amp; vocals)</td></tr>
+</tbody></table></div>
 </article>"""
     return page_shell(
         title="Femme Soule in Drunken Goddess Reflux",
@@ -771,6 +802,14 @@ def build_ending_pages() -> None:
                 'Only the final choice separates this happy ending from <a href="/endings/goddess-regained/">Goddess Regained</a>.',
             ],
             "img": ("/assets/frames/final-choice-hell.webp", 959, 540, "In-game Level 4 final choice screen with the Keep Toasting shot glass on the right"),
+            "extra_sections": """<h2 id="comparison">Paradise Lost vs Goddess Regained &amp; getting both in one run</h2>
+<div class="scroll"><table>
+<thead><tr><th>Level 4 Glass</th><th>Ending</th><th>Unlocks Next</th></tr></thead>
+<tbody>
+<tr><td><strong>Keep Toasting</strong> (+ "I'm sure")</td><td><strong>Paradise Lost</strong> (<span class="badge b-happy">Happy End</span>)</td><td>Adds <strong>99 Showdowns in Hell</strong> (<a href="/endings/a-toast-to-hell/">A Toast to Hell</a>) to the title menu</td></tr>
+<tr><td><strong>Close Hell</strong> (+ "I'm sure")</td><td><a href="/endings/goddess-regained/">Goddess Regained</a> (<span class="badge b-true">True End</span>)</td><td>Concludes the story route</td></tr>
+</tbody></table></div>
+<p><strong>Fast dual-ending method on PC:</strong> During bar exploration right after winning Level 4 Round 3, quit to desktop, copy your <code>*.sav</code> files (see <a href="/beginner-guide/#save">save file path &amp; Steam Cloud steps</a>), pick <strong>Keep Toasting</strong> first to unlock 99 Showdowns in Hell, then restore the backup with Steam Cloud temporarily disabled to claim <strong>Close Hell</strong> without replaying Levels 1–4.</p>""",
         },
         {
             "slug": "a-toast-to-hell",
@@ -880,6 +919,12 @@ def build_ending_pages() -> None:
                 "At 18/24 you need a gain of 16 to reach 34. Keep Femme below her limit or the result is a draw. Losing with zero candles leads to Perdition.",
             ],
             "img": ("/assets/frames/ending-darling-died.webp", 959, 540, "In-game DARLING DIED red ending title screen on black background"),
+            "extra_sections": """<h2 id="odds">Why Darling Died did not trigger (stairs odds &amp; save reload trap)</h2>
+<ul>
+<li><strong>Community-reported stairs fall rate:</strong> Climbing back up from the restroom after an Overkill loss does not guarantee a fall on the first try. Community testing reports roughly a <strong>50% chance</strong> before the ending is unlocked (dropping to roughly <strong>5%</strong> on later runs once unlocked).</li>
+<li><strong>Do not reload the restroom autosave to farm the fall:</strong> The restroom autosave does not preserve the live Overkill-loss flag. Quitting and reloading inside the restroom sends you safely back upstairs instead of rolling the fatal fall—always trigger the Overkill loss live and walk up immediately.</li>
+<li><strong>Quick Overkill loss checklist:</strong> Confirm you hold at least <strong>1 candle</strong> (Player Level 3+), finish at least <strong>+10 above</strong> your YOU cap (for example, <strong>34+</strong> on a 24 cap; check exact numbers in the <a href="/strategy/#calculator">Overkill calculator</a>), and make sure Femme stays below her own limit so the round does not become a draw.</li>
+</ul>""",
         },
         {
             "slug": "self-pollution",
@@ -943,6 +988,8 @@ def build_ending_pages() -> None:
             stamp = "2026-12-13 · Steam PC"
         if s["slug"] in {"goddess-regained", "a-toast-to-hell", "lussuria"}:
             stamp = "2026-12-15 · Ver. 1.0.1"
+        if s["slug"] in {"darling-died", "paradise-lost"}:
+            stamp = "2026-12-17 · Ver. 1.0.1"
         steps_li = "".join(f"<li>{x}</li>" for x in s["steps"])
         tips_li = "".join(f"<li>{x}</li>" for x in s["tips"])
         extra_sections = s.get("extra_sections", "")
@@ -957,6 +1004,8 @@ def build_ending_pages() -> None:
             extra_html += fig_html("/assets/frames/overkill-bonus.webp",959,540,"Femme over her limit in a Level 3 win","If you still need the fragment, first win by 10 or more above Femme’s limit to reach her room.")
         if s["slug"] == "a-toast-to-hell":
             extra_html += fig_html("/assets/frames/final-choice-hell.webp",959,540,"The two Level 4 glasses","Pick Keep Toasting at this choice to unlock the challenge.")
+        if s["slug"] == "paradise-lost":
+            extra_html += fig_html("/assets/frames/title-menu-v100.webp",959,540,"Title screen displaying the unlocked 99 Showdowns in Hell challenge button","Confirming Keep Toasting unlocks 99 Showdowns in Hell on the title menu.")
         if s["slug"] in {"lussuria","darling-died","self-pollution"}:
             extra_html += fig_html("/assets/frames/overkill-bonus.webp" if s["slug"] == "lussuria" else "/assets/frames/showdown-bottles.webp",959,540,
                 "Femme at 121 out of 78" if s["slug"] == "lussuria" else "The YOU meter beside the opening deal",
@@ -1002,7 +1051,7 @@ def build_trust_and_404() -> None:
 <li><a href="/endings/">All 11 endings</a> — filterable index plus individual route pages.</li>
 <li><a href="/how-to-use-keys/">Keys</a> and <a href="/goddess-fragment-true-ending/">Goddess Fragment true ending</a> progression.</li>
 <li><a href="/cards/">All 12 cards</a>, <a href="/drinks/">all 12 drinks with ABV</a>, and <a href="/rules/">all 16 Femme's Deception rules</a>.</li>
-<li><a href="/beginner-guide/">Beginner guide</a>, <a href="/notes/">all 17 bar book notes</a>, <a href="/achievements/">all 35 achievements</a>, and <a href="/platforms/">platforms &amp; demo status</a>.</li>
+<li><a href="/beginner-guide/">Beginner guide</a>, <a href="/strategy/">strategy &amp; Overkill calculator</a>, <a href="/notes/">all 17 bar book notes</a>, <a href="/achievements/">all 35 achievements</a>, and <a href="/platforms/">platforms &amp; demo status</a>.</li>
 <li><a href="/characters/">Characters</a>, <a href="/characters/sin-souls/">Sin Souls</a>, and <a href="/characters/cursed-souls/">Cursed Souls</a>.</li>
 </ul>
 <h2>Corrections and patch updates</h2>
@@ -1137,8 +1186,8 @@ def build_drinks_page() -> str:
     main = f"""<article class="prose wide">
 <header class="article-head">
 <h1>All 12 Drinks in Drunken Goddess Reflux: ABV &amp; Unlocks</h1>
-<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-13 · Steam PC</span><span class="badge b-green">12 Drinks</span></p>
-<div class="answer-box"><p><strong>Complete drink list:</strong> Every showdown draws from 2 base drinks (1 &amp; 5 ABV), 7 House Specials unlocked via <a href="/characters/sin-souls/">Sin Souls</a> (50 coins each), and 3 rule-based drinks (<strong>Water −3 ABV</strong>, <strong>Hellspirytus 9 ABV</strong>, and <a href="#astaquila">Astaquila</a>).</p></div>
+<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-17 · Ver. 1.0.1</span><span class="badge b-green">12 Drinks</span></p>
+<div class="answer-box"><p><strong>Complete drink list:</strong> Every showdown draws from 2 base drinks (1 &amp; 5 ABV), 7 House Specials unlocked via <a href="/characters/sin-souls/">Sin Souls</a> (50 coins each), and 3 rule-based drinks (<strong>Water −3 ABV</strong>, <strong>Hellspirytus 9 ABV</strong>, and <a href="#astaquila">Astaquila</a>). Need Pukey Kiss? Jump to <a href="#asmoretto">Asmoretto unlock steps</a>.</p></div>
 </header>
 <h2 style="margin-top:.3em">Drinks &amp; ABV database</h2>
 <div class="filter-bar" role="search">
@@ -1157,13 +1206,27 @@ def build_drinks_page() -> str:
 <tbody>{tr_html}</tbody>
 </table></div>
 {fig_html("/assets/frames/showdown-bottles.webp", 959, 540, "In-game Level 1 Round 1 showdown showing three liquor bottles labeled 5, 1, and 1 ABV with Challenge Bonus and House Special panel", "Showdown bottle selection displaying ABV values and House Special bonus tracking.")}
+<h2 id="asmoretto">How to unlock &amp; roll Asmoretto (Pukey Kiss)</h2>
+<p><strong>Asmoretto (1 ABV)</strong> never spawns until you unlock <strong>Lustful Soul I</strong>, and Lustful Soul I only appears in bar exploration after you visit Femme's room once:</p>
+<ol>
+<li>Win a Level 3+ showdown by <strong>Overkill (+10 over Femme's cap)</strong> and enter Femme's private room once (stop after 1 visit so you do not trigger <a href="/endings/lussuria/">Lussuria</a> on visit 3).</li>
+<li>During bar exploration, spend <strong>50 coins</strong> on <strong>Lustful Soul I</strong>. This permanently adds Asmoretto to the bar's House Special pool.</li>
+<li>In your next showdown, use your <strong>free first Change</strong> before locking the bottles to fish for Asmoretto, drink it to draw <a href="/cards/">Pukey Kiss</a>, play Pukey Kiss, and win that round for the <a href="/goddess-fragment-true-ending/">Goddess Fragment</a>.</li>
+</ol>
 <h2 id="astaquila">Can you survive Astaquila?</h2>
-<p>Subtract your current intoxication from your limit. With no other effects, the glass must be <strong>strictly smaller</strong> than that gap. For a 20 ABV glass and a limit of 24, a starting value of 3 leaves you at 23. Starting at 4 fills the meter exactly and makes you puke.</p>
+<p>Subtract your current intoxication from your limit. With no other effects, the glass must be <strong>strictly smaller</strong> than that gap because hitting your cap exactly counts as a loss. Use the <a href="/strategy/#calculator">interactive Astaquila &amp; Overkill calculator</a> for exact live numbers, or check these common Level 3–4 scenarios:</p>
+<div class="scroll"><table>
+<thead><tr><th>Femme Current Meter</th><th>Astaquila Glass ABV</th><th>YOU Cap / Current</th><th>Can You Survive?</th></tr></thead>
+<tbody>
+<tr><td>40 / 78 (Lv 3 R3)</td><td>20 ABV</td><td>24 cap · 3 cur (21 room)</td><td><span class="badge b-green">Safe (23/24)</span></td></tr>
+<tr><td>40 / 78 (Lv 3 R3)</td><td>20 ABV</td><td>24 cap · 4 cur (20 room)</td><td><span class="badge b-bad">Lethal (24/24 exact hit)</span></td></tr>
+<tr><td>60 / 108 (Lv 4 R1)</td><td>30 ABV</td><td>30 cap · 0 cur (30 room)</td><td><span class="badge b-bad">Lethal (needs Demon's Liver or higher cap)</span></td></tr>
+</tbody></table></div>
 <h3>Key drinks for routes and achievements</h3>
 <ul>
 <li><strong>Asmoretto (1 ABV):</strong> Unlocks <a href="/cards/">Pukey Kiss</a>, required for the <a href="/goddess-fragment-true-ending/">Goddess Fragment true ending</a>. Requires visiting Femme's room before Lustful Soul I appears.</li>
 <li><strong>Mammotreau (5 ABV) + Hellspirytus (9 ABV):</strong> Mammotreau grants <strong>Demon's Blessing</strong>; stacking two ×5 Demon's Blessing cards onto a high-ABV glass is the standard setup for the <a href="/achievements/">99 ABV achievement</a>.</li>
-<li><strong>Astaquila:</strong> Get the <a href="/goddess-fragment-true-ending/">Goddess Fragment</a> first. From Level 3 onward, Femme can roll this rule once her meter is at least half full. If she has 40/78 when it triggers, her meter drops to 20 and the glass is worth 20 ABV. At 6/24 you have only 18 points left, so taking it would put you over. For the <a href="/achievements/">achievement</a>, you have to drink it yourself.</li>
+<li><strong>Astaquila:</strong> Get the <a href="/goddess-fragment-true-ending/">Goddess Fragment</a> first. From Level 3 onward, Femme can roll this rule once her meter is at least half full. If she has 40/78 when it triggers, her meter drops to 20 and the glass is worth 20 ABV. For the <a href="/achievements/">Astaquila achievement</a>, you must drink the Astaquila glass yourself while surviving or clearing the round.</li>
 </ul>
 </article>"""
     return page_shell(
@@ -1510,9 +1573,9 @@ def build_platforms_page() -> str:
     main = f"""<article class="prose wide">
 <header class="article-head">
 <h1>Drunken Goddess Reflux Platforms: Steam Deck, Mac, Mobile &amp; Demo</h1>
-<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-15 · Ver. 1.0.1</span><span class="badge b-green">$4.99 on Steam</span></p>
-<div class="answer-box"><p><strong>Play on Windows PC through Steam or on a Steam Deck with its built-in controls.</strong> The Steam release launched at $4.99 on December 8, 2026. There is no official browser version, {"native Mac app, " if not MAC else ""}mobile port or PS5 release listed.</p>
-<p><a href="#browser">Browser and Mac options</a> · <a href="#freeze">First drink freeze</a> · <a href="#steam-features">Steam Points Shop &amp; features</a> · <a href="#streaming">Streaming rules</a></p></div>
+<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-17 · Ver. 1.0.1</span><span class="badge b-green">$4.99 on Steam</span></p>
+<div class="answer-box"><p><strong>Play on Windows PC through Steam or on a Steam Deck with its built-in controls.</strong> The Steam release launched at $4.99 on December 8, 2026. There is no official browser version, {"native Mac app, " if not MAC else ""}mobile port, PS5 release or GeForce NOW cloud stream listed.</p>
+<p><a href="#browser">Browser &amp; Mac</a> · <a href="#freeze">First drink freeze</a> · <a href="#steam-features">Steam features &amp; GeForce NOW</a> · <a href="#dlc">DLC prices</a> · <a href="#content-rating">NSFW &amp; content rating</a></p></div>
 </header>
 <h2 style="margin-top:.3em">Platform availability</h2>
 <div class="scroll"><table>
@@ -1522,6 +1585,7 @@ def build_platforms_page() -> str:
 <tr><td><strong>Steam Deck</strong></td><td><span class="badge b-happy">{DECK_RATING}</span></td><td>Use the built-in controls. Valve flags external controllers as unsupported for the primary player on Deck. If the first drink freezes, check the <a href="#freeze">1.0.1 fix</a>.</td></tr>
 <tr><td><strong>Linux desktop</strong></td><td>{"Native" if LINUX else "Windows build"}</td><td>{linux_note}</td></tr>
 <tr><td><strong>Mac (macOS)</strong></td><td><span class="badge {"b-green" if MAC else "b-bad"}">{"Native" if MAC else "Not native"}</span></td><td>{"Native macOS build listed on Steam." if MAC else "No native macOS build listed on Steam."}</td></tr>
+<tr><td><strong>GeForce NOW / Cloud Gaming</strong></td><td><span class="badge b-bad">Not listed</span></td><td>Not listed in NVIDIA's official GeForce NOW catalog (1,550 supported titles as of Dec 17, 2026); Steam Cloud syncs saves only.</td></tr>
 <tr><td><strong>Mobile (iOS / Android)</strong></td><td><span class="badge b-bad">No</span></td><td>No official mobile port announced.</td></tr>
 <tr><td><strong>PS5 / Nintendo Switch / Xbox</strong></td><td><span class="badge b-bad">No</span></td><td>PC-only release; no console dates announced.</td></tr>
 <tr><td><strong>Public Steam Demo</strong></td><td><span class="badge b-bad">Canceled</span></td><td>Canceled in October 2026 ahead of Steam Next Fest; full version is out now.</td></tr>
@@ -1557,10 +1621,11 @@ def build_platforms_page() -> str:
 <li>Try one change at a time. If the title screen stops loading after a change, remove that mod using its author’s instructions and retry the base game before reporting a launch bug.</li>
 </ol>
 <h2 id="steam-features">Steam features, Points Shop, Trading Cards &amp; Roblox clones</h2>
-<p>Checked against Steam App 4150720 on December 15, 2026 (Ver. 1.0.1):</p>
+<p>Verified against Steam App 4150720 (Ver. 1.0.1):</p>
 <div class="scroll"><table>
 <thead><tr><th>Feature</th><th>Status</th><th>Details</th></tr></thead>
 <tbody>
+<tr><td><strong>Single-Player Only (No Multiplayer)</strong></td><td><span class="badge b-green">Single-player</span></td><td>Strictly solo against Femme Soule; no online co-op, PvP, or crossplay mode.</td></tr>
 <tr><td><strong>Steam Cloud &amp; Achievements</strong></td><td><span class="badge b-green">Supported</span></td><td>Cloud sync for <code>*.sav</code> files plus <a href="/achievements/">35 Steam achievements</a>.</td></tr>
 <tr><td><strong>Controllers &amp; Family Sharing</strong></td><td><span class="badge b-green">Supported</span></td><td>Full controller support (DualShock, DualSense, Steam Input) and Steam Family Sharing.</td></tr>
 <tr><td><strong>Steam Trading Cards &amp; Badges</strong></td><td><span class="badge b-bad">Not listed</span></td><td>No official Steam Trading Cards or profile badges are listed on the store page yet.</td></tr>
@@ -1568,6 +1633,20 @@ def build_platforms_page() -> str:
 <tr><td><strong>Steam Workshop</strong></td><td><span class="badge b-bad">Not listed</span></td><td>Community mods and translations are hosted externally (see <a href="#mods">Nexus Mods</a> above).</td></tr>
 <tr><td><strong>Roblox Experiences</strong></td><td><span class="badge b-bad">Unofficial</span></td><td>Any "Drunken Goddess Reflux" or "Pukey Goddess" game on Roblox is an unofficial fan clone, not an Alliance Arts release.</td></tr>
 </tbody></table></div>
+<h2 id="dlc">Official DLC: Soundtrack &amp; Digital Artworks</h2>
+<p>Both optional Steam add-ons are collector extras and unlock zero extra endings, cards, drinks, or achievements:</p>
+<div class="scroll"><table>
+<thead><tr><th>Steam Add-On (App ID)</th><th>US Price</th><th>What Is Included</th></tr></thead>
+<tbody>
+<tr><td><strong>Drunken Goddess Reflux SOUNDTRACK</strong> (5614660)</td><td>$7.99</td><td>Official game soundtrack featuring BGM and theme music by Aiobahn +81.</td></tr>
+<tr><td><strong>Drunken Goddess Reflux - DIGITAL ARTWORKS</strong> (5614680)</td><td>$7.99</td><td>66-page digital art book PDF plus select character illustrations and GIF animations.</td></tr>
+</tbody></table></div>
+<h2 id="content-rating">Content rating, nudity &amp; NSFW check</h2>
+<p><strong>Does Drunken Goddess Reflux have nudity or explicit NSFW scenes? No.</strong> On Steam App 4150720, the only mature content descriptor is <strong>Content Descriptor ID 5</strong>: <em>"This game depicts characters drinking large amounts of alcohol from Hell, becoming heavily intoxicated, and vomiting."</em></p>
+<ul>
+<li><strong>No adult-only sexual content or nudity tag:</strong> Steam does not apply an age gate or nudity/sexual-content tag. Regional auto-ratings list <strong>DEJUS 12</strong> (Brazil: legal drugs, strong language, violence) and <strong>Steam Germany 16</strong> (violence, alcohol/tobacco, profanity).</li>
+<li><strong>What to expect in-game:</strong> Suggestive teasing, dark comedy, and yandere dialogue during <a href="/characters/femme-soule/#room-scenes">Femme's room visits</a> and <a href="/endings/lussuria/">Lussuria</a>, but no explicit nudity in the base game.</li>
+</ul>
 <h2>Where to buy and play</h2>
 <p>Download the full PC version directly from the <a href="{STEAM_URL}" rel="noopener noreferrer" target="_blank">official Steam store page (App 4150720)</a>. Select the base game in your Steam Library and choose Install. The Soundtrack and Digital Artworks are optional extras. Neither unlocks a story route.</p>
 {fig_html("/assets/frames/title-menu-v100.webp", 959, 540, "In-game Ver. 1.0.0 PC title screen showing New Game, Continue, 99 Showdowns in Hell, Settings, and Delete Save Data", "Drunken Goddess Reflux Ver. 1.0.0 running on Windows PC (Steam).")}
@@ -1697,6 +1776,194 @@ def build_rules_page() -> str:
     )
 
 
+def build_strategy_page() -> str:
+    # Single source of truth for Femme's round caps (Straight; Strong = 1.5x exact)
+    round_caps = [
+        ("L1R1", "Level 1 · Round 1", 1, 6),
+        ("L1R2", "Level 1 · Round 2", 1, 12),
+        ("L1R3", "Level 1 · Round 3 (Silver Key)", 1, 18),
+        ("L2R1", "Level 2 · Round 1", 2, 36),
+        ("L2R2", "Level 2 · Round 2", 2, 42),
+        ("L2R3", "Level 2 · Round 3 (Golden Key)", 2, 48),
+        ("L3R1", "Level 3 · Round 1 (Room Eligible)", 3, 66),
+        ("L3R2", "Level 3 · Round 2 (Room Eligible)", 3, 72),
+        ("L3R3", "Level 3 · Round 3 (Keys Return)", 3, 78),
+        ("L4R1", "Level 4 · Round 1", 4, 108),
+        ("L4R2", "Level 4 · Round 2", 4, 138),
+        ("L4R3", "Level 4 · Round 3 (Final Glass)", 4, 168),
+        ("L5R99", "Level 5 · Round 99 (A Toast to Hell)", 5, 258),
+    ]
+    cap_opts = "".join(
+        f'<option value="{e(key)}"{" selected" if key == "L3R3" else ""}>{e(label)} (Straight {s} / Strong {round(s * 1.5)})</option>'
+        for key, label, _lvl, s in round_caps
+    )
+    cap_rows = "".join(
+        f'<tr><td><strong>{e(label)}</strong></td><td>{s}</td><td>{s + 10}</td><td>{round(s * 1.5)}</td><td>{round(s * 1.5) + 10}</td></tr>'
+        for _key, label, _lvl, s in round_caps
+    )
+    caps_json = json.dumps(
+        {key: {"label": label, "level": lvl, "straight": s, "strong": round(s * 1.5)} for key, label, lvl, s in round_caps},
+        ensure_ascii=False,
+    )
+    style = """<style>
+.calc-box{background:#1b0e1f;border:1px solid #6b3457;border-radius:12px;padding:1rem;margin:1rem 0}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:.75rem}
+.calc-field{display:flex;flex-direction:column;gap:.35rem;font-size:.9rem}
+.calc-field label{color:#f3c8e0;font-weight:600}
+.calc-field input,.calc-field select{width:100%;min-height:44px;color:#fff;background:#291329;border:1px solid #ab668d;border-radius:8px;padding:.55rem .7rem;font:inherit;box-sizing:border-box}
+.calc-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:.75rem;margin-top:1rem}
+.calc-card{background:#120815;border:1px solid #562947;border-radius:10px;padding:.85rem}
+.calc-card small{display:block;color:#ff8fbc;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:.74rem}
+.calc-val{display:block;font-size:1.35rem;font-weight:700;color:#69f3b1;margin:.2rem 0}
+.calc-card p{margin:0;font-size:.86rem;color:#ead9e8}
+.calc-card.warn .calc-val{color:#ff78a8}
+</style>"""
+    script = f"""<script>
+(function(){{
+  var CAPS = {caps_json};
+  var elDiff = document.getElementById('calc-diff');
+  var elRound = document.getElementById('calc-round');
+  var elFcur = document.getElementById('calc-fcur');
+  var elYcur = document.getElementById('calc-ycur');
+  var elYmax = document.getElementById('calc-ymax');
+  var elAbv = document.getElementById('calc-abv');
+  var elMult = document.getElementById('calc-mult');
+  var outWin = document.getElementById('out-win');
+  var outWinNote = document.getElementById('out-win-note');
+  var outOk = document.getElementById('out-ok');
+  var outOkNote = document.getElementById('out-ok-note');
+  var outGlass = document.getElementById('out-glass');
+  var outGlassNote = document.getElementById('out-glass-note');
+  var outAsta = document.getElementById('out-asta');
+  var outAstaNote = document.getElementById('out-asta-note');
+  var cardAsta = document.getElementById('card-asta');
+
+  function num(el, fallback){{
+    var v = parseInt(el.value, 10);
+    return isNaN(v) ? fallback : Math.max(0, v);
+  }}
+
+  function recalc(){{
+    var diff = elDiff.value === 'strong' ? 'strong' : 'straight';
+    var info = CAPS[elRound.value] || CAPS.L3R3;
+    var fMax = info[diff];
+    var fCur = num(elFcur, 0);
+    var yCur = num(elYcur, 0);
+    var yMax = Math.max(1, num(elYmax, 24));
+    var baseAbv = num(elAbv, 5);
+    var mult = Math.max(1, parseInt(elMult.value, 10) || 1);
+
+    var winNeed = Math.max(0, fMax - fCur);
+    var okNeed = Math.max(0, (fMax + 10) - fCur);
+    var boosted = Math.min(99, baseAbv * mult);
+
+    outWin.textContent = winNeed + ' ABV';
+    outWinNote.textContent = 'Femme cap ' + fMax + ' (exact hit wins). Current: ' + fCur + '/' + fMax + '.';
+
+    outOk.textContent = okNeed + ' ABV';
+    outOkNote.textContent = 'Overkill threshold ' + (fMax + 10) + ' (+10 over cap).' + (info.level >= 3 ? ' Opens Femme\\'s room.' : ' Bonus coins (room requires Level 3+).');
+
+    outGlass.textContent = boosted + ' ABV';
+    var gStatus = [];
+    if(boosted >= 99) gStatus.push('Hits 99 ABV achievement cap');
+    if(boosted >= okNeed && okNeed > 0) gStatus.push('Clears Overkill (+10)');
+    else if(boosted >= winNeed && winNeed > 0) gStatus.push('Normal win (misses Overkill by ' + (okNeed - boosted) + ')');
+    else if(winNeed > 0) gStatus.push('Short of normal win by ' + (winNeed - boosted));
+    outGlassNote.textContent = gStatus.length ? gStatus.join(' · ') : 'Femme is already at or above cap.';
+
+    var roomLeft = Math.max(0, yMax - yCur);
+    var halfThresh = Math.ceil(fMax * 0.5);
+    if(info.level < 3){{
+      outAsta.textContent = 'Locked (Lv 1–2)';
+      outAstaNote.textContent = 'Astaquila rule requires Level 3+, the Goddess Fragment, and Femme at 50%+ cap.';
+      cardAsta.className = 'calc-card';
+    }} else if(fCur < halfThresh){{
+      outAsta.textContent = 'Below 50% cap';
+      outAstaNote.textContent = 'Needs Femme at ' + halfThresh + '+ (' + fCur + '/' + fMax + ' now) plus the Goddess Fragment.';
+      cardAsta.className = 'calc-card';
+    }} else {{
+      var lo = Math.floor(fCur / 2);
+      var hi = Math.ceil(fCur / 2);
+      var abvTxt = lo === hi ? (lo + ' ABV') : (lo + '–' + hi + ' ABV');
+      var safe = (yCur + hi) < yMax;
+      outAsta.textContent = abvTxt + (safe ? ' · Safe' : ' · Lethal');
+      outAstaNote.textContent = 'YOU has ' + roomLeft + ' room (' + yCur + '/' + yMax + '). Exact cap hits lose, so glass must be strictly under ' + roomLeft + '.';
+      cardAsta.className = safe ? 'calc-card' : 'calc-card warn';
+    }}
+  }}
+
+  [elDiff, elRound, elFcur, elYcur, elYmax, elAbv, elMult].forEach(function(el){{
+    if(el){{ el.addEventListener('input', recalc); el.addEventListener('change', recalc); }}
+  }});
+  recalc();
+}})();
+</script>
+"""
+    main = f"""<article class="prose wide">
+<header class="article-head">
+<h1>Drunken Goddess Reflux Strategy &amp; Overkill Calculator</h1>
+<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-17 · Ver. 1.0.1</span><span class="badge b-true">Calculator &amp; Route</span></p>
+<div class="answer-box"><p><strong>Fastest winning blueprint:</strong> Always use your free first bottle <strong>Change</strong> when dealt bad numbers, buy <strong>Greedy Soul I</strong> (Demon's Blessing) and <strong>Prideful Soul I</strong> (Heaven or Hell) early, keep a <strong>200–300 coin reserve</strong> from Level 3 onward to reroll lethal <a href="/rules/">Femme's Deception rules</a>, and check your exact Overkill or Astaquila numbers below before picking a glass.</p><p><a href="#calculator">Overkill &amp; Astaquila calculator</a> · <a href="#souls-order">Sin Soul buy order</a> · <a href="#round-targets">Level 1–5 targets</a> · <a href="#coin-budget">Coin budget</a></p></div>
+</header>
+<h2 id="calculator" style="margin-top:.3em">Overkill, Astaquila &amp; 99 ABV calculator</h2>
+<p>Enter your current round and scoreboard values to check exact ABV needed for a normal win, a <strong>+10 Overkill</strong> win (required on Level 3+ for Femme's room), <strong>Demon's Blessing</strong> scaling, and whether you can survive an <strong>Astaquila</strong> shot.</p>
+<div class="calc-box">
+<div class="calc-grid">
+<div class="calc-field"><label for="calc-diff">Difficulty</label><select id="calc-diff"><option value="straight" selected>Straight (Normal)</option><option value="strong">Strong (1.5× Cap)</option></select></div>
+<div class="calc-field"><label for="calc-round">Level &amp; Round</label><select id="calc-round">{cap_opts}</select></div>
+<div class="calc-field"><label for="calc-fcur">Femme Current Meter</label><input id="calc-fcur" type="number" min="0" max="500" value="60"></div>
+<div class="calc-field"><label for="calc-ycur">YOU Current Meter</label><input id="calc-ycur" type="number" min="0" max="200" value="10"></div>
+<div class="calc-field"><label for="calc-ymax">YOU Max Limit</label><input id="calc-ymax" type="number" min="1" max="200" value="24"></div>
+<div class="calc-field"><label for="calc-abv">Glass Base ABV</label><input id="calc-abv" type="number" min="1" max="99" value="5"></div>
+<div class="calc-field"><label for="calc-mult">Demon's Blessing Stack</label><select id="calc-mult"><option value="1">None (×1)</option><option value="2">Lv.1 (×2)</option><option value="3">Lv.2 (×3)</option><option value="4">Lv.3 (×4)</option><option value="5" selected>Max Lv.4 (×5)</option><option value="25">Two Max Cards (×25 → cap 99)</option></select></div>
+</div>
+<div class="calc-out" role="status" aria-live="polite">
+<div class="calc-card"><small>Normal Win Needed</small><span id="out-win" class="calc-val">18 ABV</span><p id="out-win-note">Femme cap 78 (exact hit wins). Current: 60/78.</p></div>
+<div class="calc-card"><small>Overkill (+10) Needed</small><span id="out-ok" class="calc-val">28 ABV</span><p id="out-ok-note">Overkill threshold 88 (+10 over cap). Opens Femme's room.</p></div>
+<div class="calc-card"><small>Boosted Glass Output</small><span id="out-glass" class="calc-val">25 ABV</span><p id="out-glass-note">Normal win (misses Overkill by 3)</p></div>
+<div id="card-asta" class="calc-card warn"><small>Astaquila Check</small><span id="out-asta" class="calc-val">30 ABV · Lethal</span><p id="out-asta-note">YOU has 14 room (10/24). Exact cap hits lose, so glass must be strictly under 14.</p></div>
+</div>
+</div>
+{fig_html("/assets/frames/overkill-bonus.webp", 959, 540, "In-game Overkill Bonus screen with Femme at 121/78 intoxication and 687 coins on the bar scoreboard", "Hitting +10 or more over Femme's cap awards Overkill bonus coins and opens her private room from Level 3 onward.", eager=False)}
+<h2 id="souls-order">Recommended Sin Soul buy order (50 coins each)</h2>
+<p>Swallowing a <a href="/characters/sin-souls/">Sin Soul</a> during exploration permanently expands your specialty drink and card pool, and buying duplicates upgrades that card's higher tiers. Follow this buy order for clean story clears and achievement runs:</p>
+<div class="scroll"><table>
+<thead><tr><th>Priority</th><th>Sin Soul</th><th>Drink &amp; Card Unlocked</th><th>Why Buy Here</th></tr></thead>
+<tbody>
+<tr><td><strong>1st</strong></td><td><strong>Greedy Soul I–IV</strong></td><td>Mammotreau → <a href="/cards/">Demon's Blessing</a></td><td>Core burst engine (×2 to ×5). Enables clean Level 3 Overkills and the <a href="/achievements/">99 ABV achievement</a>.</td></tr>
+<tr><td><strong>2nd</strong></td><td><strong>Prideful Soul I–IV</strong></td><td>Lucifabsinthe → <a href="/cards/">Heaven or Hell</a></td><td>Converts dangerous shots into Water (−3 ABV) for healing or 9 ABV Hellspirytus for finishers; essential in <a href="/endings/a-toast-to-hell/">99 Showdowns</a>.</td></tr>
+<tr><td><strong>3rd</strong></td><td><strong>Slothful Soul I–IV</strong></td><td>Belphemead → <a href="/cards/">Bell of Confusion</a></td><td>Forces Femme to drink two glasses (up to 100% success at Max). Pairs with Check to close rounds safely.</td></tr>
+<tr><td><strong>4th</strong></td><td><strong>Wrathful Soul I</strong></td><td>Satavodka → <a href="/cards/">Breakthrough</a></td><td>Breaks one glass and skips your own shot—your best emergency escape against high-ABV boards without burning Cool Off.</td></tr>
+<tr><td><strong>Story Key</strong></td><td><strong>Lustful Soul I</strong></td><td><a href="/drinks/#asmoretto">Asmoretto</a> → <a href="/cards/">Pukey Kiss</a></td><td>Appears right after your first Level 3+ Overkill room visit. Buy immediately to unlock the <a href="/goddess-fragment-true-ending/">Goddess Fragment</a>.</td></tr>
+<tr><td><strong>Late / Tank</strong></td><td><strong>Gluttonous &amp; Envious</strong></td><td>Beelzebourbon (Doping) &amp; Leviavit (Resetting Shot)</td><td>Strong sustain for Level 4–5 marathons; Envious requires unlocking 4 other House Specials first.</td></tr>
+</tbody></table></div>
+<h2 id="round-targets">All Level 1–5 Femme caps &amp; Overkill (+10) targets</h2>
+<p>Every value below matches the calculator above. On Strong difficulty, Femme's intoxication limit scales by exactly <strong>1.5×</strong> (and no ending or achievement requires Strong):</p>
+<div class="scroll"><table>
+<thead><tr><th>Stage</th><th>Straight Cap</th><th>Straight Overkill (+10)</th><th>Strong Cap (1.5×)</th><th>Strong Overkill (+10)</th></tr></thead>
+<tbody>{cap_rows}</tbody>
+</table></div>
+<h2 id="coin-budget">Turn-by-turn strategy &amp; coin budget by stage</h2>
+<ol>
+<li><strong>Levels 1–2 (build your deck):</strong> Spend 50 coins on Sin Souls before paying for extra drink rerolls. Use your <strong>free first Change</strong> every turn if all three bottles threaten your YOU limit, and always lead with <strong>Check</strong> before committing finishers.</li>
+<li><strong>Level 3 (prepare for room visit + stool split):</strong> Hold <strong>200–300 coins</strong> to reroll lethal <a href="/rules/">Femme's Deception rules</a> (especially <strong>Last Call</strong> and <strong>Demon's Decree</strong>). Hit one Overkill (+10) win to unlock Lustful Soul I, stop visiting Femme's room after Visit 1 or 2 unless targeting <a href="/endings/lussuria/">Lussuria</a>, and verify your <a href="/how-to-use-keys/#stool-choices">Level 3 stool choice</a> after Round 3.</li>
+<li><strong>Level 4 (108 / 138 / 168 on Straight):</strong> Always press <strong>View Hand</strong> before paying to swap rules. Save <strong>Cool Off</strong> strictly for emergencies (overusing it triggers <a href="/endings/self-pollution/">Self-Pollution</a>) and lean on <strong>Check + Demon's Blessing + Bell of Confusion</strong> to end rounds before Double/Triple rules snowball.</li>
+<li><strong>Level 5 (99 Showdowns in Hell):</strong> Prioritize survival over fast kills—keep your own meter under 10 via <strong>Heaven or Hell → Water</strong>, keep a 300-coin rule-reroll buffer, and only spend <strong>400 coins (+5 rounds)</strong> or <strong>800 coins (+10 rounds)</strong> once your Player Level and core cards are upgraded.</li>
+</ol>
+{fig_html("/assets/frames/showdown-bottles.webp", 959, 540, "In-game showdown bottles labeled 5, 1, and 1 ABV above the Pandemonium bar mat", "Check the three dealt ABV values first and use your free Change before spending coins or cards.", eager=False)}
+</article>"""
+    return page_shell(
+        title="Drunken Goddess Reflux Strategy & Overkill Calculator",
+        desc="Interactive Overkill, Astaquila and 99 ABV calculator for Drunken Goddess Reflux, plus Sin Soul buy order, coin budget and Level 1–5 strategy.",
+        rel_url="/strategy/",
+        body_cls="dgr-theme dgr-guide",
+        data_format="database",
+        main_html=main,
+        extra_head=style,
+        extra_script=script,
+    )
+
+
 def main() -> None:
     m = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     write_page("index.html", build_homepage(m))
@@ -1705,6 +1972,7 @@ def main() -> None:
     write_page("cards/index.html", build_cards_page())
     write_page("drinks/index.html", build_drinks_page())
     write_page("rules/index.html", build_rules_page())
+    write_page("strategy/index.html", build_strategy_page())
     write_page("beginner-guide/index.html", build_beginner_guide_page())
     write_page("achievements/index.html", build_achievements_page())
     write_page("notes/index.html", build_notes_page())

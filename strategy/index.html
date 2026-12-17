@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drunken Goddess Reflux Strategy &amp; Overkill Calculator</title>
+<meta name="description" content="Interactive Overkill, Astaquila and 99 ABV calculator for Drunken Goddess Reflux, plus Sin Soul buy order, coin budget and Level 1–5 strategy.">
+<link rel="canonical" href="https://drunken-goddess-reflux.com/strategy/">
+<meta name="theme-color" content="#100812">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/theme.css?v=20261210c">
+<script defer src="https://stats.megabonk.org/script.js" data-website-id="3aee5af9-550f-455b-a243-9a69765b480d"></script>
+<style>
+.calc-box{background:#1b0e1f;border:1px solid #6b3457;border-radius:12px;padding:1rem;margin:1rem 0}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:.75rem}
+.calc-field{display:flex;flex-direction:column;gap:.35rem;font-size:.9rem}
+.calc-field label{color:#f3c8e0;font-weight:600}
+.calc-field input,.calc-field select{width:100%;min-height:44px;color:#fff;background:#291329;border:1px solid #ab668d;border-radius:8px;padding:.55rem .7rem;font:inherit;box-sizing:border-box}
+.calc-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:.75rem;margin-top:1rem}
+.calc-card{background:#120815;border:1px solid #562947;border-radius:10px;padding:.85rem}
+.calc-card small{display:block;color:#ff8fbc;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:.74rem}
+.calc-val{display:block;font-size:1.35rem;font-weight:700;color:#69f3b1;margin:.2rem 0}
+.calc-card p{margin:0;font-size:.86rem;color:#ead9e8}
+.calc-card.warn .calc-val{color:#ff78a8}
+</style><meta property="og:image" content="https://drunken-goddess-reflux.com/assets/frames/overkill-bonus.webp">
+<script type="application/ld+json" data-reg="crumbs">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Drunken Goddess Reflux", "item": "https://drunken-goddess-reflux.com/"}, {"@type": "ListItem", "position": 2, "name": "Beginner", "item": "https://drunken-goddess-reflux.com/beginner-guide/"}, {"@type": "ListItem", "position": 3, "name": "Strategy & Overkill calculator", "item": "https://drunken-goddess-reflux.com/strategy/"}]}</script></head>
+<body class="dgr-theme dgr-guide" data-format="database">
+<header class="site-head">
+<div class="wrap head-inner">
+<a class="brand" href="/"><img src="/assets/logo-256.png" width="32" height="32" alt="" class="logo"><span class="brand-text"><span class="brand-title">Drunken Goddess Reflux</span><span class="brand-sub">Pandemonium Bar Notes</span></span></a>
+<nav class="desktop-nav" aria-label="Primary"><a href="/endings/">Endings</a><a href="/how-to-use-keys/">Keys</a><a href="/cards/">Cards</a><a href="/drinks/">Drinks</a><a href="/characters/">Characters</a><a href="/beginner-guide/">Beginner</a></nav>
+<details class="mobile-menu">
+<summary aria-label="Toggle navigation menu">Menu</summary>
+<nav class="mobile-links" aria-label="Mobile navigation"><a href="/endings/">Endings</a><a href="/how-to-use-keys/">Keys</a><a href="/cards/">Cards</a><a href="/drinks/">Drinks</a><a href="/characters/">Characters</a><a href="/beginner-guide/">Beginner</a></nav>
+</details>
+</div>
+</header>
+<main>
+<article class="prose wide">
+<nav class="crumbs" data-reg aria-label="Breadcrumb"><a href="/">Drunken Goddess Reflux</a> <span aria-hidden="true">›</span> <a href="/beginner-guide/">Beginner</a> <span aria-hidden="true">›</span> <span aria-current="page">Strategy &amp; Overkill calculator</span></nav><header class="article-head">
+<h1>Drunken Goddess Reflux Strategy &amp; Overkill Calculator</h1>
+<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-17 · Ver. 1.0.1</span><span class="badge b-true">Calculator &amp; Route</span></p>
+<div class="answer-box"><p><strong>Fastest winning blueprint:</strong> Always use your free first bottle <strong>Change</strong> when dealt bad numbers, buy <strong>Greedy Soul I</strong> (Demon's Blessing) and <strong>Prideful Soul I</strong> (Heaven or Hell) early, keep a <strong>200–300 coin reserve</strong> from Level 3 onward to reroll lethal <a href="/rules/">Femme's Deception rules</a>, and check your exact Overkill or Astaquila numbers below before picking a glass.</p><p><a href="#calculator">Overkill &amp; Astaquila calculator</a> · <a href="#souls-order">Sin Soul buy order</a> · <a href="#round-targets">Level 1–5 targets</a> · <a href="#coin-budget">Coin budget</a></p></div>
+</header>
+<h2 id="calculator" style="margin-top:.3em">Overkill, Astaquila &amp; 99 ABV calculator</h2>
+<p>Enter your current round and scoreboard values to check exact ABV needed for a normal win, a <strong>+10 Overkill</strong> win (required on Level 3+ for Femme's room), <strong>Demon's Blessing</strong> scaling, and whether you can survive an <strong>Astaquila</strong> shot.</p>
+<div class="calc-box">
+<div class="calc-grid">
+<div class="calc-field"><label for="calc-diff">Difficulty</label><select id="calc-diff"><option value="straight" selected>Straight (Normal)</option><option value="strong">Strong (1.5× Cap)</option></select></div>
+<div class="calc-field"><label for="calc-round">Level &amp; Round</label><select id="calc-round"><option value="L1R1">Level 1 · Round 1 (Straight 6 / Strong 9)</option><option value="L1R2">Level 1 · Round 2 (Straight 12 / Strong 18)</option><option value="L1R3">Level 1 · Round 3 (Silver Key) (Straight 18 / Strong 27)</option><option value="L2R1">Level 2 · Round 1 (Straight 36 / Strong 54)</option><option value="L2R2">Level 2 · Round 2 (Straight 42 / Strong 63)</option><option value="L2R3">Level 2 · Round 3 (Golden Key) (Straight 48 / Strong 72)</option><option value="L3R1">Level 3 · Round 1 (Room Eligible) (Straight 66 / Strong 99)</option><option value="L3R2">Level 3 · Round 2 (Room Eligible) (Straight 72 / Strong 108)</option><option value="L3R3" selected>Level 3 · Round 3 (Keys Return) (Straight 78 / Strong 117)</option><option value="L4R1">Level 4 · Round 1 (Straight 108 / Strong 162)</option><option value="L4R2">Level 4 · Round 2 (Straight 138 / Strong 207)</option><option value="L4R3">Level 4 · Round 3 (Final Glass) (Straight 168 / Strong 252)</option><option value="L5R99">Level 5 · Round 99 (A Toast to Hell) (Straight 258 / Strong 387)</option></select></div>
+<div class="calc-field"><label for="calc-fcur">Femme Current Meter</label><input id="calc-fcur" type="number" min="0" max="500" value="60"></div>
+<div class="calc-field"><label for="calc-ycur">YOU Current Meter</label><input id="calc-ycur" type="number" min="0" max="200" value="10"></div>
+<div class="calc-field"><label for="calc-ymax">YOU Max Limit</label><input id="calc-ymax" type="number" min="1" max="200" value="24"></div>
+<div class="calc-field"><label for="calc-abv">Glass Base ABV</label><input id="calc-abv" type="number" min="1" max="99" value="5"></div>
+<div class="calc-field"><label for="calc-mult">Demon's Blessing Stack</label><select id="calc-mult"><option value="1">None (×1)</option><option value="2">Lv.1 (×2)</option><option value="3">Lv.2 (×3)</option><option value="4">Lv.3 (×4)</option><option value="5" selected>Max Lv.4 (×5)</option><option value="25">Two Max Cards (×25 → cap 99)</option></select></div>
+</div>
+<div class="calc-out" role="status" aria-live="polite">
+<div class="calc-card"><small>Normal Win Needed</small><span id="out-win" class="calc-val">18 ABV</span><p id="out-win-note">Femme cap 78 (exact hit wins). Current: 60/78.</p></div>
+<div class="calc-card"><small>Overkill (+10) Needed</small><span id="out-ok" class="calc-val">28 ABV</span><p id="out-ok-note">Overkill threshold 88 (+10 over cap). Opens Femme's room.</p></div>
+<div class="calc-card"><small>Boosted Glass Output</small><span id="out-glass" class="calc-val">25 ABV</span><p id="out-glass-note">Normal win (misses Overkill by 3)</p></div>
+<div id="card-asta" class="calc-card warn"><small>Astaquila Check</small><span id="out-asta" class="calc-val">30 ABV · Lethal</span><p id="out-asta-note">YOU has 14 room (10/24). Exact cap hits lose, so glass must be strictly under 14.</p></div>
+</div>
+</div>
+<figure class="guide-fig"><img src="/assets/frames/overkill-bonus.webp" width="959" height="540" loading="lazy" alt="In-game Overkill Bonus screen with Femme at 121/78 intoxication and 687 coins on the bar scoreboard"><figcaption>Hitting +10 or more over Femme&#x27;s cap awards Overkill bonus coins and opens her private room from Level 3 onward.</figcaption></figure>
+<h2 id="souls-order">Recommended Sin Soul buy order (50 coins each)</h2>
+<p>Swallowing a <a href="/characters/sin-souls/">Sin Soul</a> during exploration permanently expands your specialty drink and card pool, and buying duplicates upgrades that card's higher tiers. Follow this buy order for clean story clears and achievement runs:</p>
+<div class="scroll"><table>
+<thead><tr><th>Priority</th><th>Sin Soul</th><th>Drink &amp; Card Unlocked</th><th>Why Buy Here</th></tr></thead>
+<tbody>
+<tr><td><strong>1st</strong></td><td><strong>Greedy Soul I–IV</strong></td><td>Mammotreau → <a href="/cards/">Demon's Blessing</a></td><td>Core burst engine (×2 to ×5). Enables clean Level 3 Overkills and the <a href="/achievements/">99 ABV achievement</a>.</td></tr>
+<tr><td><strong>2nd</strong></td><td><strong>Prideful Soul I–IV</strong></td><td>Lucifabsinthe → <a href="/cards/">Heaven or Hell</a></td><td>Converts dangerous shots into Water (−3 ABV) for healing or 9 ABV Hellspirytus for finishers; essential in <a href="/endings/a-toast-to-hell/">99 Showdowns</a>.</td></tr>
+<tr><td><strong>3rd</strong></td><td><strong>Slothful Soul I–IV</strong></td><td>Belphemead → <a href="/cards/">Bell of Confusion</a></td><td>Forces Femme to drink two glasses (up to 100% success at Max). Pairs with Check to close rounds safely.</td></tr>
+<tr><td><strong>4th</strong></td><td><strong>Wrathful Soul I</strong></td><td>Satavodka → <a href="/cards/">Breakthrough</a></td><td>Breaks one glass and skips your own shot—your best emergency escape against high-ABV boards without burning Cool Off.</td></tr>
+<tr><td><strong>Story Key</strong></td><td><strong>Lustful Soul I</strong></td><td><a href="/drinks/#asmoretto">Asmoretto</a> → <a href="/cards/">Pukey Kiss</a></td><td>Appears right after your first Level 3+ Overkill room visit. Buy immediately to unlock the <a href="/goddess-fragment-true-ending/">Goddess Fragment</a>.</td></tr>
+<tr><td><strong>Late / Tank</strong></td><td><strong>Gluttonous &amp; Envious</strong></td><td>Beelzebourbon (Doping) &amp; Leviavit (Resetting Shot)</td><td>Strong sustain for Level 4–5 marathons; Envious requires unlocking 4 other House Specials first.</td></tr>
+</tbody></table></div>
+<h2 id="round-targets">All Level 1–5 Femme caps &amp; Overkill (+10) targets</h2>
+<p>Every value below matches the calculator above. On Strong difficulty, Femme's intoxication limit scales by exactly <strong>1.5×</strong> (and no ending or achievement requires Strong):</p>
+<div class="scroll"><table>
+<thead><tr><th>Stage</th><th>Straight Cap</th><th>Straight Overkill (+10)</th><th>Strong Cap (1.5×)</th><th>Strong Overkill (+10)</th></tr></thead>
+<tbody><tr><td><strong>Level 1 · Round 1</strong></td><td>6</td><td>16</td><td>9</td><td>19</td></tr><tr><td><strong>Level 1 · Round 2</strong></td><td>12</td><td>22</td><td>18</td><td>28</td></tr><tr><td><strong>Level 1 · Round 3 (Silver Key)</strong></td><td>18</td><td>28</td><td>27</td><td>37</td></tr><tr><td><strong>Level 2 · Round 1</strong></td><td>36</td><td>46</td><td>54</td><td>64</td></tr><tr><td><strong>Level 2 · Round 2</strong></td><td>42</td><td>52</td><td>63</td><td>73</td></tr><tr><td><strong>Level 2 · Round 3 (Golden Key)</strong></td><td>48</td><td>58</td><td>72</td><td>82</td></tr><tr><td><strong>Level 3 · Round 1 (Room Eligible)</strong></td><td>66</td><td>76</td><td>99</td><td>109</td></tr><tr><td><strong>Level 3 · Round 2 (Room Eligible)</strong></td><td>72</td><td>82</td><td>108</td><td>118</td></tr><tr><td><strong>Level 3 · Round 3 (Keys Return)</strong></td><td>78</td><td>88</td><td>117</td><td>127</td></tr><tr><td><strong>Level 4 · Round 1</strong></td><td>108</td><td>118</td><td>162</td><td>172</td></tr><tr><td><strong>Level 4 · Round 2</strong></td><td>138</td><td>148</td><td>207</td><td>217</td></tr><tr><td><strong>Level 4 · Round 3 (Final Glass)</strong></td><td>168</td><td>178</td><td>252</td><td>262</td></tr><tr><td><strong>Level 5 · Round 99 (A Toast to Hell)</strong></td><td>258</td><td>268</td><td>387</td><td>397</td></tr></tbody>
+</table></div>
+<h2 id="coin-budget">Turn-by-turn strategy &amp; coin budget by stage</h2>
+<ol>
+<li><strong>Levels 1–2 (build your deck):</strong> Spend 50 coins on Sin Souls before paying for extra drink rerolls. Use your <strong>free first Change</strong> every turn if all three bottles threaten your YOU limit, and always lead with <strong>Check</strong> before committing finishers.</li>
+<li><strong>Level 3 (prepare for room visit + stool split):</strong> Hold <strong>200–300 coins</strong> to reroll lethal <a href="/rules/">Femme's Deception rules</a> (especially <strong>Last Call</strong> and <strong>Demon's Decree</strong>). Hit one Overkill (+10) win to unlock Lustful Soul I, stop visiting Femme's room after Visit 1 or 2 unless targeting <a href="/endings/lussuria/">Lussuria</a>, and verify your <a href="/how-to-use-keys/#stool-choices">Level 3 stool choice</a> after Round 3.</li>
+<li><strong>Level 4 (108 / 138 / 168 on Straight):</strong> Always press <strong>View Hand</strong> before paying to swap rules. Save <strong>Cool Off</strong> strictly for emergencies (overusing it triggers <a href="/endings/self-pollution/">Self-Pollution</a>) and lean on <strong>Check + Demon's Blessing + Bell of Confusion</strong> to end rounds before Double/Triple rules snowball.</li>
+<li><strong>Level 5 (99 Showdowns in Hell):</strong> Prioritize survival over fast kills—keep your own meter under 10 via <strong>Heaven or Hell → Water</strong>, keep a 300-coin rule-reroll buffer, and only spend <strong>400 coins (+5 rounds)</strong> or <strong>800 coins (+10 rounds)</strong> once your Player Level and core cards are upgraded.</li>
+</ol>
+<figure class="guide-fig"><img src="/assets/frames/showdown-bottles.webp" width="959" height="540" loading="lazy" alt="In-game showdown bottles labeled 5, 1, and 1 ABV above the Pandemonium bar mat"><figcaption>Check the three dealt ABV values first and use your free Change before spending coins or cards.</figcaption></figure>
+<section class="related-tasks" data-reg aria-label="Related guides"><h2>Related guides</h2><div class="related-links"><a href="/beginner-guide/">Beginner guide &amp; rules <span aria-hidden="true">→</span></a><a href="/notes/">Notes &amp; paintings <span aria-hidden="true">→</span></a><a href="/rules/">All 16 match rules <span aria-hidden="true">→</span></a><a href="/cards/">Cards &amp; levels <span aria-hidden="true">→</span></a><a href="/">Drunken Goddess Reflux guide home <span aria-hidden="true">→</span></a></div></section></article>
+</main>
+<footer class="site-footer" data-reg><div class="wrap footer-grid"><div class="footer-brand"><a href="/"><strong>Drunken Goddess Reflux Guide</strong></a><p>Keys, cards, drinks, achievements and all 11 endings for Drunken Goddess Reflux.</p><p>Unofficial fan handbook. Not affiliated with WHO YOU or Alliance Arts.</p></div><div class="footer-col"><h2>Endings &amp; key routes</h2><a href="/endings/">All 11 endings</a><a href="/endings/goddess-regained/">Goddess Regained</a><a href="/endings/riveder-le-stelle/">Riveder le Stelle</a><a href="/how-to-use-keys/">How to use the keys</a><a href="/goddess-fragment-true-ending/">Goddess Fragment &amp; true ending</a></div><div class="footer-col"><h2>Cards, drinks &amp; cast</h2><a href="/cards/">Cards &amp; levels</a><a href="/drinks/">All 12 drinks &amp; ABV</a><a href="/characters/">Characters</a><a href="/characters/femme-soule/">Femme Soule</a><a href="/characters/sin-souls/">Sin Souls &amp; drinks</a><a href="/characters/cursed-souls/">Cursed Souls</a></div><div class="footer-col"><h2>Guides, rules &amp; platforms</h2><a href="/strategy/">Strategy &amp; Overkill calculator</a><a href="/beginner-guide/">Beginner guide &amp; rules</a><a href="/notes/">Notes &amp; paintings</a><a href="/achievements/">All 35 achievements</a><a href="/platforms/">Platforms &amp; Demo status</a><a href="/rules/">All 16 match rules</a></div><div class="footer-col"><h2>Recently updated</h2><a href="/how-to-use-keys/">How to use the keys</a><a href="/drinks/">All 12 drinks &amp; ABV</a><a href="/strategy/">Strategy &amp; Overkill calculator</a><p class="footer-version">Patch checked 2026-12-17 · Ver. 1.0.1 (Steam PC)</p></div><div class="footer-col"><h2>Official links</h2><a href="https://store.steampowered.com/app/4150720/Drunken_Goddess_Reflux/" rel="noopener">Drunken Goddess Reflux on Steam</a></div></div><nav class="footer-info" aria-label="Site information"><div class="wrap"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></div></nav></footer>
+<script>
+(function(){
+  var CAPS = {"L1R1": {"label": "Level 1 · Round 1", "level": 1, "straight": 6, "strong": 9}, "L1R2": {"label": "Level 1 · Round 2", "level": 1, "straight": 12, "strong": 18}, "L1R3": {"label": "Level 1 · Round 3 (Silver Key)", "level": 1, "straight": 18, "strong": 27}, "L2R1": {"label": "Level 2 · Round 1", "level": 2, "straight": 36, "strong": 54}, "L2R2": {"label": "Level 2 · Round 2", "level": 2, "straight": 42, "strong": 63}, "L2R3": {"label": "Level 2 · Round 3 (Golden Key)", "level": 2, "straight": 48, "strong": 72}, "L3R1": {"label": "Level 3 · Round 1 (Room Eligible)", "level": 3, "straight": 66, "strong": 99}, "L3R2": {"label": "Level 3 · Round 2 (Room Eligible)", "level": 3, "straight": 72, "strong": 108}, "L3R3": {"label": "Level 3 · Round 3 (Keys Return)", "level": 3, "straight": 78, "strong": 117}, "L4R1": {"label": "Level 4 · Round 1", "level": 4, "straight": 108, "strong": 162}, "L4R2": {"label": "Level 4 · Round 2", "level": 4, "straight": 138, "strong": 207}, "L4R3": {"label": "Level 4 · Round 3 (Final Glass)", "level": 4, "straight": 168, "strong": 252}, "L5R99": {"label": "Level 5 · Round 99 (A Toast to Hell)", "level": 5, "straight": 258, "strong": 387}};
+  var elDiff = document.getElementById('calc-diff');
+  var elRound = document.getElementById('calc-round');
+  var elFcur = document.getElementById('calc-fcur');
+  var elYcur = document.getElementById('calc-ycur');
+  var elYmax = document.getElementById('calc-ymax');
+  var elAbv = document.getElementById('calc-abv');
+  var elMult = document.getElementById('calc-mult');
+  var outWin = document.getElementById('out-win');
+  var outWinNote = document.getElementById('out-win-note');
+  var outOk = document.getElementById('out-ok');
+  var outOkNote = document.getElementById('out-ok-note');
+  var outGlass = document.getElementById('out-glass');
+  var outGlassNote = document.getElementById('out-glass-note');
+  var outAsta = document.getElementById('out-asta');
+  var outAstaNote = document.getElementById('out-asta-note');
+  var cardAsta = document.getElementById('card-asta');
+
+  function num(el, fallback){
+    var v = parseInt(el.value, 10);
+    return isNaN(v) ? fallback : Math.max(0, v);
+  }
+
+  function recalc(){
+    var diff = elDiff.value === 'strong' ? 'strong' : 'straight';
+    var info = CAPS[elRound.value] || CAPS.L3R3;
+    var fMax = info[diff];
+    var fCur = num(elFcur, 0);
+    var yCur = num(elYcur, 0);
+    var yMax = Math.max(1, num(elYmax, 24));
+    var baseAbv = num(elAbv, 5);
+    var mult = Math.max(1, parseInt(elMult.value, 10) || 1);
+
+    var winNeed = Math.max(0, fMax - fCur);
+    var okNeed = Math.max(0, (fMax + 10) - fCur);
+    var boosted = Math.min(99, baseAbv * mult);
+
+    outWin.textContent = winNeed + ' ABV';
+    outWinNote.textContent = 'Femme cap ' + fMax + ' (exact hit wins). Current: ' + fCur + '/' + fMax + '.';
+
+    outOk.textContent = okNeed + ' ABV';
+    outOkNote.textContent = 'Overkill threshold ' + (fMax + 10) + ' (+10 over cap).' + (info.level >= 3 ? ' Opens Femme\'s room.' : ' Bonus coins (room requires Level 3+).');
+
+    outGlass.textContent = boosted + ' ABV';
+    var gStatus = [];
+    if(boosted >= 99) gStatus.push('Hits 99 ABV achievement cap');
+    if(boosted >= okNeed && okNeed > 0) gStatus.push('Clears Overkill (+10)');
+    else if(boosted >= winNeed && winNeed > 0) gStatus.push('Normal win (misses Overkill by ' + (okNeed - boosted) + ')');
+    else if(winNeed > 0) gStatus.push('Short of normal win by ' + (winNeed - boosted));
+    outGlassNote.textContent = gStatus.length ? gStatus.join(' · ') : 'Femme is already at or above cap.';
+
+    var roomLeft = Math.max(0, yMax - yCur);
+    var halfThresh = Math.ceil(fMax * 0.5);
+    if(info.level < 3){
+      outAsta.textContent = 'Locked (Lv 1–2)';
+      outAstaNote.textContent = 'Astaquila rule requires Level 3+, the Goddess Fragment, and Femme at 50%+ cap.';
+      cardAsta.className = 'calc-card';
+    } else if(fCur < halfThresh){
+      outAsta.textContent = 'Below 50% cap';
+      outAstaNote.textContent = 'Needs Femme at ' + halfThresh + '+ (' + fCur + '/' + fMax + ' now) plus the Goddess Fragment.';
+      cardAsta.className = 'calc-card';
+    } else {
+      var lo = Math.floor(fCur / 2);
+      var hi = Math.ceil(fCur / 2);
+      var abvTxt = lo === hi ? (lo + ' ABV') : (lo + '–' + hi + ' ABV');
+      var safe = (yCur + hi) < yMax;
+      outAsta.textContent = abvTxt + (safe ? ' · Safe' : ' · Lethal');
+      outAstaNote.textContent = 'YOU has ' + roomLeft + ' room (' + yCur + '/' + yMax + '). Exact cap hits lose, so glass must be strictly under ' + roomLeft + '.';
+      cardAsta.className = safe ? 'calc-card' : 'calc-card warn';
+    }
+  }
+
+  [elDiff, elRound, elFcur, elYcur, elYmax, elAbv, elMult].forEach(function(el){
+    if(el){ el.addEventListener('input', recalc); el.addEventListener('change', recalc); }
+  });
+  recalc();
+})();
+</script>
+<script data-cfasync="false" src="https://bicea.org/14/b8940daf656b3f436e3418170619860f"></script>
+</body>
+</html>
