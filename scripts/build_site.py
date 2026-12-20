@@ -191,7 +191,7 @@ def build_homepage(m: dict) -> str:
 <li>Steam PC · Ver. 1.0.1</li>
 <li>$4.99</li>
 <li>Released 2026-12-08</li>
-<li>11 Endings · 12 Cards · 16 Rules · Calculator</li>
+<li>11 Endings · 12 Cards · 15 Rules · Calculator</li>
 <li class="live">Updated 2026-12-17</li>
 </ul>
 <div class="dgr-actions">
@@ -461,7 +461,7 @@ def build_cards_page() -> str:
 <p>Plan around the lower cap for the rest of the run. <a href="https://gaming.stackexchange.com/questions/421940/does-cool-offs-reduced-max-intoxication-persist-after-the-round-ends">Players report</a> that it carries into the next round and resets on New Game. The exact reset point is disputed, so check the second number on your YOU meter before spending another card.</p>
 <p>At <strong>14/16</strong>, a Level 1 Cool Off takes you to <strong>6/13</strong>. That leaves 7 points of room instead of 2. You gained 5 points of breathing room because the card also took 3 off your limit. If you can already take the next shot safely, save the card.</p>
 <h2 id="view-hand">Check your cards before accepting Femme’s Deception</h2>
-<p>After every three glasses Femme drinks, she proposes a rule from her <a href="/rules/">16 Femme’s Deception rules</a>. <strong>Double</strong> doubles both ABV and coins. If the extra ABV puts you at risk, you can spend coins to change the rule. Select <strong>View Hand</strong> before you decide. Look for Check to inspect a glass or Breakthrough to skip your drink. Since version 1.0.1, you can also pause while a Drunken Deception card is active.</p>
+<p>After every three glasses Femme drinks, she proposes a rule from her <a href="/rules/">15 Femme’s Deception rules</a>. <strong>Double</strong> doubles both ABV and coins. If the extra ABV puts you at risk, you can spend coins to change the rule. Select <strong>View Hand</strong> before you decide. Look for Check to inspect a glass or Breakthrough to skip your drink. Since version 1.0.1, you can also pause while a Drunken Deception card is active.</p>
 <h2 id="combos">Best cards and winning combos</h2>
 <p>Focus coin upgrades and bottle choices around four high-impact synergies depending on whether you need fast Overkills or safe survival:</p>
 <ul>
@@ -592,7 +592,7 @@ def build_characters_hub() -> str:
 <div class="scroll"><table>
 <thead><tr><th>Character</th><th>Role</th><th>Unlock or gameplay effect</th></tr></thead>
 <tbody>
-<tr><td><a href="/characters/femme-soule/"><strong>Femme Soule</strong></a></td><td>Demon of alcohol, hostess of Pandemonium (CV: Nanahira)</td><td>Main opponent. Pours shots, holds keys in Level 3, rotates <a href="/rules/">16 match rules</a>, and unlocks Lussuria via <a href="/characters/femme-soule/#room-scenes">room visits</a>.</td></tr>
+<tr><td><a href="/characters/femme-soule/"><strong>Femme Soule</strong></a></td><td>Demon of alcohol, hostess of Pandemonium (CV: Nanahira)</td><td>Main opponent. Pours shots, holds keys in Level 3, rotates <a href="/rules/">15 match rules</a>, and unlocks Lussuria via <a href="/characters/femme-soule/#room-scenes">room visits</a>.</td></tr>
 <tr><td><strong>Wandering soul (you)</strong></td><td>Unnamed protagonist (no official character name)</td><td>Playable human patron trapped in Pandemonium bar throughout every showdown.</td></tr>
 <tr><td><a href="/characters/sin-souls/"><strong>Sin Souls (7)</strong></a></td><td>Pride, Sloth, Lust, Wrath, Greed, Envy, Gluttony</td><td>Each Sin Soul unlocks one specialty drink and its tied showdown card.</td></tr>
 <tr><td><a href="/characters/cursed-souls/"><strong>Cursed Souls (3)</strong></a></td><td>Souls found at the restroom mirror</td><td>Decide whether opening the door gives Cocytus or Riveder le Stelle.</td></tr>
@@ -623,12 +623,12 @@ def build_femme_page() -> str:
 <header class="article-head">
 <h1>Femme Soule</h1>
 <p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-17 · Ver. 1.0.1</span><span class="badge b-true">Main Antagonist</span></p>
-<div class="answer-box"><p><strong>Femme Soule</strong> (voiced by <strong>Nanahira</strong>) is the demon bartender of Pandemonium and your opponent in every showdown. She manages the bar stool key prompts, rotates <a href="/rules/">16 Femme's Deception rules</a>, absorbs redirected intoxication from Pukey Kiss, and governs the private room scenes and Lussuria ending.</p><p><a href="#room-scenes">Room scenes &amp; NSFW check</a> · <a href="#voice">Voice actor &amp; credits</a> · <a href="#origin">Name meaning</a></p></div>
+<div class="answer-box"><p><strong>Femme Soule</strong> (voiced by <strong>Nanahira</strong>) is the demon bartender of Pandemonium and your opponent in every showdown. She manages the bar stool key prompts, rotates <a href="/rules/">15 Femme's Deception rules</a>, absorbs redirected intoxication from Pukey Kiss, and governs the private room scenes and Lussuria ending.</p><p><a href="#room-scenes">Room scenes &amp; NSFW check</a> · <a href="#voice">Voice actor &amp; credits</a> · <a href="#origin">Name meaning</a></p></div>
 </header>
 <h2>What matters for gameplay</h2>
 <ul>
 <li><strong>Keys in Level 3:</strong> She swallows the Silver and Golden keys entering Level 3 and returns them after your third Level 3 win. Spend them at her stool via the <a href="/how-to-use-keys/">keys guide</a>.</li>
-<li><strong>Femme's Deception rules:</strong> Every three glasses she drinks, she rolls a new match rule (see <a href="/rules/">all 16 rules &amp; reroll costs</a>).</li>
+<li><strong>Femme's Deception rules:</strong> Every three glasses she drinks, she rolls a new match rule (see <a href="/rules/">all 15 rules &amp; reroll costs</a>).</li>
 <li><strong>Pukey Kiss &amp; Goddess Fragment:</strong> Redirecting intoxication onto her with <a href="/cards/">Pukey Kiss</a> and winning the match unlocks the <a href="/goddess-fragment-true-ending/">Goddess Fragment</a>.</li>
 <li><strong>Lussuria ending:</strong> Beating her by Overkill and visiting her room three times triggers <a href="/endings/lussuria/">Lussuria</a>.</li>
 </ul>
@@ -1050,7 +1050,7 @@ def build_trust_and_404() -> None:
 <ul>
 <li><a href="/endings/">All 11 endings</a> — filterable index plus individual route pages.</li>
 <li><a href="/how-to-use-keys/">Keys</a> and <a href="/goddess-fragment-true-ending/">Goddess Fragment true ending</a> progression.</li>
-<li><a href="/cards/">All 12 cards</a>, <a href="/drinks/">all 12 drinks with ABV</a>, and <a href="/rules/">all 16 Femme's Deception rules</a>.</li>
+<li><a href="/cards/">All 12 cards</a>, <a href="/drinks/">all 12 drinks with ABV</a>, and <a href="/rules/">all 15 Femme's Deception rules</a>.</li>
 <li><a href="/beginner-guide/">Beginner guide</a>, <a href="/strategy/">strategy &amp; Overkill calculator</a>, <a href="/notes/">all 17 bar book notes</a>, <a href="/achievements/">all 35 achievements</a>, and <a href="/platforms/">platforms &amp; demo status</a>.</li>
 <li><a href="/characters/">Characters</a>, <a href="/characters/sin-souls/">Sin Souls</a>, and <a href="/characters/cursed-souls/">Cursed Souls</a>.</li>
 </ul>
@@ -1321,7 +1321,7 @@ def build_beginner_guide_page() -> str:
 <li><strong>Straight (Normal) vs Strong (Hard):</strong> Strong increases Femme's intoxication cap by <strong>1.5×</strong> (for example, Level 3 Round 3 rises from 78 to 117 and Round 99 rises from 258 to 387) and raises the required intoxication to play Drunken Deception cards. <strong>No ending or Steam achievement requires Strong</strong>, so clear story routes and achievements on Straight first.</li>
 <li><strong>Keys swallowed in Level 3:</strong> Femme swallowing both keys at the start of Level 3 is scripted, not a bug. Win three rounds on Level 3 to get both keys back.</li>
 <li><strong>Save backup before extreme stunts:</strong> Before deliberately drinking a 99 ABV glass or testing death states for achievements, copy your <code>*.sav</code> files (see below) so an autosave on collapse cannot trap your active run.</li>
-<li><strong>Watch Femme's rule changes:</strong> Every three glasses she drinks, she introduces one of <a href="/rules/">16 Femme's Deception rules</a>. Keep 200–300 coins ready on Levels 3–4 to swap lethal rules like Last Call or Demon's Decree.</li>
+<li><strong>Watch Femme's rule changes:</strong> Every three glasses she drinks, she introduces one of <a href="/rules/">15 Femme's Deception rules</a>. Keep 200–300 coins ready on Levels 3–4 to swap lethal rules like Last Call or Demon's Decree.</li>
 </ul>
 <h2 id="save">Story Levels, length &amp; how to save</h2>
 <ul>
@@ -1686,7 +1686,6 @@ def build_rules_page() -> str:
         ("Trick Tax", "card", "Cards", "Levels 2–5", "Requires coins each time you play a Drunken Deception card.", "200 coins"),
         ("Limit", "card", "Cards", "Levels 3–5", "Restricts you to playing only one random type of Drunken Deception card that turn.", "200 coins"),
         ("Hangover", "card", "Cards", "Levels 4–5", "Turns a random card in your hand into a Bad Buzz card (unlocks the Bad Buzz achievement).", "200 coins"),
-        ("Prohibition", "card", "Cards", "Higher Levels", "Temporarily locks random Drunken Deception cards in your hand so they cannot be played that turn.", "200–300 coins"),
         ("Demon's Decree", "match", "Match", "Levels 3–5", "Reverses alcohol on Femme: positive ABV lowers her meter while Water (−3 ABV) raises it.", "200 coins"),
         ("Last Call", "match", "Match", "Levels 3–5", "Femme can only be defeated by an Overkill (+10); non-Overkill wins reset her meter to Max −6.", "300 coins"),
         ("Femme's Blessing", "match", "Match", "Levels 4–5", "Unless you drink a glass stronger than Femme's, your own Max Intoxication drops by 10.", "300 coins"),
@@ -1728,32 +1727,33 @@ def build_rules_page() -> str:
 """
     main = f"""<article class="prose wide">
 <header class="article-head">
-<h1>All 16 Femme's Deception Rules in Drunken Goddess Reflux</h1>
-<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-15 · Ver. 1.0.1</span><span class="badge b-bad">16 Rules</span></p>
-<div class="answer-box"><p><strong>How Femme's Deception works:</strong> After every <strong>three glasses</strong> Femme drinks, she rolls a rule from the 16-rule pool below. Always click <strong>View Hand</strong> first, then pay 50–300 coins to reroll lethal modifiers like <strong>Last Call</strong>, <strong>Demon's Decree</strong>, or <strong>Femme's Blessing</strong>.</p><p><a href="#reroll">Which rules to reroll</a> · <a href="#pairings">Double rules &amp; counters</a></p></div>
+<h1>All 15 Femme's Deception Rules in Drunken Goddess Reflux</h1>
+<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-20 · Ver. 1.0.1</span><span class="badge b-bad">15 Rules</span></p>
+<div class="answer-box"><p><strong>How Femme's Deception works:</strong> After every <strong>three glasses</strong> Femme drinks, she rolls a rule from the 15-rule pool below. Always click <strong>View Hand</strong> first, then pay 50–300 coins to reroll lethal modifiers like <strong>Last Call</strong>, <strong>Demon's Decree</strong>, or <strong>Femme's Blessing</strong>.</p><p><a href="#reroll">Which rules to reroll</a> · <a href="#pairings">Double rules &amp; counters</a></p></div>
 </header>
-<h2 style="margin-top:.3em">All 16 Femme's Deception rules</h2>
+<h2 style="margin-top:.3em">All 15 Femme's Deception rules</h2>
 <div class="filter-bar" role="search">
 <label for="rule-search" class="note" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Filter rules</label>
 <input id="rule-search" class="filter-input" type="search" placeholder="Filter by rule name, level (e.g. Level 4) or effect..." autocomplete="off">
 <div class="filter-pills" role="group" aria-label="Filter by rule category">
-<button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All (16)</button>
+<button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All (15)</button>
 <button type="button" class="filter-btn" data-filter="drink" aria-pressed="false">Drinks (5)</button>
-<button type="button" class="filter-btn" data-filter="card" aria-pressed="false">Cards (6)</button>
+<button type="button" class="filter-btn" data-filter="card" aria-pressed="false">Cards (5)</button>
 <button type="button" class="filter-btn" data-filter="match" aria-pressed="false">Match (5)</button>
 </div>
-<span id="rule-count" class="filter-count">16 / 16 rules</span>
+<span id="rule-count" class="filter-count">15 / 15 rules</span>
 </div>
 <div class="scroll"><table id="rules-table">
 <thead><tr><th>Rule</th><th>Category</th><th>Levels</th><th>Effect</th><th>Reroll Cost</th></tr></thead>
 <tbody>{tr_html}</tbody>
 </table></div>
+<p class="note"><strong>Note on Prohibition:</strong> Some databases also list a 16th card rule named <strong>Prohibition</strong> (locking random cards in your hand for the turn). Because the official rule count is <strong>15</strong> and Prohibition currently lacks confirmed in-match level and reroll-cost data in Ver. 1.0.1, it is omitted from the 15-rule table above.</p>
 {fig_html("/assets/frames/showdown-bottles.webp", 959, 540, "In-game showdown table showing three liquor bottles above the bar scoreboard before a rule roll", "Bottle rules such as Water Chaser, Armageddon, and Sudden Death replace the active drink pool.", eager=False)}
 <h2 id="reroll">Which rules to reroll with coins</h2>
 <p>Keep a buffer of <strong>200–350 coins</strong> entering Levels 3–5 so you are never forced into a run-ending modifier. Always press <strong>View Hand</strong> before paying to swap:</p>
 <ul>
 <li><strong>Reroll immediately (highest danger):</strong> <strong>Last Call</strong> (300 coins — resets Femme to Max −6 if you miss Overkill), <strong>Femme's Blessing</strong> (300 coins — cuts your max limit by 10 unless you out-drink her), and <strong>Demon's Decree</strong> (200 coins — positive ABV heals Femme instead of hurting her).</li>
-<li><strong>Reroll if your hand depends on combos:</strong> <strong>Brain Fog</strong> (+20 required intoxication locks out upgraded cards), <strong>Limit</strong> (one card type per turn), and <strong>Prohibition</strong> (locks random cards).</li>
+<li><strong>Reroll if your hand depends on combos:</strong> <strong>Brain Fog</strong> (+20 required intoxication locks out upgraded cards), <strong>Trick Tax</strong> (charges coins per card), and <strong>Limit</strong> (one card type per turn).</li>
 <li><strong>Usually keep:</strong> <strong>Water Chaser</strong> (cheap −3 ABV healing), <strong>Double</strong> (fast coins when you hold Check or Breakthrough), <strong>Astaquila</strong> (needed for the <a href="/achievements/">Astaquila achievement</a> if you can survive the ABV — see <a href="/drinks/#astaquila">Astaquila math</a>), and <strong>Hangover</strong> once if you still need the <strong>Bad Buzz</strong> achievement.</li>
 </ul>
 <h2 id="pairings">Double rules and late-game counters</h2>
@@ -1766,8 +1766,8 @@ def build_rules_page() -> str:
 {fig_html("/assets/frames/overkill-bonus.webp", 959, 540, "In-game Overkill Bonus screen showing Femme Soule at 121/78 intoxication during a high-stakes showdown", "Under Last Call, clearing the +10 Overkill threshold is mandatory to close out the round.", eager=False)}
 </article>"""
     return page_shell(
-        title="Drunken Goddess Reflux Rules: All 16 Femme's Deceptions",
-        desc="All 16 Femme's Deception rules in Drunken Goddess Reflux with level availability, coin reroll costs, card effects and which rules to skip.",
+        title="Drunken Goddess Reflux Rules: All 15 Femme's Deceptions",
+        desc="All 15 confirmed Femme's Deception rules in Drunken Goddess Reflux with level availability, coin reroll costs, card effects and which rules to skip.",
         rel_url="/rules/",
         body_cls="dgr-theme dgr-guide",
         data_format="database",

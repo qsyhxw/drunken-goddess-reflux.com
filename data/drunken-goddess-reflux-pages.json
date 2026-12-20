@@ -117,7 +117,7 @@
       "blurb": "Calculate Overkill +10, Astaquila survival, 99 ABV math and Sin Soul buy order."
     },
     {
-      "label": "All 16 match rules",
+      "label": "All 15 match rules",
       "href": "/rules/",
       "img": "/assets/frames/ending-behold-hell.webp",
       "alt": "Femme Soule holding a blue soul flame in Pandemonium before a rule change",
@@ -147,8 +147,8 @@
     },
     {
       "date": "2026-12-15",
-      "text": "Added the searchable database of all 16 Femme's Deception match rules with coin reroll costs, plus 99 Showdowns skip costs, Close Hell vs Keep Toasting comparison and Steam Points Shop status.",
-      "label": "Browse all 16 rules",
+      "text": "Added the searchable database of all 15 Femme's Deception match rules with coin reroll costs, plus 99 Showdowns skip costs, Close Hell vs Keep Toasting comparison and Steam Points Shop status.",
+      "label": "Browse all 15 rules",
       "href": "/rules/"
     },
     {
@@ -210,11 +210,11 @@
     },
     {
       "label": "Cards, Drinks, Rules & Characters",
-      "text": "Showdown deck effects, 12 drinks with ABV, 16 Femme's Deception rules and Pandemonium regulars.",
+      "text": "Showdown deck effects, 12 drinks with ABV, 15 Femme's Deception rules and Pandemonium regulars.",
       "items": [
         ["/cards/", "All 12 cards database", "Effects, drinks, combos and Level 1–Max values"],
         ["/drinks/", "All 12 drinks & ABV", "Base pool, 7 House Specials & special rules"],
-        ["/rules/", "All 16 Femme's Deception rules", "Trigger levels, reroll coin costs & counters"],
+        ["/rules/", "All 15 Femme's Deception rules", "Trigger levels, reroll coin costs & counters"],
         ["/characters/", "Characters overview", "Femme, souls, Black bunny and patrons"],
         ["/characters/femme-soule/", "Femme Soule", "Bartender mechanics, name origin and Lussuria"],
         ["/characters/sin-souls/", "Sin Souls (7)", "Pride to Gluttony drink unlocks & prerequisites"],
@@ -326,7 +326,7 @@
     { "slug": "goddess-fragment-true-ending", "title": "Goddess Fragment & true ending", "section": "true-ending", "related": ["how-to-use-keys", "endings/goddess-regained", "endings/paradise-lost", "strategy"], "updated": "2026-12-15", "footer": true },
     { "slug": "cards", "title": "Cards & levels", "section": "cards", "related": ["strategy", "rules", "drinks", "characters/sin-souls"], "updated": "2026-12-15", "footer": true },
     { "slug": "drinks", "title": "All 12 drinks & ABV", "section": "drinks", "related": ["strategy", "rules", "cards", "characters/sin-souls"], "updated": "2026-12-17", "footer": true },
-    { "slug": "rules", "title": "All 16 match rules", "section": "rules", "related": ["strategy", "cards", "drinks", "endings/a-toast-to-hell"], "updated": "2026-12-15", "footer": true },
+    { "slug": "rules", "title": "All 15 match rules", "section": "rules", "related": ["strategy", "cards", "drinks", "endings/a-toast-to-hell"], "updated": "2026-12-20", "footer": true },
     { "slug": "strategy", "title": "Strategy & Overkill calculator", "section": "guides", "related": ["rules", "cards", "drinks", "beginner-guide"], "updated": "2026-12-17", "footer": true },
     { "slug": "beginner-guide", "title": "Beginner guide & rules", "section": "guides", "related": ["strategy", "rules", "how-to-use-keys", "drinks"], "updated": "2026-12-15", "footer": true },
     { "slug": "notes", "title": "Notes & paintings", "section": "guides", "related": ["achievements", "endings/pandoras-box", "endings/lussuria", "how-to-use-keys"], "updated": "2026-12-13", "footer": true },
