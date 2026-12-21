@@ -60,25 +60,63 @@ class Automation(unittest.TestCase):
     def test_baseline_repeat_edit(self, fetch):
         item = dict(appid=watch.APP, feedname="steam_community_announcements", title="Patch",
                     date=1, gid="10", contents="keys and ending")
-        def response(*args):
+        ev = dict(appid=watch.APP, gid="200", event_type=13, event_name="Patch Notes Ver.1.0.2",
+                  rtime32_start_time=10, announcement_body=dict(body="minor fixes"))
+        def response(url, *args):
+            if "ajaxgetpartnereventspageable" in url:
+                return json.dumps(dict(events=[ev]))
             return json.dumps(dict(appnews=dict(appid=watch.APP, newsitems=[item])))
         fetch.side_effect = response
+        state_by_key = {}
+        self.issues.last_state.side_effect = lambda label, key: state_by_key.get(key, (None, None))
+        def capture(title, body, label, key, state, close=False):
+            state_by_key[key] = (state, "prev-" + key)
+            return "url-" + key
+        self.issues.create.side_effect = capture
         watch.news(self.issues)
-        self.assertTrue(self.issues.create.call_args.kwargs["close"])
-        self.issues.last_state.return_value = (self.issues.create.call_args.args[4], "baseline")
+        self.assertEqual(self.issues.create.call_count, 2)
+        self.assertTrue(all(c.kwargs["close"] for c in self.issues.create.call_args_list))
         watch.news(self.issues)
-        self.assertEqual(self.issues.create.call_count, 1)
+        self.assertEqual(self.issues.create.call_count, 2)
         item["contents"] = "new card"
         watch.news(self.issues)
         self.assertIn("/cards/#card-level", self.issues.create.call_args.args[1])
         self.assertFalse(self.issues.create.call_args.kwargs["close"])
-        self.issues.last_state.return_value = (self.issues.create.call_args.args[4], "second")
         item["contents"] = "Adjusted Last Call reroll cost, Round 99 skip, and added Steam Trading Cards."
         watch.news(self.issues)
         body = self.issues.create.call_args.args[1]
         self.assertIn("/rules/", body)
         self.assertIn("/endings/a-toast-to-hell/#mechanics", body)
         self.assertIn("/platforms/#steam-features", body)
+
+    @patch("site_watch.http_get")
+    def test_partner_small_update_event(self, fetch):
+        cfg = json.loads(Path("config/sentinel.json").read_text(encoding="utf8"))
+        ev1 = dict(appid=watch.APP, gid="100", event_type=13, event_name="Patch Notes Ver.1.0.1",
+                   rtime32_start_time=10, announcement_body=dict(body="Fixed freeze"))
+        ev2 = dict(appid=watch.APP, gid="101", event_type=13, event_name="Patch Notes Ver.1.0.2",
+                   rtime32_start_time=20,
+                   announcement_body=dict(body="Fixed Smart App Control launch block and adjusted Astaquila under Strong."))
+        events_list = [ev1]
+        fetch.side_effect = lambda *args: json.dumps(dict(events=events_list))
+        watch.partner_events(self.issues, cfg)
+        self.assertTrue(self.issues.create.call_args.kwargs["close"])
+        self.issues.last_state.return_value = (self.issues.create.call_args.args[4], "baseline")
+        watch.partner_events(self.issues, cfg)
+        self.assertEqual(self.issues.create.call_count, 1)
+        events_list.append(ev2)
+        watch.partner_events(self.issues, cfg)
+        body = self.issues.create.call_args.args[1]
+        self.assertFalse(self.issues.create.call_args.kwargs["close"])
+        self.assertIn("Patch Notes Ver.1.0.2", body)
+        self.assertIn("/platforms/#launch", body)
+        self.assertIn("/drinks/#astaquila", body)
+        self.assertIn("/rules/", body)
+        self.assertIn("/strategy/#calculator", body)
+        self.issues.last_state.return_value = (self.issues.create.call_args.args[4], "second")
+        events_list[:] = [ev2]
+        with self.assertRaises(watch.WatchError):
+            watch.partner_events(self.issues, cfg)
 
     @patch("site_watch.sitemap")
     def test_sitemap_change_and_collapse(self, read):

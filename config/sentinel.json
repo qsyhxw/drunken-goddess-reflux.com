@@ -13,7 +13,7 @@
       "cards/#view-hand",
       "endings/self-pollution/"
     ],
-    "drink|abv|intoxication|overkill": [
+    "drink|abv|intoxication|overkill|astaquila": [
       "drinks/#astaquila",
       "strategy/#calculator",
       "beginner-guide/#tie",
@@ -29,7 +29,7 @@
       "achievements/",
       "notes/#paintings"
     ],
-    "rule|deception|reroll|double|triple|last call|prohibition|hangover|trick tax|chaos trick|brain fog": [
+    "rule|deception|reroll|double|triple|last call|prohibition|hangover|trick tax|chaos trick|brain fog|astaquila": [
       "rules/"
     ],
     "99|showdown|skip|round 99|strong|straight|difficulty": [
@@ -40,7 +40,7 @@
       "platforms/#steam-features",
       "platforms/#dlc"
     ],
-    "freeze|crash|steam deck|mac|linux|language|controller|setting|fix|performance": [
+    "freeze|crash|steam deck|mac|linux|language|controller|setting|fix|performance|smart app control|11c7": [
       "platforms/#freeze",
       "platforms/#settings",
       "platforms/#launch"

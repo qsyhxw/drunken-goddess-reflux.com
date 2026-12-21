@@ -106,7 +106,7 @@ APP = 4150720
 
 
 def record(issues, mode, state, summary, lines, command, previous):
-    label = {"news": "auto-sentinel", "peers": "competitor-watch", "review": "steam-review"}[mode]
+    label = {"news": "auto-sentinel", "patch_events": "auto-sentinel", "peers": "competitor-watch", "review": "steam-review"}[mode]
     state["at"] = time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime())
     if not lines and previous:
         print(mode, "unchanged", state["at"])
@@ -160,6 +160,46 @@ def news(issues):
                  *["- " + SITE + p for p in sorted(affected | {"#updates"})]]
     print("Steam", len(current), "announcements")
     record(issues, "news", {"items": current}, f"Steam 官方公告 · {len(changes)} 条变化", lines, "weihu", url)
+    partner_events(issues, cfg)
+
+
+def partner_events(issues, cfg):
+    source = f"https://store.steampowered.com/events/ajaxgetpartnereventspageable/?clan_accountid=0&appid={APP}&offset=0&count=20&l=english"
+    data = json.loads(http_get(source))
+    events = data.get("events")
+    if not isinstance(events, list) or not events:
+        raise WatchError("Steam partner events missing or empty")
+    before, url = issues.last_state("auto-sentinel", "patch_events")
+    old = (before or {}).get("events", {})
+    current, changes, affected = {}, [], set()
+    for ev in events:
+        if ev.get("event_type") not in (12, 13, 14):
+            continue
+        gid = str(ev.get("gid", ""))
+        title_raw = (ev.get("event_name") or "").strip()
+        body_raw = ((ev.get("announcement_body") or {}).get("body") or "").strip()
+        if (ev.get("appid") != APP or not gid.isdigit() or gid in current or
+                not title_raw or not body_raw or not isinstance(ev.get("rtime32_start_time"), int)):
+            raise WatchError("Invalid partner patch event")
+        text = title_raw + "\n" + body_raw
+        digest = hashlib.sha256(text.encode()).hexdigest()[:16]
+        current[gid] = digest
+        if before and old.get(gid) != digest:
+            title = re.sub(r"[^\w .:!?-]", " ", title_raw)[:120]
+            changes.append(f"- {title} · {old.get(gid, '新增')} → {digest} · https://store.steampowered.com/news/app/{APP}/view/{gid}")
+            for pattern, pages in cfg["impact"].items():
+                if re.search(pattern, text, re.I):
+                    affected.update(pages)
+    if not current:
+        raise WatchError("No Steam patch events returned")
+    if before and (len(current) < len(old) or not set(current).intersection(old)):
+        raise WatchError("Steam returned a shortened or discontinuous patch event feed")
+    lines = []
+    if changes:
+        lines = [source, *changes, "### 需复核的页面（按关键词匹配）",
+                 *["- " + SITE + p for p in sorted(affected | {"#updates"})]]
+    print("Steam", len(current), "patch events")
+    record(issues, "patch_events", {"events": current}, f"Steam 官方补丁日志 · {len(changes)} 条变化", lines, "weihu", url)
 
 
 def sitemap(host, limit):

@@ -188,11 +188,11 @@ def build_homepage(m: dict) -> str:
 <h1>Drunken Goddess Reflux Guide</h1>
 <p class="dgr-deck">Stuck at Femme's stool with the keys, or chasing the Goddess Fragment true ending? Jump straight to the route, card table, or ending trigger you need.</p>
 <ul class="dgr-status" aria-label="Game status">
-<li>Steam PC · Ver. 1.0.1</li>
+<li>Steam PC · Ver. 1.0.2</li>
 <li>$4.99</li>
 <li>Released 2026-12-08</li>
 <li>11 Endings · 12 Cards · 15 Rules · Calculator</li>
-<li class="live">Updated 2026-12-17</li>
+<li class="live">Updated 2026-12-21</li>
 </ul>
 <div class="dgr-actions">
 <a class="btn" href="/how-to-use-keys/">Keys &amp; door guide</a>
@@ -339,7 +339,7 @@ def build_true_ending_page() -> str:
     main = f"""<article class="prose">
 <header class="article-head">
 <h1>Goddess Fragment and the True Ending</h1>
-<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-15 · Ver. 1.0.1</span><span class="badge b-true">True End Route</span></p>
+<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-21 · Ver. 1.0.2</span><span class="badge b-true">True End Route</span></p>
 <div class="answer-box"><p><strong>The third key is the Goddess Fragment.</strong> Visit Femme’s room, spend 50 coins on Lustful Soul I, drink Asmoretto, then play Pukey Kiss and win that showdown. The fragment stays active automatically—spend it through Femme’s Level 3 stool dialogue to open Level 4.</p><p><a href="#use-fragment">How to use the fragment</a> · <a href="#level-four">Level 4 dialogue</a> · <a href="#final-choice">Close Hell vs Keep Toasting</a></p></div>
 </header>
 <h2>Step 1: Enter Femme's room, unlock Asmoretto &amp; Pukey Kiss</h2>
@@ -361,7 +361,7 @@ def build_true_ending_page() -> str:
 <p>There is no inventory screen or manual button to equip or use the Goddess Fragment. Once you win a showdown after playing Pukey Kiss, the game tracks the fragment automatically for that run. You use it in two places:</p>
 <ul>
 <li><strong>Opening Level 4:</strong> After three wins on Level 3, sit at Femme’s bar stool with both keys and choose <strong>I want to close Hell</strong> → <strong>Swallow the pain of reality</strong>. Without the fragment, the first choice triggers <a href="/endings/behold-hell-is-within-you/">Behold, Hell Is Within You</a> instead.</li>
-<li><strong>Unlocking Astaquila:</strong> Holding the fragment from Level 3 onward also lets Femme roll the <a href="/rules/">Astaquila rule</a> once her intoxication reaches at least 50% of her cap.</li>
+<li><strong>Unlocking Astaquila:</strong> Holding the fragment from Level 3 onward also lets Femme roll the <a href="/rules/">Astaquila rule</a> once her intoxication reaches at least 50% of her cap on Straight (Ver. 1.0.2 adjusted Astaquila's appearance rate on Strong difficulty).</li>
 </ul>
 <h2 id="level-four">Step 3: Reach Goddess Regained in Level 4</h2>
 <ol>
@@ -369,6 +369,7 @@ def build_true_ending_page() -> str:
 <li>Choose <strong>Swallow the pain of reality</strong> to start Level 4. This is the DELIRIUM achievement trigger. Win three more rounds to reach the two glasses.</li>
 <li>At the final glass, select <strong>"Close Hell"</strong> and confirm with <strong>"I'm sure"</strong> to unlock <a href="/endings/goddess-regained/">Goddess Regained</a>.</li>
 </ol>
+<p><strong>Level 4 round caps &amp; prep:</strong> Femme's intoxication cap jumps to <strong>108 / 138 / 168</strong> across Rounds 1–3 on Straight (<strong>162 / 207 / 252</strong> on Strong), while any single glass caps at <strong>99 ABV</strong>. Enter with 200–300 coins to reroll lethal <a href="/rules/">Femme's Deception rules</a> (especially Last Call and Femme's Blessing) and use the <a href="/strategy/#round-targets">Level 4 strategy &amp; Overkill calculator</a> to plan two-shot finishes with Demon's Blessing and Bell of Confusion.</p>
 {fig_html("/assets/frames/final-choice-hell.webp", 959, 540, "Level 4 final choice screen with Femme Soule and two shot glasses labeled Close Hell and Keep Toasting", "Choose Close Hell at the Level 4 final glass while holding the Goddess Fragment.", eager=False)}
 <h2 id="final-choice">Close Hell vs Keep Toasting</h2>
 <p>Both glasses appear after winning three rounds in Level 4. Use the comparison below to pick your order, or <a href="/beginner-guide/#save">back up your save files</a> during bar exploration before entering the final scene.</p>
@@ -1146,7 +1147,7 @@ def build_drinks_page() -> str:
         ("Beelzebourbon", "special", "House Special", "5 ABV", "Buy Gluttonous Soul I (50 coins)", '<a href="/cards/">Doping</a>'),
         ("Water", "rule", "Special Rule", "−3 ABV", "Water Chaser, Armageddon, or Heaven or Hell card", "Lowers intoxication by 3"),
         ("Hellspirytus", "rule", "Special Rule", "9 ABV", "Hellspirytus, Armageddon, or Heaven or Hell card", "Heavy finisher / 99 ABV base"),
-        ("Astaquila", "rule", "Special Rule", "Half her meter at the trigger", "Level 3+ with the Goddess Fragment and Femme at 50% or more", "Check your remaining capacity first"),
+        ("Astaquila", "rule", "Special Rule", "Half her meter at the trigger", "Level 3+ with Goddess Fragment (Straight: ≥50% meter; Strong rate adjusted in Ver. 1.0.2)", "Check your remaining capacity first"),
     ]
     badge_cls = {"base": "b-green", "special": "b-happy", "rule": "b-bad"}
     tr_html = "".join(
@@ -1186,7 +1187,7 @@ def build_drinks_page() -> str:
     main = f"""<article class="prose wide">
 <header class="article-head">
 <h1>All 12 Drinks in Drunken Goddess Reflux: ABV &amp; Unlocks</h1>
-<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-17 · Ver. 1.0.1</span><span class="badge b-green">12 Drinks</span></p>
+<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-21 · Ver. 1.0.2</span><span class="badge b-green">12 Drinks</span></p>
 <div class="answer-box"><p><strong>Complete drink list:</strong> Every showdown draws from 2 base drinks (1 &amp; 5 ABV), 7 House Specials unlocked via <a href="/characters/sin-souls/">Sin Souls</a> (50 coins each), and 3 rule-based drinks (<strong>Water −3 ABV</strong>, <strong>Hellspirytus 9 ABV</strong>, and <a href="#astaquila">Astaquila</a>). Need Pukey Kiss? Jump to <a href="#asmoretto">Asmoretto unlock steps</a>.</p></div>
 </header>
 <h2 style="margin-top:.3em">Drinks &amp; ABV database</h2>
@@ -1226,7 +1227,7 @@ def build_drinks_page() -> str:
 <ul>
 <li><strong>Asmoretto (1 ABV):</strong> Unlocks <a href="/cards/">Pukey Kiss</a>, required for the <a href="/goddess-fragment-true-ending/">Goddess Fragment true ending</a>. Requires visiting Femme's room before Lustful Soul I appears.</li>
 <li><strong>Mammotreau (5 ABV) + Hellspirytus (9 ABV):</strong> Mammotreau grants <strong>Demon's Blessing</strong>; stacking two ×5 Demon's Blessing cards onto a high-ABV glass is the standard setup for the <a href="/achievements/">99 ABV achievement</a>.</li>
-<li><strong>Astaquila:</strong> Get the <a href="/goddess-fragment-true-ending/">Goddess Fragment</a> first. From Level 3 onward, Femme can roll this rule once her meter is at least half full. If she has 40/78 when it triggers, her meter drops to 20 and the glass is worth 20 ABV. For the <a href="/achievements/">Astaquila achievement</a>, you must drink the Astaquila glass yourself while surviving or clearing the round.</li>
+<li><strong>Astaquila:</strong> Get the <a href="/goddess-fragment-true-ending/">Goddess Fragment</a> first. From Level 3 onward, Femme can roll this rule once her meter is at least half full on Straight (Ver. 1.0.2 adjusted Astaquila's appearance rate under Strong difficulty, so keep a 200-coin reroll buffer if your headroom is tight). If she has 40/78 when it triggers, her meter drops to 20 and the glass is worth 20 ABV. For the <a href="/achievements/">Astaquila achievement</a>, you must drink the Astaquila glass yourself while surviving or clearing the round.</li>
 </ul>
 </article>"""
     return page_shell(
@@ -1573,7 +1574,7 @@ def build_platforms_page() -> str:
     main = f"""<article class="prose wide">
 <header class="article-head">
 <h1>Drunken Goddess Reflux Platforms: Steam Deck, Mac, Mobile &amp; Demo</h1>
-<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-17 · Ver. 1.0.1</span><span class="badge b-green">$4.99 on Steam</span></p>
+<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-21 · Ver. 1.0.2</span><span class="badge b-green">$4.99 on Steam</span></p>
 <div class="answer-box"><p><strong>Play on Windows PC through Steam or on a Steam Deck with its built-in controls.</strong> The Steam release launched at $4.99 on December 8, 2026. There is no official browser version, {"native Mac app, " if not MAC else ""}mobile port, PS5 release or GeForce NOW cloud stream listed.</p>
 <p><a href="#browser">Browser &amp; Mac</a> · <a href="#freeze">First drink freeze</a> · <a href="#steam-features">Steam features &amp; GeForce NOW</a> · <a href="#dlc">DLC prices</a> · <a href="#content-rating">NSFW &amp; content rating</a></p></div>
 </header>
@@ -1581,7 +1582,7 @@ def build_platforms_page() -> str:
 <div class="scroll"><table>
 <thead><tr><th>Platform</th><th>Available?</th><th>Price / Notes</th></tr></thead>
 <tbody>
-<tr><td><strong>Windows PC (Steam)</strong></td><td><span class="badge b-green">Available</span></td><td>$4.99 — official launch platform (WHO YOU / Alliance Arts, Ver. 1.0.1).</td></tr>
+<tr><td><strong>Windows PC (Steam)</strong></td><td><span class="badge b-green">Available</span></td><td>$4.99 — official launch platform (WHO YOU / Alliance Arts, Ver. 1.0.2).</td></tr>
 <tr><td><strong>Steam Deck</strong></td><td><span class="badge b-happy">{DECK_RATING}</span></td><td>Use the built-in controls. Valve flags external controllers as unsupported for the primary player on Deck. If the first drink freezes, check the <a href="#freeze">1.0.1 fix</a>.</td></tr>
 <tr><td><strong>Linux desktop</strong></td><td>{"Native" if LINUX else "Windows build"}</td><td>{linux_note}</td></tr>
 <tr><td><strong>Mac (macOS)</strong></td><td><span class="badge {"b-green" if MAC else "b-bad"}">{"Native" if MAC else "Not native"}</span></td><td>{"Native macOS build listed on Steam." if MAC else "No native macOS build listed on Steam."}</td></tr>
@@ -1605,7 +1606,7 @@ def build_platforms_page() -> str:
 </ol>
 <h2 id="launch">Steam returns to Play before the title screen</h2>
 <p><strong>Windows minimum:</strong> Windows 10 or 11 (64-bit), Core i5-9400, 8 GB RAM, GeForce GTX 1050 Ti with 4 GB VRAM and 2 GB free storage.</p>
-<p>If you see <code>CreateProcess() returned 11c7</code>, check Windows Security for a matching block at the time of launch. Pukey Wiki’s roundup of player reports links this message to Smart App Control. Leave protection enabled and send the exact error and game version to the developer.</p>
+<p>If you see <code>CreateProcess() returned 11c7</code> or Windows 11 <strong>Smart App Control</strong> blocks launch, update the game to <strong>Ver. 1.0.2 or later</strong> first—WHO YOU released Ver. 1.0.2 on December 17, 2026 specifically to fix the Smart App Control launch block on affected Windows 11 systems. Verify game files in Steam after updating. If it still fails, leave Windows protection enabled and report the exact error and game version in the bug thread.</p>
 <p><strong>Linux and Steam Deck:</strong> A Deck rating does not guarantee the same result on desktop Linux. In Steam, open Properties → Compatibility and note your current selection. In Steam Discussions, Linux players report mixed results with Proton Hotfix and Experimental. If you test one, restore the previous selection if it fails.</p>
 <h2 id="sound">The game opens but there’s no sound</h2>
 <p>Play a scene with dialogue. If voices work, check Music and Sound Effects separately under Sound Settings. If everything is silent, check Master Volume, then leave the game running and open Windows Settings → System → Sound → Volume mixer. Check the game’s mute button and output device against the speakers or headset you’re using. Restart the game after switching outputs.</p>
@@ -1621,7 +1622,7 @@ def build_platforms_page() -> str:
 <li>Try one change at a time. If the title screen stops loading after a change, remove that mod using its author’s instructions and retry the base game before reporting a launch bug.</li>
 </ol>
 <h2 id="steam-features">Steam features, Points Shop, Trading Cards &amp; Roblox clones</h2>
-<p>Verified against Steam App 4150720 (Ver. 1.0.1):</p>
+<p>Verified against Steam App 4150720 (Ver. 1.0.2):</p>
 <div class="scroll"><table>
 <thead><tr><th>Feature</th><th>Status</th><th>Details</th></tr></thead>
 <tbody>
@@ -1638,9 +1639,13 @@ def build_platforms_page() -> str:
 <div class="scroll"><table>
 <thead><tr><th>Steam Add-On (App ID)</th><th>US Price</th><th>What Is Included</th></tr></thead>
 <tbody>
-<tr><td><strong>Drunken Goddess Reflux SOUNDTRACK</strong> (5614660)</td><td>$7.99</td><td>Official game soundtrack featuring BGM and theme music by Aiobahn +81.</td></tr>
+<tr><td><strong>Drunken Goddess Reflux SOUNDTRACK</strong> (5614660)</td><td>$7.99</td><td>Official soundtrack featuring BGM and theme song <em>DEMON'S SHOT</em> (Aiobahn +81 / DEMONDICE).</td></tr>
 <tr><td><strong>Drunken Goddess Reflux - DIGITAL ARTWORKS</strong> (5614680)</td><td>$7.99</td><td>66-page digital art book PDF plus select character illustrations and GIF animations.</td></tr>
 </tbody></table></div>
+<details class="note" style="margin:.9rem 0;padding:.75rem 1rem;border:1px solid #4c2640;border-radius:10px;background:#180c1c">
+<summary style="cursor:pointer;font-weight:700;color:#f6ebf4">Official Steam Soundtrack track list (App 5614660 · Steam description notes 21 tracks, 22 titles listed)</summary>
+<p style="margin:.6rem 0 0;font-size:.92rem">DEMON'S SHOT · PANDEMONIUM · WELCOME SHOT · VICE · BLACK MASS · DELIRIUM · BACCHANAL · VELVET WAKE · GRIM WAKE · MAD WAKE · LAST WAKE · LOUNGE · DAYDREAM · IDLE · GRACE · OMEN · CONFESSION · ABSOLUTION · RECKONING · REVELATION · BAD TRIP · DAMNATION</p>
+</details>
 <h2 id="content-rating">Content rating, nudity &amp; NSFW check</h2>
 <p><strong>Does Drunken Goddess Reflux have nudity or explicit NSFW scenes? No.</strong> On Steam App 4150720, the only mature content descriptor is <strong>Content Descriptor ID 5</strong>: <em>"This game depicts characters drinking large amounts of alcohol from Hell, becoming heavily intoxicated, and vomiting."</em></p>
 <ul>
@@ -1680,7 +1685,7 @@ def build_rules_page() -> str:
         ("Hellspirytus", "drink", "Drinks", "Level 1", "Adds Hellspirytus (9 ABV) to the bottle pool.", "100 coins"),
         ("Sudden Death", "drink", "Drinks", "Levels 2–5", "Restricts bottle options to drinks with 5 ABV or higher.", "100 coins"),
         ("Armageddon", "drink", "Drinks", "Levels 3–5", "Limits bottle options exclusively to Water (−3 ABV) and Hellspirytus (9 ABV).", "200 coins"),
-        ("Astaquila", "drink", "Drinks", "Levels 3–5 (Goddess Fragment + Femme ≥50%)", "Halves Femme's current intoxication and bottles the removed half as Astaquila.", "200 coins"),
+        ("Astaquila", "drink", "Drinks", "Levels 3–5 (Goddess Fragment; ≥50% on Straight, Strong rate adjusted in Ver. 1.0.2)", "Halves Femme's current intoxication and bottles the removed half as Astaquila.", "200 coins"),
         ("Chaos Trick", "card", "Cards", "All Levels (≥2 House Specials)", "Transforms every Drunken Deception card in hand into a random card (excluding Demon's Liver and Bad Buzz).", "100 coins"),
         ("Brain Fog", "card", "Cards", "Levels 2–5", "Increases Required Intoxication on Drunken Deception cards by +20.", "200 coins"),
         ("Trick Tax", "card", "Cards", "Levels 2–5", "Requires coins each time you play a Drunken Deception card.", "200 coins"),
@@ -1728,7 +1733,7 @@ def build_rules_page() -> str:
     main = f"""<article class="prose wide">
 <header class="article-head">
 <h1>All 15 Femme's Deception Rules in Drunken Goddess Reflux</h1>
-<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-20 · Ver. 1.0.1</span><span class="badge b-bad">15 Rules</span></p>
+<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-21 · Ver. 1.0.2</span><span class="badge b-bad">15 Rules</span></p>
 <div class="answer-box"><p><strong>How Femme's Deception works:</strong> After every <strong>three glasses</strong> Femme drinks, she rolls a rule from the 15-rule pool below. Always click <strong>View Hand</strong> first, then pay 50–300 coins to reroll lethal modifiers like <strong>Last Call</strong>, <strong>Demon's Decree</strong>, or <strong>Femme's Blessing</strong>.</p><p><a href="#reroll">Which rules to reroll</a> · <a href="#pairings">Double rules &amp; counters</a></p></div>
 </header>
 <h2 style="margin-top:.3em">All 15 Femme's Deception rules</h2>
@@ -1747,14 +1752,14 @@ def build_rules_page() -> str:
 <thead><tr><th>Rule</th><th>Category</th><th>Levels</th><th>Effect</th><th>Reroll Cost</th></tr></thead>
 <tbody>{tr_html}</tbody>
 </table></div>
-<p class="note"><strong>Note on Prohibition:</strong> Some databases also list a 16th card rule named <strong>Prohibition</strong> (locking random cards in your hand for the turn). Because the official rule count is <strong>15</strong> and Prohibition currently lacks confirmed in-match level and reroll-cost data in Ver. 1.0.1, it is omitted from the 15-rule table above.</p>
+<p class="note"><strong>Note on Prohibition:</strong> Some databases also list a 16th card rule named <strong>Prohibition</strong> (locking random cards in your hand for the turn). Because the official rule count is <strong>15</strong> and Prohibition currently lacks confirmed in-match level and reroll-cost data in Ver. 1.0.2, it is omitted from the 15-rule table above.</p>
 {fig_html("/assets/frames/showdown-bottles.webp", 959, 540, "In-game showdown table showing three liquor bottles above the bar scoreboard before a rule roll", "Bottle rules such as Water Chaser, Armageddon, and Sudden Death replace the active drink pool.", eager=False)}
 <h2 id="reroll">Which rules to reroll with coins</h2>
 <p>Keep a buffer of <strong>200–350 coins</strong> entering Levels 3–5 so you are never forced into a run-ending modifier. Always press <strong>View Hand</strong> before paying to swap:</p>
 <ul>
 <li><strong>Reroll immediately (highest danger):</strong> <strong>Last Call</strong> (300 coins — resets Femme to Max −6 if you miss Overkill), <strong>Femme's Blessing</strong> (300 coins — cuts your max limit by 10 unless you out-drink her), and <strong>Demon's Decree</strong> (200 coins — positive ABV heals Femme instead of hurting her).</li>
 <li><strong>Reroll if your hand depends on combos:</strong> <strong>Brain Fog</strong> (+20 required intoxication locks out upgraded cards), <strong>Trick Tax</strong> (charges coins per card), and <strong>Limit</strong> (one card type per turn).</li>
-<li><strong>Usually keep:</strong> <strong>Water Chaser</strong> (cheap −3 ABV healing), <strong>Double</strong> (fast coins when you hold Check or Breakthrough), <strong>Astaquila</strong> (needed for the <a href="/achievements/">Astaquila achievement</a> if you can survive the ABV — see <a href="/drinks/#astaquila">Astaquila math</a>), and <strong>Hangover</strong> once if you still need the <strong>Bad Buzz</strong> achievement.</li>
+<li><strong>Usually keep:</strong> <strong>Water Chaser</strong> (cheap −3 ABV healing), <strong>Double</strong> (fast coins when you hold Check or Breakthrough), <strong>Astaquila</strong> (needed for the <a href="/achievements/">Astaquila achievement</a> if you can survive the ABV — see <a href="/drinks/#astaquila">Astaquila math</a>; Ver. 1.0.2 adjusted its appearance rate on Strong), and <strong>Hangover</strong> once if you still need the <strong>Bad Buzz</strong> achievement.</li>
 </ul>
 <h2 id="pairings">Double rules and late-game counters</h2>
 <p>On Levels 2–5, Femme can roll <strong>two rules simultaneously</strong> (fixed or random pairs), pushing reroll costs to 210–350 coins to clear both. If you lack coins to swap out a lethal rule, use these counters:</p>
@@ -1875,19 +1880,24 @@ def build_strategy_page() -> str:
     var halfThresh = Math.ceil(fMax * 0.5);
     if(info.level < 3){{
       outAsta.textContent = 'Locked (Lv 1–2)';
-      outAstaNote.textContent = 'Astaquila rule requires Level 3+, the Goddess Fragment, and Femme at 50%+ cap.';
+      outAstaNote.textContent = 'Astaquila rule requires Level 3+ and the Goddess Fragment (Straight also needs Femme at 50%+ cap).';
       cardAsta.className = 'calc-card';
-    }} else if(fCur < halfThresh){{
+    }} else if(diff === 'straight' && fCur < halfThresh){{
       outAsta.textContent = 'Below 50% cap';
-      outAstaNote.textContent = 'Needs Femme at ' + halfThresh + '+ (' + fCur + '/' + fMax + ' now) plus the Goddess Fragment.';
+      outAstaNote.textContent = 'On Straight, needs Femme at ' + halfThresh + '+ (' + fCur + '/' + fMax + ' now) plus the Goddess Fragment.';
+      cardAsta.className = 'calc-card';
+    }} else if(fCur === 0){{
+      outAsta.textContent = '0 ABV · Safe';
+      outAstaNote.textContent = 'Femme is at 0/' + fMax + '. Ver. 1.0.2 adjusted Astaquila appearance rate on Strong.';
       cardAsta.className = 'calc-card';
     }} else {{
       var lo = Math.floor(fCur / 2);
       var hi = Math.ceil(fCur / 2);
       var abvTxt = lo === hi ? (lo + ' ABV') : (lo + '–' + hi + ' ABV');
       var safe = (yCur + hi) < yMax;
+      var strongNote = diff === 'strong' ? ' Strong mode: Ver. 1.0.2 adjusted Astaquila rate.' : '';
       outAsta.textContent = abvTxt + (safe ? ' · Safe' : ' · Lethal');
-      outAstaNote.textContent = 'YOU has ' + roomLeft + ' room (' + yCur + '/' + yMax + '). Exact cap hits lose, so glass must be strictly under ' + roomLeft + '.';
+      outAstaNote.textContent = 'YOU has ' + roomLeft + ' room (' + yCur + '/' + yMax + '). Exact cap hits lose, so glass must be strictly under ' + roomLeft + '.' + strongNote;
       cardAsta.className = safe ? 'calc-card' : 'calc-card warn';
     }}
   }}
@@ -1902,7 +1912,7 @@ def build_strategy_page() -> str:
     main = f"""<article class="prose wide">
 <header class="article-head">
 <h1>Drunken Goddess Reflux Strategy &amp; Overkill Calculator</h1>
-<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-17 · Ver. 1.0.1</span><span class="badge b-true">Calculator &amp; Route</span></p>
+<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-21 · Ver. 1.0.2</span><span class="badge b-true">Calculator &amp; Route</span></p>
 <div class="answer-box"><p><strong>Fastest winning blueprint:</strong> Always use your free first bottle <strong>Change</strong> when dealt bad numbers, buy <strong>Greedy Soul I</strong> (Demon's Blessing) and <strong>Prideful Soul I</strong> (Heaven or Hell) early, keep a <strong>200–300 coin reserve</strong> from Level 3 onward to reroll lethal <a href="/rules/">Femme's Deception rules</a>, and check your exact Overkill or Astaquila numbers below before picking a glass.</p><p><a href="#calculator">Overkill &amp; Astaquila calculator</a> · <a href="#souls-order">Sin Soul buy order</a> · <a href="#round-targets">Level 1–5 targets</a> · <a href="#coin-budget">Coin budget</a></p></div>
 </header>
 <h2 id="calculator" style="margin-top:.3em">Overkill, Astaquila &amp; 99 ABV calculator</h2>
