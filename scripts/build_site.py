@@ -192,7 +192,7 @@ def build_homepage(m: dict) -> str:
 <li>$4.99</li>
 <li>Released 2026-12-08</li>
 <li>11 Endings · 12 Cards · 15 Rules · Calculator</li>
-<li class="live">Updated 2026-12-21</li>
+<li class="live">Updated 2026-12-28</li>
 </ul>
 <div class="dgr-actions">
 <a class="btn" href="/how-to-use-keys/">Keys &amp; door guide</a>
@@ -544,8 +544,8 @@ def build_endings_hub() -> str:
     main = f"""<article class="prose wide">
 <header class="article-head">
 <h1>All 11 Endings in Drunken Goddess Reflux</h1>
-<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-13 · Steam PC</span><span class="badge b-true">1 True</span><span class="badge b-happy">1 True? · 2 Happy</span><span class="badge b-bad">7 Bad</span></p>
-<div class="answer-box"><p><strong>Complete ending list:</strong> Drunken Goddess Reflux features 11 endings — 1 real True ending (Goddess Regained), 1 door True? ending (Riveder le Stelle), 2 Happy endings, and 7 Bad endings. Select any ending below for step-by-step requirements.</p></div>
+<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-28 · Ver. 1.0.2</span><span class="badge b-true">1 True</span><span class="badge b-happy">1 True? · 2 Happy</span><span class="badge b-bad">7 Bad</span></p>
+<div class="answer-box"><p><strong>Complete ending list:</strong> Drunken Goddess Reflux features 11 official endings — 1 real True ending (Goddess Regained), 1 door True? ending (Riveder le Stelle), 2 Happy endings, and 7 Bad endings. Select any ending below for step-by-step requirements, or check the <a href="#secret-ending-check">12th secret ending note</a>.</p></div>
 </header>
 <h2 style="margin-top:.3em">Ending unlock table</h2>
 <div class="filter-bar" role="search">
@@ -566,10 +566,12 @@ def build_endings_hub() -> str:
 {fig_html("/assets/frames/final-choice-hell.webp", 959, 540, "In-game final bar choice showing Femme Soule behind two shot glasses labeled Close Hell and Keep Toasting", "Final choices in Level 4 and door triggers determine which of the 11 endings plays.")}
 <h2>Recommended route order</h2>
 <ol>
-<li>Clear Levels 1–3 and follow <a href="/how-to-use-keys/">How to use the keys</a> for <strong>Riveder le Stelle</strong> or <strong>Cocytus</strong>.</li>
-<li>Unlock Asmoretto via <a href="/characters/sin-souls/">Lustful Soul I</a> and follow the <a href="/goddess-fragment-true-ending/">Goddess Fragment route</a> for <strong>Goddess Regained</strong> and <strong>Paradise Lost</strong>.</li>
-<li>Clean up situational bad endings like <a href="/endings/self-pollution/">Self-Pollution</a> (using <a href="/cards/">Cool Off</a>) and <a href="/endings/pandoras-box/">Pandora's Box</a>.</li>
+<li><strong>Clear Levels 1–3 and grab Riveder le Stelle before the third Cursed Soul:</strong> Follow <a href="/how-to-use-keys/">How to use the keys</a> to open the door with 0–2 <a href="/characters/cursed-souls/">Cursed Souls</a> first, then collect the third Cursed Soul on a later run for <strong>Cocytus</strong> so you never lock yourself out of the door split.</li>
+<li><strong>Finish the Level 4 routes:</strong> Unlock Asmoretto via <a href="/characters/sin-souls/">Lustful Soul I</a> and follow the <a href="/goddess-fragment-true-ending/">Goddess Fragment route</a> for <strong>Goddess Regained</strong> (Close Hell) and <strong>Paradise Lost</strong> (Keep Toasting, which unlocks <a href="/endings/a-toast-to-hell/">99 Showdowns in Hell</a>).</li>
+<li><strong>Leave Self-Pollution and cleanup bad endings for last:</strong> Finish <a href="/endings/pandoras-box/">Pandora's Box</a> and save <a href="/endings/self-pollution/">Self-Pollution</a> for a dedicated run, since playing <a href="/cards/">Cool Off</a> permanently lowers your Max Intoxication for the rest of that run.</li>
 </ol>
+<h2 id="secret-ending-check">Is there a 12th secret ending?</h2>
+<p><strong>No. The official Steam release of Drunken Goddess Reflux has exactly 11 endings</strong> (listed in the table above). Videos or clips showing an extra "Secret Ending With Femme Soule" come from an unofficial third-party Nexus Mods project called <strong>No Limit To Love</strong>, which adds a custom alternate ending, card, and scene outside the base game. For mod details and save backup steps, see <a href="/platforms/#mods">Mods &amp; translations</a>.</p>
 </article>"""
     return page_shell(
         title="All 11 Endings in Drunken Goddess Reflux",
@@ -586,7 +588,7 @@ def build_characters_hub() -> str:
     main = f"""<article class="prose wide">
 <header class="article-head">
 <h1>Characters in Drunken Goddess Reflux</h1>
-<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-17 · Ver. 1.0.1</span><span class="badge b-green">Cast &amp; Souls</span></p>
+<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-28 · Ver. 1.0.2</span><span class="badge b-green">Cast &amp; Souls</span></p>
 <div class="answer-box"><p><strong>Cast overview:</strong> Pandemonium revolves around demon bartender <strong>Femme Soule</strong> (voiced in Japanese by <strong>Nanahira</strong>), the unnamed player character (a wandering soul), the seven <strong>Sin Souls</strong> that unlock drinks and cards, and the three <strong>Cursed Souls</strong> that decide the door ending.</p></div>
 </header>
 <h2 style="margin-top:.3em">Character roster</h2>
@@ -607,6 +609,13 @@ def build_characters_hub() -> str:
 <li><a href="/characters/femme-soule/">Femme Soule</a> — bar stool prompts, Pukey Kiss interaction, and Lussuria.</li>
 <li><a href="/characters/sin-souls/">Sin Souls &amp; drinks</a> — full 7-soul table linking each drink to its card.</li>
 <li><a href="/characters/cursed-souls/">Cursed Souls</a> — mirror spawn condition and door ending split.</li>
+</ul>
+<h2 id="not-characters">Names that are not characters</h2>
+<p>Several frequently searched names in Drunken Goddess Reflux refer to drinks or endings rather than separate cast members:</p>
+<ul>
+<li><strong>Astaquila:</strong> A special high-risk drink rolled by Femme's Deception from Level 3 onward (equal to half of Femme's current intoxication), not a character. See <a href="/drinks/#astaquila">Astaquila in the Drinks guide</a>.</li>
+<li><strong>Asmoretto:</strong> The 1 ABV House Special drink unlocked through Lustful Soul I that deals the Pukey Kiss card, not a character. See <a href="/drinks/#asmoretto">Asmoretto unlock steps</a>.</li>
+<li><strong>Lussuria:</strong> A bad ending triggered by entering Femme Soule's private room three times after Level 3+ Overkill wins (named after Dante's Circle of Lust), not a separate character. See <a href="/endings/lussuria/">Lussuria ending guide</a>.</li>
 </ul>
 </article>"""
     return page_shell(
@@ -935,13 +944,35 @@ def build_ending_pages() -> None:
             "badge": ("Bad End · Secret", "b-bad"),
             "unlock": "Use Cool Off to bring the limit on the YOU meter to zero, then proceed to glass selection. A reading of 0/12 still leaves a limit of 12.",
             "steps": [
-                "Look for the ice pick on Cool Off. Read the maximum reduction on the active card before playing it.",
-                "For a limit of 15, five reductions of 3 take it through 12, 9, 6, 3 and 0. Check the card’s required intoxication each time. You may need another turn before you can play it again.",
+                "<strong>Leave Self-Pollution for last:</strong> Finish your main story endings first, then start a dedicated run. Every <strong>Cool Off</strong> max-intoxication penalty carries across rounds and continues for the rest of that run (your Player Level, coins, and achievements are never lost).",
+                "<strong>Check your starting YOU limit first:</strong> Look for the ice pick on <strong>Cool Off</strong> (drawn from Hellmouth and Hellquila). Starting limits that are multiples of 3 (such as 15, 18, 21, 24, or 30) step cleanly through <code>... → 6 → 3 → 0</code> using Lv. 1 Cool Off (−3 max each cast).",
+                "<strong>Keep 2+ current intoxication for the final cast:</strong> Drink low-ABV shots such as Hellmouth (1 ABV) to meet Cool Off's Required Intoxication without hitting your limit, then reduce the bottom YOU limit number to <strong>0</strong>.",
+                "<strong>Proceed to glass selection at 0 Max:</strong> Once the YOU limit reads 0, advance to glass selection to trigger the Self-Pollution bad ending and hidden achievement.",
             ],
             "tips": [
-                'If the limit drops by only 1 or 2, check the active card level. The base card takes 3 off the limit each time. Recalculate from the current limit instead of counting five uses. See the <a href="/cards/">Cards table</a>.',
+                'If your Max Intoxication lands on <strong>1 or 2</strong>, that run is bricked for Self-Pollution because hitting your cap makes you puke before you can hold the 2 current intoxication required for Lv. 1 Cool Off. Start a fresh run and align your cap to a multiple of 3 early.',
+                'You can review every Cool Off tier alongside other card thresholds on the <a href="/cards/">Cards table</a> or check <a href="/rules/">Femme\'s Blessing (−10 max)</a> in the rules database.',
             ],
             "img": ("/assets/frames/ending-self-pollution.webp", 959, 540, "In-game showdown screen showing Femme Soule reacting with shocked eyes and dialogue I'm glad you died for me"),
+            "extra_sections": """<h2 id="cool-off-math">Cool Off levels &amp; avoiding the Max 1 or 2 trap</h2>
+<p>Cool Off scales up automatically as you buy Lost Souls and reach higher current intoxication. Watch both <strong>Required Intoxication</strong> and <strong>Max Reduction</strong> before playing the card:</p>
+<div class="scroll"><table>
+<thead><tr><th>Cool Off Tier</th><th>Unlock</th><th>Required Intoxication</th><th>Current Change</th><th>Max Limit Change</th></tr></thead>
+<tbody>
+<tr><td><strong>Lv. 1 (Base)</strong></td><td>Default</td><td>2</td><td>−8</td><td><strong>−3</strong></td></tr>
+<tr><td><strong>Lv. 2</strong></td><td>Lost Soul I</td><td>14</td><td>−8</td><td><strong>−2</strong></td></tr>
+<tr><td><strong>Lv. 3</strong></td><td>Lost Soul II</td><td>26</td><td>−8</td><td><strong>−1</strong></td></tr>
+<tr><td><strong>MAX</strong></td><td>Lost Soul III</td><td>38</td><td>−10</td><td><strong>−1</strong></td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Why Max 1 or 2 locks the run:</strong> Matching your Max Intoxication exactly triggers a puke, and Lv. 1 Cool Off requires at least <strong>2 current intoxication</strong>. At Max 1 or Max 2, you cannot hold 2 intoxication safely without overflowing, so the final cast is impossible.</li>
+<li><strong>How to align a non-multiple of 3:</strong> While your cap is still high, use one upgraded cast deliberately to land on a multiple of 3—for example, one Lv. 2 cast (−2 max) shifts <code>20 → 18</code>, and one Lv. 3 cast (−1 max) shifts <code>28 → 27</code>. Adding a Virtue Soul or <a href="/characters/cursed-souls/">Cursed Soul</a> before cutting your cap down can also align the number onto a multiple of 3.</li>
+</ul>
+<h2 id="avoid-lockout">Already bought Lost Souls? Control tier &amp; speed up</h2>
+<ul>
+<li><strong>Force Lv. 1 Cool Off (−3 max):</strong> Even if you already own Lost Souls I–III, a card plays at the highest unlocked tier whose Required Intoxication you meet. Keep your current intoxication between <strong>2 and 13</strong> to lock Cool Off at Lv. 1 (−3 max). Once your Max drops to 12 or lower, you can never reach 14 anyway, so every remaining cast is Lv. 1.</li>
+<li><strong>Speed up high-cap runs with Femme's Blessing:</strong> On high Player Levels (up to 34 base Max at Level 20), letting <a href="/rules/">Femme's Blessing</a> trigger on Level 4 or 99 Showdowns removes <strong>10 Max Intoxication</strong> in one turn. Check the post-penalty number first so it still lines up cleanly to <code>3 → 0</code>.</li>
+</ul>""",
         },
         {
             "slug": "pandoras-box",
@@ -991,6 +1022,8 @@ def build_ending_pages() -> None:
             stamp = "2026-12-15 · Ver. 1.0.1"
         if s["slug"] in {"darling-died", "paradise-lost"}:
             stamp = "2026-12-17 · Ver. 1.0.1"
+        if s["slug"] == "self-pollution":
+            stamp = "2026-12-28 · Ver. 1.0.2"
         steps_li = "".join(f"<li>{x}</li>" for x in s["steps"])
         tips_li = "".join(f"<li>{x}</li>" for x in s["tips"])
         extra_sections = s.get("extra_sections", "")
@@ -1574,7 +1607,7 @@ def build_platforms_page() -> str:
     main = f"""<article class="prose wide">
 <header class="article-head">
 <h1>Drunken Goddess Reflux Platforms: Steam Deck, Mac, Mobile &amp; Demo</h1>
-<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-21 · Ver. 1.0.2</span><span class="badge b-green">$4.99 on Steam</span></p>
+<p class="meta-line"><span>Drunken Goddess Reflux Guide · Updated 2026-12-28 · Ver. 1.0.2</span><span class="badge b-green">$4.99 on Steam</span></p>
 <div class="answer-box"><p><strong>Play on Windows PC through Steam or on a Steam Deck with its built-in controls.</strong> The Steam release launched at $4.99 on December 8, 2026. There is no official browser version, {"native Mac app, " if not MAC else ""}mobile port, PS5 release or GeForce NOW cloud stream listed.</p>
 <p><a href="#browser">Browser &amp; Mac</a> · <a href="#freeze">First drink freeze</a> · <a href="#steam-features">Steam features &amp; GeForce NOW</a> · <a href="#dlc">DLC prices</a> · <a href="#content-rating">NSFW &amp; content rating</a></p></div>
 </header>
@@ -1615,9 +1648,9 @@ def build_platforms_page() -> str:
 <p>Open <strong>Settings</strong> to change Exploration FOV or Movement Speed when walking around the bar. Use Special Effects ON/OFF to toggle visual effects. All three options arrived in 1.0.1.</p>
 <p>The game is single-player, so there is no online co-op or crossplay option. Steam lists full controller support and Steam Input. Menus and subtitles support {lang_info}. The voice track is Japanese, so selecting English keeps the Japanese dialogue.</p>
 <h2 id="mods">Where are the mods and Indonesian translation?</h2>
-<p>Search Nexus Mods under <strong>Drunken Goddess Reflux</strong> for “Indonesian Language Localization” or “RefluxLoader”. The first is a community translation. The second manages mods. Indonesian is absent from Steam’s {LANGUAGE_COUNT} built-in languages.</p>
+<p>Search Nexus Mods under <strong>Drunken Goddess Reflux</strong> for community projects such as “Indonesian Language Localization” (Indonesian is absent from Steam’s {LANGUAGE_COUNT} built-in languages), “RefluxLoader”, <strong>No Limit To Love</strong> (an unofficial custom-ending mod—the base Steam game has <a href="/endings/#secret-ending-check">11 official endings</a>), and <strong>PUKEY Online</strong> (a third-party 1v1 PvP multiplayer mod; official modes are strictly single-player). All Nexus Mods projects are unofficial and unsupported by Alliance Arts.</p>
 <ol>
-<li>Check the game version on the title screen against the translation’s supported build. The loader has its own version number, so matching numbers alone do not establish compatibility.</li>
+<li>Check the game version on the title screen against the mod or translation’s supported build. The loader has its own version number, so matching numbers alone do not establish compatibility.</li>
 <li>Close the game and <a href="/beginner-guide/#save">back up your save files</a>. Read the mod’s Requirements and removal steps before changing any files. Use the loader only if the author calls for it.</li>
 <li>Try one change at a time. If the title screen stops loading after a change, remove that mod using its author’s instructions and retry the base game before reporting a launch bug.</li>
 </ol>
@@ -1634,13 +1667,14 @@ def build_platforms_page() -> str:
 <tr><td><strong>Steam Workshop</strong></td><td><span class="badge b-bad">Not listed</span></td><td>Community mods and translations are hosted externally (see <a href="#mods">Nexus Mods</a> above).</td></tr>
 <tr><td><strong>Roblox Experiences</strong></td><td><span class="badge b-bad">Unofficial</span></td><td>Any "Drunken Goddess Reflux" or "Pukey Goddess" game on Roblox is an unofficial fan clone, not an Alliance Arts release.</td></tr>
 </tbody></table></div>
-<h2 id="dlc">Official DLC: Soundtrack &amp; Digital Artworks</h2>
-<p>Both optional Steam add-ons are collector extras and unlock zero extra endings, cards, drinks, or achievements:</p>
+<h2 id="dlc">Official DLC: Soundtrack, Digital Artworks &amp; Special Darling Edition</h2>
+<p>Both optional Steam add-ons—and the official Special Darling Edition bundle—are collector extras and unlock zero extra endings, cards, drinks, or achievements:</p>
 <div class="scroll"><table>
-<thead><tr><th>Steam Add-On (App ID)</th><th>US Price</th><th>What Is Included</th></tr></thead>
+<thead><tr><th>Steam Add-On / Bundle (ID)</th><th>US Price</th><th>What Is Included</th></tr></thead>
 <tbody>
-<tr><td><strong>Drunken Goddess Reflux SOUNDTRACK</strong> (5614660)</td><td>$7.99</td><td>Official soundtrack featuring BGM and theme song <em>DEMON'S SHOT</em> (Aiobahn +81 / DEMONDICE).</td></tr>
-<tr><td><strong>Drunken Goddess Reflux - DIGITAL ARTWORKS</strong> (5614680)</td><td>$7.99</td><td>66-page digital art book PDF plus select character illustrations and GIF animations.</td></tr>
+<tr><td><strong>Drunken Goddess Reflux SOUNDTRACK</strong> (App 5614660)</td><td>$7.99</td><td>Official soundtrack featuring BGM and theme song <em>DEMON'S SHOT</em> (Aiobahn +81 / DEMONDICE).</td></tr>
+<tr><td><strong>Drunken Goddess Reflux - DIGITAL ARTWORKS</strong> (App 5614680)</td><td>$7.99</td><td>66-page digital art book PDF plus select character illustrations and GIF animations.</td></tr>
+<tr><td><strong>SPECIAL DARLING EDITION</strong> (Bundle 105995)</td><td>$16.77 (20% off $20.97)</td><td>Official Steam bundle combining the base game ($4.99), Soundtrack ($7.99), and Digital Artworks ($7.99).</td></tr>
 </tbody></table></div>
 <details class="note" style="margin:.9rem 0;padding:.75rem 1rem;border:1px solid #4c2640;border-radius:10px;background:#180c1c">
 <summary style="cursor:pointer;font-weight:700;color:#f6ebf4">Official Steam Soundtrack track list (App 5614660 · Steam description notes 21 tracks, 22 titles listed)</summary>

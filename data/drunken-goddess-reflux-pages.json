@@ -25,7 +25,7 @@
     "name": "Drunken Goddess Reflux Guide",
     "tagline": "Keys, cards, drinks, achievements and all 11 endings for Drunken Goddess Reflux.",
     "disclaimer": "Unofficial fan handbook. Not affiliated with WHO YOU or Alliance Arts.",
-    "version": "Patch checked 2026-12-21 · Ver. 1.0.2 (Steam PC)",
+    "version": "Patch checked 2026-12-28 · Ver. 1.0.2 (Steam PC)",
     "columns": [
       {
         "label": "Endings & key routes",
@@ -139,6 +139,12 @@
     }
   ],
   "updates": [
+    {
+      "date": "2026-12-28",
+      "text": "Expanded the Self-Pollution guide with all four Cool Off intoxication thresholds and how to avoid getting stuck at Max 1 or 2, added the 12th secret ending mod clarification, Special Darling Edition bundle pricing, and character name disambiguation.",
+      "label": "Check Self-Pollution math",
+      "href": "/endings/self-pollution/#cool-off-math"
+    },
     {
       "date": "2026-12-21",
       "text": "Synced Ver. 1.0.2 patch notes (Windows 11 Smart App Control fix and Strong mode Astaquila rate adjustment), added the official Steam Soundtrack track list, and added Level 4 round caps.",
@@ -326,8 +332,8 @@
     }
   ],
   "pages": [
-    { "slug": "", "title": "Drunken Goddess Reflux Guide", "section": "", "updated": "2026-12-21" },
-    { "slug": "endings", "title": "All 11 endings", "section": "endings", "related": ["goddess-fragment-true-ending", "how-to-use-keys", "strategy", "achievements"], "updated": "2026-12-13", "footer": true },
+    { "slug": "", "title": "Drunken Goddess Reflux Guide", "section": "", "updated": "2026-12-28" },
+    { "slug": "endings", "title": "All 11 endings", "section": "endings", "related": ["goddess-fragment-true-ending", "how-to-use-keys", "strategy", "achievements"], "updated": "2026-12-28", "footer": true },
     { "slug": "how-to-use-keys", "title": "How to use the keys", "section": "keys", "related": ["goddess-fragment-true-ending", "endings", "characters/cursed-souls", "strategy"], "updated": "2026-12-17", "footer": true },
     { "slug": "goddess-fragment-true-ending", "title": "Goddess Fragment & true ending", "section": "true-ending", "related": ["how-to-use-keys", "endings/goddess-regained", "endings/paradise-lost", "strategy"], "updated": "2026-12-21", "footer": true },
     { "slug": "cards", "title": "Cards & levels", "section": "cards", "related": ["strategy", "rules", "drinks", "characters/sin-souls"], "updated": "2026-12-15", "footer": true },
@@ -337,8 +343,8 @@
     { "slug": "beginner-guide", "title": "Beginner guide & rules", "section": "guides", "related": ["strategy", "rules", "how-to-use-keys", "drinks"], "updated": "2026-12-15", "footer": true },
     { "slug": "notes", "title": "Notes & paintings", "section": "guides", "related": ["achievements", "endings/pandoras-box", "endings/lussuria", "how-to-use-keys"], "updated": "2026-12-13", "footer": true },
     { "slug": "achievements", "title": "All 35 achievements", "section": "guides", "related": ["strategy", "endings", "drinks", "rules"], "updated": "2026-12-13", "footer": true },
-    { "slug": "platforms", "title": "Platforms & Demo status", "section": "guides", "related": ["beginner-guide", "characters/femme-soule", "endings", "cards"], "updated": "2026-12-21", "footer": true },
-    { "slug": "characters", "title": "Characters", "section": "characters", "related": ["characters/femme-soule", "characters/sin-souls", "characters/cursed-souls", "drinks"], "updated": "2026-12-17", "footer": true },
+    { "slug": "platforms", "title": "Platforms & Demo status", "section": "guides", "related": ["beginner-guide", "characters/femme-soule", "endings", "cards"], "updated": "2026-12-28", "footer": true },
+    { "slug": "characters", "title": "Characters", "section": "characters", "related": ["characters/femme-soule", "characters/sin-souls", "characters/cursed-souls", "drinks"], "updated": "2026-12-28", "footer": true },
     { "slug": "characters/femme-soule", "title": "Femme Soule", "section": "characters", "related": ["endings/lussuria", "how-to-use-keys", "platforms", "rules"], "updated": "2026-12-17", "footer": true },
     { "slug": "characters/sin-souls", "title": "Sin Souls & drinks", "section": "characters", "related": ["drinks", "strategy", "cards", "goddess-fragment-true-ending"], "updated": "2026-12-10", "footer": true },
     { "slug": "characters/cursed-souls", "title": "Cursed Souls", "section": "characters", "related": ["endings/cocytus", "endings/riveder-le-stelle", "how-to-use-keys", "beginner-guide"], "updated": "2026-12-10", "footer": true },
@@ -350,7 +356,7 @@
     { "slug": "endings/lussuria", "title": "Lussuria", "section": "endings", "related": ["characters/femme-soule", "strategy", "beginner-guide"], "updated": "2026-12-15" },
     { "slug": "endings/cocytus", "title": "Cocytus", "section": "endings", "related": ["characters/cursed-souls", "endings/riveder-le-stelle", "how-to-use-keys"], "updated": "2026-12-12" },
     { "slug": "endings/darling-died", "title": "Darling Died", "section": "endings", "related": ["strategy", "beginner-guide", "endings/perdition"], "updated": "2026-12-17" },
-    { "slug": "endings/self-pollution", "title": "Self-Pollution", "section": "endings", "related": ["cards", "achievements", "endings"], "updated": "2026-12-13" },
+    { "slug": "endings/self-pollution", "title": "Self-Pollution", "section": "endings", "related": ["cards", "achievements", "endings"], "updated": "2026-12-28" },
     { "slug": "endings/pandoras-box", "title": "Pandora's Box", "section": "endings", "related": ["characters/femme-soule", "endings/lussuria", "achievements"], "updated": "2026-12-10" },
     { "slug": "endings/behold-hell-is-within-you", "title": "Behold, Hell Is Within You", "section": "endings", "related": ["goddess-fragment-true-ending", "endings/goddess-regained", "endings"], "updated": "2026-12-13" },
     { "slug": "about", "title": "About", "plain": true, "updated": "2026-12-10" },
