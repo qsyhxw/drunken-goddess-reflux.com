@@ -1101,7 +1101,7 @@ def build_trust_and_404() -> None:
 <h1>Contact</h1>
 <p class="meta-line"><span>Updated {UPDATED}</span></p>
 </header>
-<p>Email: <a href="mailto:contact@megabonk.org">contact@megabonk.org</a></p>
+<p>Email: <a href="mailto:contact@drunken-goddess-reflux.com">contact@drunken-goddess-reflux.com</a></p>
 <h2>What to include in a correction</h2>
 <ul>
 <li>The exact page URL on drunken-goddess-reflux.com.</li>
@@ -1123,7 +1123,7 @@ def build_trust_and_404() -> None:
 <h2>Advertising and cookies</h2>
 <p>This site displays third-party advertising scripts to help support hosting and maintenance. Third-party ad providers may use cookies or similar technologies to serve and measure ads. We do not offer account logins on this site.</p>
 <h2>Email inquiries</h2>
-<p>If you email <a href="mailto:contact@megabonk.org">contact@megabonk.org</a>, your message is handled through Gmail solely to reply to your inquiry or apply a guide correction.</p>
+<p>If you email <a href="mailto:contact@drunken-goddess-reflux.com">contact@drunken-goddess-reflux.com</a>, your message is handled through Gmail solely to reply to your inquiry or apply a guide correction.</p>
 </article>"""
     write_page(
         "privacy/index.html",
